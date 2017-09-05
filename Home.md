@@ -3,7 +3,8 @@ The objective of this framework is to provide a solution for data engineering te
 ![Logical architecture](https://github.com/alexisrolland/data-quality/blob/master/architecture.png)
 
 # Data Model
+# Concepts
 * [Data Quality Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-quality-indicator)
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
-* [Event] (https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
+* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
 
