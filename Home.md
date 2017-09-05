@@ -3,3 +3,5 @@ The objective of this framework is to provide a solution for data engineering te
 
 ![Logical architecture](https://github.com/alexisrolland/data-quality/blob/master/architecture.png)
 
+# Data Model
+
