@@ -26,6 +26,9 @@
 </table>
 
 ## Data Source
+* A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
+* Supported types of data sources are:
+
 ## Event
 ## Indicator
 ## Session
