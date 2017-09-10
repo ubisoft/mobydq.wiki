@@ -12,7 +12,7 @@ The objective of this framework is to provide a solution for data engineering te
 # Data Model
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
-# Concepts
+# Concepts & Definitions
 * [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts#batch--batch-owner)
 * [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source--data-source-type)
 * [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#event--event-type)
