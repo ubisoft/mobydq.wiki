@@ -1,5 +1,28 @@
 # Concepts
-## Batch
+## Batch & Batch Owner
+* A batch is used to group indicators which are executed on the same schedule.
+* It is materialised by a unique identifier called `batch_id`.
+* The ownership of a batch is indicated by its batch owner.
+* **A batch owner can have only one running batch at a time**, but several batch owners can run batches in parallel.
+* Within a batch, indicators are executed sequentially. If you need to run several indicators in parallel they should be configured with different batch owners.
+
+### Batch
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>batch_id</td><td>Integer</td><td>Unique identifier of a batch, used as a primary key.</td></tr>
+<tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
+<tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to who belongs the batch.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
+
+### Batch Owner
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of a batch owner, used as a primary key.</td></tr>
+<tr><td>batch_owner</td><td>String</td><td>Name of the batch owner.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
+
 ## Data Source
 ## Event
 ## Indicator
