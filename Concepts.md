@@ -25,7 +25,7 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
-## Data Source
+## Data Source & Data Source Type
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
 * Supported types of data sources are: **Database, Api, File**
 * Passwords are stored encrypted
@@ -38,6 +38,14 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>connexion_string</td><td>String</td><td>Connexion string used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>login</td><td>String</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>password</td><td>String</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
+
+### Data Source Type
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
+<tr><td>data_source_type</td><td>String</td><td>Type of data source.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
