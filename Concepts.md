@@ -1,6 +1,6 @@
 # Concepts
 ## Batch & Batch Owner
-* A batch is used to group indicators which are executed on the same schedule.
+A batch is used to group indicators which are executed on the same schedule.
 * It is materialised by a unique identifier called `batch_id`.
 * The ownership of a batch is indicated by its batch owner.
 * **A batch owner can have only one running batch at a time.**
@@ -26,8 +26,20 @@
 </table>
 
 ## Data Source
-* A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
-* Supported types of data sources are:
+A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
+* Supported types of data sources are: **database, restful API, files**
+
+### Data Source
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of a batch owner, used as a primary key.</td></tr>
+<tr><td>data_source</td><td>String</td><td>Name of the batch owner.</td></tr>
+<tr><td>data_source_type_id</td><td>String</td><td>Name of the batch owner.</td></tr>
+<tr><td>connexion_string</td><td>String</td><td>Name of the batch owner.</td></tr>
+<tr><td>login</td><td>String</td><td>Name of the batch owner.</td></tr>
+<tr><td>password</td><td>String</td><td>Name of the batch owner.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
 
 ## Event
 ## Indicator
