@@ -16,6 +16,7 @@ The types of data quality indicators which can be calculated by this framework a
 * Is the data available at the time needed for its usage?
 * Is the data compliant with expectations?
 
+This result in the following types of data quality indicator:
 <table><tr><th>Indicator Type</th><th>Description</th></tr>
 <tr><td>Completeness</td><td>Difference in percentage between a measure computed in the source system and the same measure computed in the target system.</td></tr>
 <tr><td>Freshness</td><td>Difference in minutes between the current time stamp and the last updated date in the target system.</td></tr>
