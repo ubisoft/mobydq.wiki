@@ -1,9 +1,9 @@
 # Page Summary
-1. [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts#batch--batch-owner)
-2. [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source--data-source-type)
-3. [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#event--event-type)
-4. [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
-5. [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
+1. [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
+2. [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
+3. [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
+4. [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
+5. [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
 
 ## Batch & Batch Owner
 A batch is used to group indicators which are executed on the same schedule.
