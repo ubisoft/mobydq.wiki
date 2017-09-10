@@ -50,6 +50,17 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
-## Event
+## Event & Event Type
+Events are records logged to track what is happening during the execution of an indicator.
+* Supported types of events are: **session_start, session_stop, error, data_set**
+
+### Event
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>event_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
+<tr><td>data_source_type</td><td>String</td><td>Type of data source.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
+
 ## Indicator
 ## Session
