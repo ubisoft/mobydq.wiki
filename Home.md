@@ -15,7 +15,7 @@ The objective of this framework is to provide a solution for data engineering te
 # Concepts
 * [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts#batch--batch-owner)
 * [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source--data-source-type)
-* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
+* [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#event--event-type)
 * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
 
