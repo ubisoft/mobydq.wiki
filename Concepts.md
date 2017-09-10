@@ -3,8 +3,10 @@
 * A batch is used to group indicators which are executed on the same schedule.
 * It is materialised by a unique identifier called `batch_id`.
 * The ownership of a batch is indicated by its batch owner.
-* **A batch owner can have only one running batch at a time**, but several batch owners can run batches in parallel.
-* Within a batch, indicators are executed sequentially. If you need to run several indicators in parallel they should be configured with different batch owners.
+* **A batch owner can have only one running batch at a time.**
+* Several batch owners can run batches in parallel.
+* Within a batch, indicators are executed sequentially.
+* If you need to run several indicators in parallel they should be configured with different batch owners.
 
 ### Batch
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
