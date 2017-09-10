@@ -1,8 +1,8 @@
 # Page Summary
 1. [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
 2. [Data Model](https://github.com/alexisrolland/data-quality/wiki#data-model)
-3. [Concepts](https://github.com/alexisrolland/data-quality/wiki#concepts)
-4. [Components](https://github.com/alexisrolland/data-quality/wiki#components)
+3. [Concepts](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
+4. [Components](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
 
 # Introduction
 The objective of this framework is to provide a solution for data engineering teams to automate data quality checks on their data pipeline, capture data quality issues and trigger alerts in case of anomaly, regardless of the data sources they use.
@@ -19,4 +19,4 @@ The objective of this framework is to provide a solution for data engineering te
 * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
 
-# Components
+# Components & Architecture
