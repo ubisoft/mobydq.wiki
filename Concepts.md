@@ -1,4 +1,10 @@
-# Concepts
+# Page Summary
+1. [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts#batch--batch-owner)
+2. [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source--data-source-type)
+3. [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#event--event-type)
+4. [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
+5. [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
+
 ## Batch & Batch Owner
 A batch is used to group indicators which are executed on the same schedule.
 * It is materialised by a unique identifier called `batch_id`.
@@ -34,7 +40,7 @@ A data source is a system containing or exposing data and on which you wish to c
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
 <tr><td>data_source</td><td>String</td><td>Name of the data source.</td></tr>
-<tr><td>data_source_type_id</td><td>String</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
+<tr><td>data_source_type_id</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
 <tr><td>connexion_string</td><td>String</td><td>Connexion string used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>login</td><td>String</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>password</td><td>String</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
@@ -56,8 +62,18 @@ Events are records logged to track what is happening during the execution of an 
 
 ### Event
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>event_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
-<tr><td>data_source_type</td><td>String</td><td>Type of data source.</td></tr>
+<tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
+<tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
+<tr><td>event_content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
+<tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
+
+### Event Type
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
+<tr><td>event_type</td><td>String</td><td>Type of event.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
