@@ -7,7 +7,7 @@
 
 ## Batch & Batch Owner
 A batch is used to group indicators which are executed on the same schedule.
-* It is materialised by a unique identifier called `batch_id`.
+* A batch is materialised by a unique identifier called `batch_id`.
 * The ownership of a batch is indicated by its batch owner.
 * **A batch owner can have only one running batch at a time.**
 * Several batch owners can run batches in parallel.
@@ -18,7 +18,7 @@ A batch is used to group indicators which are executed on the same schedule.
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
-<tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to who belongs the batch.</td></tr>
+<tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
@@ -33,7 +33,7 @@ A batch is used to group indicators which are executed on the same schedule.
 
 ## Data Source & Data Source Type
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
-* Supported types of data sources are: **Database, Api, File**
+* Supported types of data sources are: `Database`, `Api`, `File`
 * Passwords are stored encrypted
 
 ### Data Source
@@ -58,7 +58,7 @@ A data source is a system containing or exposing data and on which you wish to c
 
 ## Event & Event Type
 Events are records logged to track what is happening during the execution of an indicator.
-* Supported types of events are: **session_start, session_stop, error, data_set**
+* Supported types of events are: `session_start`, `session_stop`, `error`, `data_set`
 
 ### Event
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
@@ -79,4 +79,19 @@ Events are records logged to track what is happening during the execution of an 
 </table>
 
 ## Indicator
+
 ## Session
+A session is an instance of an indicator which is created when it is executed.
+* A session is materialised by a unique identifier called `session_id`.
+* The natural key of a session is the combination of an `indicator_id` and a `batch_id`.
+* **An indicator can have only one running session at a time.**
+
+### Session
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>session_id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
+<tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
+<tr><td>batch_id</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was generated.</td></tr>
+<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was created.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
