@@ -81,7 +81,7 @@ Events are records logged to track what is happening during the execution of an 
 ## Indicator
 
 ## Session
-A session is an instance of an indicator which is created when it is executed.
+A session is an instance of an indicator which is generated when it is executed.
 * A session is materialised by a unique identifier called `session_id`.
 * The natural key of a session is the combination of an `indicator_id` and a `batch_id`.
 * **An indicator can have only one running session at a time.**
@@ -91,7 +91,7 @@ A session is an instance of an indicator which is created when it is executed.
 <tr><td>session_id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
 <tr><td>batch_id</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was generated.</td></tr>
-<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was created.</td></tr>
+<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
