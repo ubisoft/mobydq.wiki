@@ -1,3 +1,9 @@
+# Summary
+1. Introduction
+2. Data Model
+3. Concepts
+4. Components
+
 # Introduction
 The objective of this framework is to provide a solution for data engineering teams to automate data quality checks on their data pipeline, capture data quality issues and trigger alerts in case of anomaly, regardless of the database engines they use.
 
@@ -12,7 +18,5 @@ The objective of this framework is to provide a solution for data engineering te
 * [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
 * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
-
-
 
 # Components
