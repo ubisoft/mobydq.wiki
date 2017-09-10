@@ -79,6 +79,10 @@ Events are records logged to track what is happening during the execution of an 
 </table>
 
 ## Indicator
+### Indicator
+### Indicator Type
+### Indicator Parameter
+### Indicator Result
 
 ## Session
 A session is an instance of an indicator which is generated when it is executed.
