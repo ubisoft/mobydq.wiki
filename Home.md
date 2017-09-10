@@ -5,17 +5,16 @@
 4. [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
 
 # Introduction
-> A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature...
-Source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
+> A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature [...] source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
 
 The objective of this framework is to provide a solution for data engineering teams to automate data quality checks on their data pipeline, capture data quality issues and trigger alerts in case of anomaly, regardless of the data sources they use.
 
 ![Data pipeline](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_pipeline.png)
 
-The types of data quality indicators which can be calculated by this framework are aim to answer the following questions:
-* Completeness: Is all the necessary data present in the system?
-* Timeliness: Is the data available at the time needed for its usage?
-* Validity: Is the data compliant with expectations?
+The types of data quality indicators which can be calculated by this framework aim to answer the following questions:
+* Is all the necessary data present in the system?
+* Is the data available at the time needed for its usage?
+* Is the data compliant with expectations?
 
 <table><tr><th>Indicator Type</th><th>Description</th></tr>
 <tr><td>Completeness</td><td>Difference in percentage between a measure computed in the source system and the same measure computed in the target system.</td></tr>
