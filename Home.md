@@ -24,10 +24,11 @@ This is transcribed in the following types of data quality indicator:
 <tr><td>Validity</td><td>Number of records which are not compliant with business rules.</td></tr>
 </table>
 
-# Data Model
+# Concepts & Definitions
+## Data Model
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
-# Concepts & Definitions
+## Definitions
 * [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
 * [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
 * [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
