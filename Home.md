@@ -1,8 +1,9 @@
 # Page Summary
-1. [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
-2. [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
-2.1. [Data Model](https://github.com/alexisrolland/data-quality/wiki##data-model)
-3. [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
+* [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
+* [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
+  * [Data Model](https://github.com/alexisrolland/data-quality/wiki#data-model)
+  * [Definitions](https://github.com/alexisrolland/data-quality/wiki#definitions)
+* [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
 
 # Introduction
 > A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature [...] source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
