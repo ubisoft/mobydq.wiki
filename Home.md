@@ -12,12 +12,12 @@ The objective of this framework is to provide a solution for data engineering te
 
 ![Data pipeline](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_pipeline.png)
 
-The types of data quality indicators which can be calculated by this framework aim to answer the following questions:
+The types of data quality indicators calculated by this framework aim to answer the following questions:
 * Is all the necessary data present in the system?
 * Is the data available at the time needed for its usage?
 * Is the data compliant with expectations?
 
-This is transcribed in the following types of data quality indicator:
+This translate into the following types of indicators:
 <table><tr><th>Indicator Type</th><th>Description</th></tr>
 <tr><td>Completeness</td><td>Difference in percentage between a measure computed in the source system and the same measure computed in the target system.</td></tr>
 <tr><td>Freshness</td><td>Difference in minutes between the current time stamp and the last updated date in the target system.</td></tr>
