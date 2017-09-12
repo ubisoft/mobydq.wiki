@@ -1,11 +1,15 @@
 # Page Summary
-1. [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
-2. [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
-3. [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
-4. [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
-5. [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
+* [Data Model](https://github.com/alexisrolland/data-quality/Concepts-&-Definitions#data-model)
+* [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
+* [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
+* [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
+* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
+* [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
 
-## Batch & Batch Owner
+# Data Model
+![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
+
+# Batch & Batch Owner
 A batch is used to group indicators which are executed on the same schedule.
 * A batch is materialised by a unique identifier called `batch_id`.
 * The ownership of a batch is indicated by its batch owner.
@@ -14,7 +18,7 @@ A batch is used to group indicators which are executed on the same schedule.
 * Within a batch, indicators are executed sequentially.
 * If you need to run several indicators in parallel they should be configured with different batch owners.
 
-### Batch
+## Batch
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
@@ -23,7 +27,7 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
-### Batch Owner
+## Batch Owner
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
 <tr><td>batch_owner</td><td>String</td><td>Name of the batch owner.</td></tr>
@@ -31,12 +35,12 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
-## Data Source & Data Source Type
+# Data Source & Data Source Type
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
 * Supported types of data sources are: `Database`, `Api`, `File`
 * Passwords are stored encrypted
 
-### Data Source
+## Data Source
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
 <tr><td>data_source</td><td>String</td><td>Name of the data source.</td></tr>
@@ -48,7 +52,7 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
-### Data Source Type
+## Data Source Type
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
 <tr><td>data_source_type</td><td>String</td><td>Type of data source.</td></tr>
@@ -56,11 +60,11 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
-## Event & Event Type
+# Event & Event Type
 Events are records logged to track what is happening during the execution of an indicator.
 * Supported types of events are: `session_start`, `session_stop`, `error`, `data_set`
 
-### Event
+## Event
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
 <tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
@@ -70,7 +74,7 @@ Events are records logged to track what is happening during the execution of an 
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
-### Event Type
+## Event Type
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
 <tr><td>event_type</td><td>String</td><td>Type of event.</td></tr>
@@ -78,19 +82,19 @@ Events are records logged to track what is happening during the execution of an 
 <tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
 </table>
 
+# Indicator
 ## Indicator
-### Indicator
-### Indicator Type
-### Indicator Parameter
-### Indicator Result
+## Indicator Type
+## Indicator Parameter
+## Indicator Result
 
-## Session
+# Session
 A session is an instance of an indicator which is generated when it is executed.
 * A session is materialised by a unique identifier called `session_id`.
 * The natural key of a session is the combination of an `indicator_id` and a `batch_id`.
 * **An indicator can have only one running session at a time.**
 
-### Session
+## Session
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>session_id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
