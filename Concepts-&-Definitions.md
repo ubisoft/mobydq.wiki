@@ -3,7 +3,7 @@
 * [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
 * [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
 * [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
-* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
+* [Indicator & Indicator Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator--indicator-type)
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
 
 # Data Model
@@ -82,7 +82,7 @@ Events are records logged into the event table to track what is happening during
 <tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-# Indicator
+# Indicator & Indicator Type
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
 * Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
 * An indicator can have only one running session at a time.
