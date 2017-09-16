@@ -83,7 +83,26 @@ Events are records logged to track what is happening during the execution of an 
 </table>
 
 # Indicator
+A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of their data.
+* Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
+* An indicator can have only one running session at a time.
+* The result of an indicator is data set stored in Json format in the event table, column `event_content`. The event containing the data set is of type `data_set`.
+
 ## Indicator
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>indicator_id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
+<tr><td>indicator</td><td>String</td><td>Name of indicator.</td></tr>
+<tr><td>indicator_description</td><td>String</td><td>Description of indicator.</td></tr>
+<tr><td>indicator_type_id</td><td>Integer</td><td>Foreign key of the indicator_type table, to indicate which type is the indicator.</td></tr>
+<tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the indicator.</td></tr>
+<tr><td>execution_order</td><td>Integer</td><td>Numeric value to indicate in which order the indicator should be executed within a batch.</td></tr>
+<tr><td>alert_operator</td><td>String</td><td>Operator used to compare the result of the indicator with the `alert_threshold` in order to trigger an alert. Supported operators are: `=`, `>`, `>=`, `<`, `<=`, `<>`</td></tr>
+<tr><td>alert_threshold</td><td>Float</td><td>Numeric value to used to evaluate the result of the indicator in order to determine if an alert must be sent.</td></tr>
+<tr><td>alert_distribution_list</td><td>String</td><td>Comma separated list of e-mail addresses to which alerts must be sent.</td></tr>
+<tr><td>flag_active</td><td>Boolean</td><td>Boolean value to indicate if indicator is active or inactive. Inactive indicators are not computed in a batch.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record lqst updated date.</td></tr>
+</table>
 ## Indicator Type
 ## Indicator Parameter
 ## Indicator Result
