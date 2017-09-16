@@ -24,7 +24,7 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Batch Owner
@@ -32,7 +32,7 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
 <tr><td>batch_owner</td><td>String</td><td>Name of the batch owner.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Data Source & Data Source Type
@@ -49,7 +49,7 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>login</td><td>String</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>password</td><td>String</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Data Source Type
@@ -57,11 +57,11 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
 <tr><td>data_source_type</td><td>String</td><td>Type of data source.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Event & Event Type
-Events are records logged to track what is happening during the execution of an indicator.
+Events are records logged into the event table to track what is happening during the execution of an indicator.
 * Supported types of events are: `session_start`, `session_stop`, `error`, `data_set`
 
 ## Event
@@ -71,7 +71,7 @@ Events are records logged to track what is happening during the execution of an 
 <tr><td>event_content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
 <tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Event Type
@@ -79,7 +79,7 @@ Events are records logged to track what is happening during the execution of an 
 <tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
 <tr><td>event_type</td><td>String</td><td>Type of event.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Indicator
@@ -93,8 +93,8 @@ A data quality indicator computes a data set on one or several data sources in o
 ## Indicator
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
-<tr><td>indicator</td><td>String</td><td>Name of indicator.</td></tr>
-<tr><td>indicator_description</td><td>String</td><td>Description of indicator.</td></tr>
+<tr><td>indicator</td><td>String</td><td>Name of the indicator.</td></tr>
+<tr><td>indicator_description</td><td>String</td><td>Description of the indicator.</td></tr>
 <tr><td>indicator_type_id</td><td>Integer</td><td>Foreign key of the indicator_type table, to indicate which type is the indicator.</td></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the indicator.</td></tr>
 <tr><td>execution_order</td><td>Integer</td><td>Numeric value to indicate in which order the indicator should be executed within a batch.</td></tr>
@@ -103,13 +103,14 @@ A data quality indicator computes a data set on one or several data sources in o
 <tr><td>alert_distribution_list</td><td>String</td><td>Comma separated list of e-mail addresses to which alerts must be sent.</td></tr>
 <tr><td>flag_active</td><td>Boolean</td><td>Boolean value to indicate if indicator is active or inactive. Inactive indicators are not computed in a batch.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Indicator Type
 The type of indicator is used to determine which function of the framework should be used to evaluate the quality level of the data.
-* The alert threshold has a different definition depending on the indicator type
-* The list of indicator parameters can be different depending on the indicator type
+* The alert threshold has a different definition depending on the indicator type.
+* The list of indicator parameters is different depending on the indicator type.
+* See specificity of each indicator type below.
 
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_type_id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
@@ -117,17 +118,48 @@ The type of indicator is used to determine which function of the framework shoul
 <tr><td>module</td><td>String</td><td>Module of the framework to be used to compute this indicator type.</td></tr>
 <tr><td>function</td><td>String</td><td>Function of the module to be used to compute this indicator type.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ### Completeness
+A completeness indicators typically connects to two different data sources, one called **source** and the other one called **target**. It computes a data set with potentially several dimensions and measures on each of the data sources and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** and triggers an alert based on the operator and threshold value defined for the indicator.
+* Indicator parameters used for completeness indicators are: `source`, `source_request`, `target`, `target_request`, `dimensions`, `measures`.
+* The percentage of difference is compared to the alert threshold in **absolute value**.
+
 ### Freshness
+a freshness indicator typically connects to one data source called **target**. It computes the last updated time stamp on it and compares it to the current time stamp. For each record in the data set, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
+* Indicator parameters used for freshness indicators are: `target`, `target_request`, `dimensions`, `measures`.
+* The `measures` parameter must be set to `last_update`.
+
 ### Latency
+A latency indicator typically connects to two different data sources, one called **source** and the other one called **target**. It computes the last updated time stamp on each of them and compare the results. For each record in both data sets, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
+* Indicator parameters used for latency indicators are: `source`, `source_request`, `target`, `target_request`, `dimensions`, `measures`.
+* The `measures` parameter should be set to `last_update`.
+
 ### Validity
+A validity indicator typically connects to one data source called **target**. It computes a data set on it with potentially several dimensions and measures. For each measure of each record, the framework compares the result to the alert threshold defined for the indicator and triggers an alert based on the operator defined for the indicator.
+* Indicator parameters used for validity indicators are: `target`, `target_request`, `dimensions`, `measures`
 
 ## Indicator Parameter
+A set of keys and values defined to compute an indicator. Possible parameters are:
+* `source`: name of the `data_source` which serves as a reference to evaluate the quality level of the data.
+* `source_request`: SQL query used to computed data set on the source.
+* `target`: name of the `data_source` on which to evaluate the quality level of the data.
+* `target_request`: SQL query used to computed data set on the target.
+* `dimensions`: comma separated list of values to indicate dimension names in `source_request` and `target_request`. Both source and target requests must have the same list and order of dimensions.
+* `measures`: comma separated list of values to indicate measure names in `source_request` and `target_request`. Both source and target requests must have the same list and order of measures.
+
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>indicator_parameter_id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
+<tr><td>indicator_parameter</td><td>String</td><td>Indicator parameter name.</td></tr>
+<tr><td>indicator_parameter_value</td><td>String</td><td>Indicator parameter value.</td></tr>
+<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the parameter.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
 
 ## Indicator Result
+Aggregate table used to store standard indicator results in order to facilitate reporting.
 
 # Session
 A session is an instance of an indicator which is generated when it is executed.
@@ -142,5 +174,5 @@ A session is an instance of an indicator which is generated when it is executed.
 <tr><td>batch_id</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was generated.</td></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>lat_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
