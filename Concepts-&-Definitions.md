@@ -61,7 +61,7 @@ A data source is a system containing or exposing data and on which you wish to c
 </table>
 
 ### List of values
-<table><tr><th>data_source_type_id</th><th><th>data_source_type</th></tr>
+<table><tr><th>data_source_type_id</th><th>data_source_type</th></tr>
 <tr><td>1</td><td>Database</td></tr>
 <tr><td>2</td><td>Api</td></tr>
 <tr><td>3</td><td>File</td></tr>
@@ -90,7 +90,7 @@ Events are records logged into the event table to track what is happening during
 </table>
 
 ### List of values
-<table><tr><th>event_type_id</th><th><th>event_type</th></tr>
+<table><tr><th>event_type_id</th><th>event_type</th></tr>
 <tr><td>1</td><td>Start</td></tr>
 <tr><td>2</td><td>Stop</td></tr>
 <tr><td>3</td><td>Error</td></tr>
@@ -198,4 +198,21 @@ A session is an instance of an indicator which is generated when it is executed.
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+## Status
+List of values used for both batches and sessions to indicate their current status.
+
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>status_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
+<tr><td>status</td><td>Text</td><td>Type of event.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+### List of values
+<table><tr><th>event_type_id</th><th>event_type</th></tr>
+<tr><td>1</td><td>Running</td></tr>
+<tr><td>2</td><td>Succeeded</td></tr>
+<tr><td>3</td><td>Failed</td></tr>
 </table>
