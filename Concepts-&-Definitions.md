@@ -62,7 +62,7 @@ A data source is a system containing or exposing data and on which you wish to c
 
 # Event & Event Type
 Events are records logged into the event table to track what is happening during the execution of an indicator.
-* Supported types of events are: `session_start`, `session_stop`, `error`, `data_set`
+* Supported types of events are: `Start`, `Stop`, `Error`, `Dataset`
 
 ## Event
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
@@ -87,7 +87,7 @@ A data quality indicator computes a data set on one or several data sources in o
 * Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
 * An indicator can have only one running session at a time.
 * The result of an indicator is a data set stored in Json format in the event table column `event_content`.
-* The event containing the data set is of type `data_set`.
+* The event containing the data set is of type `Dataset`.
 * Supported types of alert operators are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
 ## Indicator
