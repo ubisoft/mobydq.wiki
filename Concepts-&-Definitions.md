@@ -157,10 +157,10 @@ A validity indicator typically connects to one data source called **target**. It
 
 ### List of values
 <table><tr><th>indicator_type_id</th><th>indicator_type</th><th>module</th><th>function</th></tr>
-<tr><td>1</td><td>Completeness</td><td>completeness</td><td>evaluateCompleteness</td></tr>
-<tr><td>2</td><td>Freshness</td><td>timeliness</td><td>evaluateFreshness</td></tr>
-<tr><td>3</td><td>Latency</td><td>timeliness</td><td>evaluateLatency</td></tr>
-<tr><td>4</td><td>Validity</td><td>validity</td><td>evaluateValidity</td></tr>
+<tr><td>1</td><td>Completeness</td><td>completeness.py</td><td>evaluateCompleteness</td></tr>
+<tr><td>2</td><td>Freshness</td><td>timeliness.py</td><td>evaluateFreshness</td></tr>
+<tr><td>3</td><td>Latency</td><td>timeliness.py</td><td>evaluateLatency</td></tr>
+<tr><td>4</td><td>Validity</td><td>validity.py</td><td>evaluateValidity</td></tr>
 </table>
 
 ## Indicator Parameter
