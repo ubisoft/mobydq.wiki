@@ -201,9 +201,10 @@ A session is an instance of an indicator which is generated when it is executed.
 <tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-## Status
-List of values used for both batches and sessions to indicate their current status.
+# Status
+List of values used for both batch and session to indicate their current status.
 
+## Status
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>status_id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
 <tr><td>status</td><td>Text</td><td>Status.</td></tr>
