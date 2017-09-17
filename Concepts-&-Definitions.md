@@ -45,7 +45,7 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
 <tr><td>data_source</td><td>String</td><td>Name of the data source.</td></tr>
 <tr><td>data_source_type_id</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
-<tr><td>connexion_string</td><td>String</td><td>Connexion string used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>connection_string</td><td>String</td><td>Connection string used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>login</td><td>String</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>password</td><td>String</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
