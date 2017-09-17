@@ -3,7 +3,17 @@
 * [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
   * [Data Model](https://github.com/alexisrolland/data-quality/wiki#data-model)
   * [Definitions](https://github.com/alexisrolland/data-quality/wiki#definitions)
+    * [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
+    * [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
+    * [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
+    * [Indicator & Indicator Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator--indicator-type)
+    * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
+    * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 * [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
+  * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
+  * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
+  * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
+  * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
 
 # Introduction
 > A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature [...] source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
