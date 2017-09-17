@@ -11,12 +11,15 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
   * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status-1)
 
 To create the database **data_quality.db** and populate it with the list of values, execute the following command in your terminal window:
+
 `python3 database.py`
 
 Alternatively, you can create the database without populating it:
+
 `python3 database.py -f initDatabase`
 
 You can repopulate the list of values with the following command:
+
 `python3 database.py -f insertData`
 
 # Indicator Module
