@@ -60,6 +60,13 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
+### List of values
+<table><tr><th>data_source_type_id</th><th><th>data_source_type</th></tr>
+<tr><td>1</td><td>Database</td></tr>
+<tr><td>2</td><td>Api</td></tr>
+<tr><td>3</td><td>File</td></tr>
+</table>
+
 # Event & Event Type
 Events are records logged into the event table to track what is happening during the execution of an indicator.
 * Supported types of events are: `Start`, `Stop`, `Error`, `Dataset`
@@ -80,6 +87,14 @@ Events are records logged into the event table to track what is happening during
 <tr><td>event_type</td><td>Text</td><td>Type of event.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+### List of values
+<table><tr><th>event_type_id</th><th><th>event_type</th></tr>
+<tr><td>1</td><td>Start</td></tr>
+<tr><td>2</td><td>Stop</td></tr>
+<tr><td>3</td><td>Error</td></tr>
+<tr><td>3</td><td>Dataset</td></tr>
 </table>
 
 # Indicator & Indicator Type
@@ -138,6 +153,14 @@ A validity indicator typically connects to one data source called **target**. It
 <tr><td>function</td><td>Text</td><td>Function of the module to be used to compute this indicator type.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+### List of values
+<table><tr><th>indicator_type_id</th><th>indicator_type</th><th>module</th><th>function</th></tr>
+<tr><td>1</td><td>Completeness</td><td>completeness</td><td>evaluateCompleteness</td></tr>
+<tr><td>2</td><td>Freshness</td><td>timeliness</td><td>evaluateFreshness</td></tr>
+<tr><td>3</td><td>Latency</td><td>timeliness</td><td>evaluateLatency</td></tr>
+<tr><td>4</td><td>Validity</td><td>validity</td><td>evaluateValidity</td></tr>
 </table>
 
 ## Indicator Parameter
