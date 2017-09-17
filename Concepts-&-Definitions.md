@@ -204,14 +204,14 @@ A session is an instance of an indicator which is generated when it is executed.
 List of values used for both batches and sessions to indicate their current status.
 
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>status_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
-<tr><td>status</td><td>Text</td><td>Type of event.</td></tr>
+<tr><td>status_id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
+<tr><td>status</td><td>Text</td><td>Status.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ### List of values
-<table><tr><th>event_type_id</th><th>event_type</th></tr>
+<table><tr><th>status_id</th><th>status</th></tr>
 <tr><td>1</td><td>Running</td></tr>
 <tr><td>2</td><td>Succeeded</td></tr>
 <tr><td>3</td><td>Failed</td></tr>
