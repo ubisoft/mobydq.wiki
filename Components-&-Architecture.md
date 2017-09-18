@@ -1,8 +1,7 @@
 # Page Summary
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
-* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
-* [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
+* [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
 
 # Database Module
 The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data, data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database of the framework, such as:
