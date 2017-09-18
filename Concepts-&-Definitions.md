@@ -92,10 +92,12 @@ Events are records logged into the event table to track what is happening during
 
 ### List of values
 <table><tr><th>event_type_id</th><th>event_type</th></tr>
-<tr><td>1</td><td>Start</td></tr>
-<tr><td>2</td><td>Stop</td></tr>
-<tr><td>3</td><td>Error</td></tr>
-<tr><td>3</td><td>Dataset</td></tr>
+<tr><td>1</td><td>batchStart</td></tr>
+<tr><td>2</td><td>batchStop</td></tr>
+<tr><td>3</td><td>sessionStart</td></tr>
+<tr><td>4</td><td>sessionStop</td></tr>
+<tr><td>5</td><td>Error</td></tr>
+<tr><td>6</td><td>Dataset</td></tr>
 </table>
 
 # Indicator & Indicator Type
