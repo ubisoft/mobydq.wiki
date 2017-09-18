@@ -1,4 +1,4 @@
-# Page Summary
+# Summary
 * [Data Model](https://github.com/alexisrolland/data-quality/Concepts-&-Definitions#data-model)
 * [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
 * [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
