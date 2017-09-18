@@ -133,7 +133,7 @@ The type of indicator is used to determine which function of the framework shoul
 A completeness indicators connects to two different data sources, one **source** and a **target**. It computes a data set with potentially several dimensions and measures on each of the data source and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** and triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for completeness indicators are: `source`, `sourceRequest`, `target`, `targetRequest`, `dimensions`, `measures`.
 * The percentage of difference is compared to the alert threshold in **absolute value**.
-* See [completeness indicator example](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness-indicator-example).
+* [See completeness indicator example](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness-indicator-example).
 
 ### Freshness
 A freshness indicator typically connects to one data source called **target**. It computes the last updated time stamp on it and compares it to the current time stamp. For each record in the data set, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
