@@ -1,4 +1,4 @@
-# Page Summary
+# Summary
 * [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
 * [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
   * [Data Model](https://github.com/alexisrolland/data-quality/wiki#data-model)
