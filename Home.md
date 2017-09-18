@@ -10,9 +10,11 @@
     * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
     * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 * [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
-  * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
-  * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
-  * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
+  * [Architecture](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture)
+  * [Python Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#python-modules)
+    * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
+    * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
+    * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
 * [Examples](https://github.com/alexisrolland/data-quality/wiki/Examples)
   * [Completeness Indicator Example](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness-indicator-example)
   * [Freshness Indicator Example](https://github.com/alexisrolland/data-quality/wiki/Examples#freshness-indicator-example)
@@ -56,8 +58,10 @@ This translate into the following types of indicators:
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 
 # Components & Architecture
+## Architecture
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
+## Python Modules
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
