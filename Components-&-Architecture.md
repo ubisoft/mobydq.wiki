@@ -1,8 +1,10 @@
 # Page Summary
+* [Architecture](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture)
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
 
+# Architecture
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
 # Database Module
