@@ -1,4 +1,4 @@
-# Page Summary
+# Summary
 
 # Completeness Indicator Example
 <table>
