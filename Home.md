@@ -56,6 +56,8 @@ This translate into the following types of indicators:
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 
 # Components & Architecture
+![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
+
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
