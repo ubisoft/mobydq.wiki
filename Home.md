@@ -18,9 +18,9 @@
 # Introduction
 The objective of this framework is to provide a solution for data engineering teams to automate data quality checks on their data pipeline, capture data quality issues and trigger alerts in case of anomaly, regardless of the data sources they use.
 
-This framework has been developed as an internal project at Ubisoft Entertainment in order to measure and improve the data quality level of its Enterprise Data Platform. Its open source version has been reworked to remove technical dependencies with commercial softwares used internally.
-
 ![Data pipeline](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_pipeline.png)
+
+This framework has been developed as an internal project at [Ubisoft Entertainment](https://www.ubisoft.com) in order to measure and improve the data quality level of its Enterprise Data Platform. Its open source version has been reworked to remove technical dependencies with commercial softwares.
 
 > A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature [...] source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
 
