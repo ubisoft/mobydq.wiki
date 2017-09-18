@@ -1,5 +1,5 @@
 # Page Summary
-* [Database](https://github.com/alexisrolland/data-quality/wiki/components--architecture#database)
+* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
 * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
