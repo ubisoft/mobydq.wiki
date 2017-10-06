@@ -1,104 +1,16 @@
 # Summary
 * [Data Model](https://github.com/alexisrolland/data-quality/Concepts-&-Definitions#data-model)
-* [Batch & Batch Owner](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
-* [Data Source & Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
-* [Event & Event Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
-* [Indicator & Indicator Type](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator--indicator-type)
+* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
+* [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source)
+* [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch)
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
+* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event)
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 
 # Data Model
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
-# Batch & Batch Owner
-A batch is used to group indicators which are executed on the same schedule.
-* A batch is materialised by a unique identifier called `batch_id`.
-* The ownership of a batch is indicated by its batch owner.
-* **A batch owner can have only one running batch at a time.**
-* Several batch owners can run batches in parallel.
-* Within a batch, indicators are executed sequentially.
-* If you need to run several indicators in parallel they should be configured with different batch owners.
-
-## Batch
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
-<tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
-<tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-## Batch Owner
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
-<tr><td>batch_owner</td><td>Text</td><td>Name of the batch owner.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-# Data Source & Data Source Type
-A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
-* Supported types of data sources are: `Database`, `Api`, `File`
-* Passwords are stored encrypted
-
-## Data Source
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
-<tr><td>data_source</td><td>Text</td><td>Name of the data source.</td></tr>
-<tr><td>data_source_type_id</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
-<tr><td>connection_string</td><td>Text</td><td>Connection string used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>login</td><td>Text</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>password</td><td>Text</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-## Data Source Type
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
-<tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-### List of values
-<table><tr><th>data_source_type_id</th><th>data_source_type</th></tr>
-<tr><td>1</td><td>Database</td></tr>
-<tr><td>2</td><td>Api</td></tr>
-<tr><td>3</td><td>File</td></tr>
-</table>
-
-# Event & Event Type
-Events are records logged into the event table to track what is happening during the execution of an indicator.
-* Supported types of events are: `Session start`, `Session stop`, `Error`, `Data set`
-
-## Event
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
-<tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
-<tr><td>event_content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
-<tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-## Event Type
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
-<tr><td>event_type</td><td>Text</td><td>Type of event.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-### List of values
-<table><tr><th>event_type_id</th><th>event_type</th></tr>
-<tr><td>1</td><td>Session start</td></tr>
-<tr><td>2</td><td>Session stop</td></tr>
-<tr><td>3</td><td>Error</td></tr>
-<tr><td>4</td><td>Data set</td></tr>
-</table>
-
-# Indicator & Indicator Type
+# Indicator
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
 * Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
 * The result of an indicator is a data set stored in Json format in the event table column `event_content`.
@@ -185,6 +97,64 @@ A set of keys and values defined to compute an indicator. Possible parameters ar
 ## Indicator Result
 Aggregate table used to store generic indicator results to facilitate reporting.
 
+# Data Source
+A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
+* Supported types of data sources are: `Database`, `Api`, `File`
+* Passwords are stored encrypted
+
+## Data Source
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
+<tr><td>data_source</td><td>Text</td><td>Name of the data source.</td></tr>
+<tr><td>data_source_type_id</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
+<tr><td>connection_string</td><td>Text</td><td>Connection string used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>login</td><td>Text</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>password</td><td>Text</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+## Data Source Type
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
+<tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+### List of values
+<table><tr><th>data_source_type_id</th><th>data_source_type</th></tr>
+<tr><td>1</td><td>Database</td></tr>
+<tr><td>2</td><td>Api</td></tr>
+<tr><td>3</td><td>File</td></tr>
+</table>
+
+# Batch
+A batch is used to group indicators which are executed on the same schedule.
+* A batch is materialised by a unique identifier called `batch_id`.
+* The ownership of a batch is indicated by its batch owner.
+* **A batch owner can have only one running batch at a time.**
+* Several batch owners can run batches in parallel.
+* Within a batch, indicators are executed sequentially.
+* If you need to run several indicators in parallel they should be configured with different batch owners.
+
+## Batch
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
+<tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
+<tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+## Batch Owner
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
+<tr><td>batch_owner</td><td>Text</td><td>Name of the batch owner.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
 # Session
 A session is an instance of an indicator which is generated when it is executed.
 * A session is materialised by a unique identifier called `session_id`.
@@ -199,6 +169,36 @@ A session is an instance of an indicator which is generated when it is executed.
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+# Event
+Events are records logged into the event table to track what is happening during the execution of an indicator.
+* Supported types of events are: `Session start`, `Session stop`, `Error`, `Data set`
+
+## Event
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
+<tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
+<tr><td>event_content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
+<tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+## Event Type
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
+<tr><td>event_type</td><td>Text</td><td>Type of event.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+### List of values
+<table><tr><th>event_type_id</th><th>event_type</th></tr>
+<tr><td>1</td><td>Session start</td></tr>
+<tr><td>2</td><td>Session stop</td></tr>
+<tr><td>3</td><td>Error</td></tr>
+<tr><td>4</td><td>Data set</td></tr>
 </table>
 
 # Status
