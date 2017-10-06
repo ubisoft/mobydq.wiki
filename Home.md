@@ -50,11 +50,11 @@ This translates into the following types of indicators:
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
 ## Definitions
-* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator--indicator-type)
-* [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source--data-source-type)
-* [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch--batch-owner)
+* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
+* [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source)
+* [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch)
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
-* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
+* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event)
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 
 # Components & Architecture
