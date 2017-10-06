@@ -27,9 +27,9 @@ Script can be re-run at will to repair missing tables or list of values.
 ## Create or update indicators
 
 # Event Module
-The module **event.py** manages the execution logic of the data quality indicators. It keeps track of the events they send when they are computed and updates the session and batch accordingly. It performs the following tasks:
+The module **event.py** logs the events sent by data quality indicators when they are computed. It controls the data integrity between indicators, sessions and batches by making sure the sequence of events it receives is valid. It performs the following tasks:
 - Insert or update batch information
 - Insert or update session information
-- Insert events and indicators results
+- Insert events and indicators results 
 
 # Data Quality Module
