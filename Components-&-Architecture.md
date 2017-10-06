@@ -8,7 +8,7 @@
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
 # Database Module
-The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data, data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database, such as:
+The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database, such as:
 * Create database and tables as described in the [data model](https://github.com/alexisrolland/data-quality/wiki#data-model)
 * Populates tables with the default list of values
   * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status-1)
@@ -27,5 +27,9 @@ Script can be re-run at will to repair missing tables or list of values.
 ## Create or update indicators
 
 # Event Module
+The event module manages the execution logic of the data quality indicators. It keeps track of the events they send when they are computed and updates the session and batch accordingly. It performs the following tasks:
+- Insert or update batch information
+- Insert or update session information
+- Insert events and indicators results
 
 # Data Quality Module
