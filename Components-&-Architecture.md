@@ -22,13 +22,7 @@ To create the database **data_quality.db** and populate it with the list of valu
 
 `python3 database.py`
 
-Alternatively, you can create the database without populating it:
-
-`python3 database.py -f initDatabase`
-
-You can repopulate the list of values with the following command:
-
-`python3 database.py -f insertData`
+Script can be re-run at will to repair missing tables or list of values.
 
 ## Create or update indicators
 
