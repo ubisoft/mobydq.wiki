@@ -25,7 +25,7 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Batch Owner
@@ -33,7 +33,7 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
 <tr><td>batch_owner</td><td>Text</td><td>Name of the batch owner.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Data Source & Data Source Type
@@ -50,7 +50,7 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>login</td><td>Text</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>password</td><td>Text</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Data Source Type
@@ -58,7 +58,7 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
 <tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ### List of values
@@ -79,7 +79,7 @@ Events are records logged into the event table to track what is happening during
 <tr><td>event_content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
 <tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Event Type
@@ -87,7 +87,7 @@ Events are records logged into the event table to track what is happening during
 <tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
 <tr><td>event_type</td><td>Text</td><td>Type of event.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ### List of values
@@ -118,7 +118,7 @@ A data quality indicator computes a data set on one or several data sources in o
 <tr><td>alert_distribution_list</td><td>Text</td><td>Comma separated list of e-mail addresses to which alerts must be sent.</td></tr>
 <tr><td>flag_active</td><td>Boolean</td><td>Boolean value to indicate if the indicator is active (1) or inactive (0). Inactive indicators are not computed when a batch is executed.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Indicator Type
@@ -153,7 +153,7 @@ A validity indicator typically connects to one data source called **target**. It
 <tr><td>module</td><td>Text</td><td>Module of the framework to be used to compute this indicator type.</td></tr>
 <tr><td>function</td><td>Text</td><td>Function of the module to be used to compute this indicator type.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ### List of values
@@ -179,7 +179,7 @@ A set of keys and values defined to compute an indicator. Possible parameters ar
 <tr><td>indicator_parameter_value</td><td>Text</td><td>Indicator parameter value.</td></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the parameter.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## Indicator Result
@@ -198,7 +198,7 @@ A session is an instance of an indicator which is generated when it is executed.
 <tr><td>batch_id</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was generated.</td></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Status
@@ -209,7 +209,7 @@ List of values used for both batch and session to indicate their current status.
 <tr><td>status_id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
 <tr><td>status</td><td>Text</td><td>Status.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>last_updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ### List of values
