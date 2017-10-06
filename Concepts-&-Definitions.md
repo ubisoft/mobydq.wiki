@@ -70,7 +70,7 @@ A data source is a system containing or exposing data and on which you wish to c
 
 # Event & Event Type
 Events are records logged into the event table to track what is happening during the execution of an indicator.
-* Supported types of events are: `Start`, `Stop`, `Error`, `Dataset`
+* Supported types of events are: `Session start`, `Session stop`, `Error`, `Data set`
 
 ## Event
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
@@ -92,10 +92,10 @@ Events are records logged into the event table to track what is happening during
 
 ### List of values
 <table><tr><th>event_type_id</th><th>event_type</th></tr>
-<tr><td>1</td><td>sessionStart</td></tr>
-<tr><td>2</td><td>sessionStop</td></tr>
+<tr><td>1</td><td>Session start</td></tr>
+<tr><td>2</td><td>Session stop</td></tr>
 <tr><td>3</td><td>Error</td></tr>
-<tr><td>4</td><td>Dataset</td></tr>
+<tr><td>4</td><td>Data set</td></tr>
 </table>
 
 # Indicator & Indicator Type
