@@ -1,5 +1,5 @@
 # Summary
-* [Data Model](https://github.com/alexisrolland/data-quality/Concepts-&-Definitions#data-model)
+* [Data Model](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-model)
 * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
 * [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source)
 * [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch)
@@ -14,7 +14,7 @@
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
 * Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
 * The result of an indicator is a data set stored in Json format in the event table column `event_content`.
-* The event containing the data set is of type `Dataset`.
+* The event containing the data set is of type `Data set`.
 * Supported types of operators to trigger alerts are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
 ## Indicator
@@ -41,23 +41,23 @@ The type of indicator is used to determine which function of the framework shoul
 
 ### Completeness
 A completeness indicators connects to two different data sources, one **source** and a **target**. It computes a data set with potentially several dimensions and measures on each of the data source and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** and triggers an alert based on the operator and threshold value defined for the indicator.
-* Indicator parameters used for completeness indicators are: `source`, `sourceRequest`, `target`, `targetRequest`, `dimensions`, `measures`.
+* Indicator parameters used for completeness indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
 * The percentage of difference is compared to the alert threshold in **absolute value**.
 * [See completeness indicator example](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness-indicator-example).
 
 ### Freshness
 A freshness indicator typically connects to one data source called **target**. It computes the last updated time stamp on it and compares it to the current time stamp. For each record in the data set, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
-* Indicator parameters used for freshness indicators are: `target`, `targetRequest`, `dimensions`, `measures`.
-* The `measures` parameter must be set to `last_update`.
+* Indicator parameters used for freshness indicators are: `Target`, `Target request`, `Dimensions`, `Measures`.
+* The `Measures` parameter must be set to `last_update`.
 
 ### Latency
 A latency indicator typically connects to two different data sources, one called **source** and the other one called **target**. It computes the last updated time stamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
-* Indicator parameters used for latency indicators are: `source`, `sourceRequest`, `target`, `targetRequest`, `dimensions`, `measures`.
-* The `measures` parameter should be set to `last_update`.
+* Indicator parameters used for latency indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
+* The `Measures` parameter should be set to `last_update`.
 
 ### Validity
 A validity indicator typically connects to one data source called **target**. It computes a data set on it with potentially several dimensions and measures. For each measure of each record, the framework compares the result to the alert threshold based on the operator defined for the indicator and triggers an alert if the condition is met.
-* Indicator parameters used for validity indicators are: `target`, `targetRequest`, `dimensions`, `measures`
+* Indicator parameters used for validity indicators are: `Target`, `Target request`, `Dimensions`, `Measures`
 
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_type_id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
@@ -78,12 +78,12 @@ A validity indicator typically connects to one data source called **target**. It
 
 ## Indicator Parameter
 A set of keys and values defined to compute an indicator. Possible parameters are:
-* `source`: name of the data source which serves as a reference to evaluate the quality level of the data.
-* `sourceRequest`: SQL query used to computed data set on the `source`.
-* `target`: name of the data source on which to evaluate the quality level of the data.
-* `targetRequest`: SQL query used to computed data set on the `target`.
-* `dimensions`: comma separated list of values to indicate dimension column names in `sourceRequest` and `targetRequest`. Both source and target requests must have the same list and order of dimensions.
-* `measures`: comma separated list of values to indicate measure column names in `sourceRequest` and `targetRequest`. Both source and target requests must have the same list and order of measures.
+* `Source`: name of the data source which serves as a reference to evaluate the quality level of the data.
+* `Source request`: SQL query used to computed data set on the `source`.
+* `Target`: name of the data source on which to evaluate the quality level of the data.
+* `Target request`: SQL query used to computed data set on the `target`.
+* `Dimensions`: comma separated list of values to indicate dimension column names in `Source request` and `Target request`. Both source and target requests must have the same list and order of dimensions.
+* `Measures`: comma separated list of values to indicate measure column names in `Source request` and `Target request`. Both source and target requests must have the same list and order of measures.
 
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_parameter_id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
