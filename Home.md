@@ -11,7 +11,7 @@
     * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 * [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
   * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture-diagram)
-  * [Python Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#python-modules)
+  * [Python Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture)
     * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
     * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
     * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
