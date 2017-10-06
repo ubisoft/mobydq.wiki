@@ -1,6 +1,6 @@
 # Summary
 
-# Completeness Indicator Example
+# Completeness
 <table>
 <tr><th>date</th><th>country</th><th>amount_source</th><th>amount_target</th><th>amount_delta</th><th>amount_delta_percentage</th><th>flag_alert</th><tr>
 <tr><td>2017-01-01</td><td>China</td><td>100</td><td>100</td><td>0</td><td>0.0000</td><td>0</td><tr>
@@ -13,8 +13,8 @@
 <tr><td colspan="7">...</td></tr>
 </table>
 
-# Freshness Indicator Example
+# Freshness
 
-# Latency Indicator Example
+# Latency
 
-# Validity Indicator Example
+# Validity
