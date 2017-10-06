@@ -16,10 +16,10 @@
     * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
     * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
 * [Examples](https://github.com/alexisrolland/data-quality/wiki/Examples)
-  * [Completeness Indicator Example](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness-indicator-example)
-  * [Freshness Indicator Example](https://github.com/alexisrolland/data-quality/wiki/Examples#freshness-indicator-example)
-  * [Latency Indicator Example](https://github.com/alexisrolland/data-quality/wiki/Examples#latency-indicator-example)
-  * [Validity Indicator Example](https://github.com/alexisrolland/data-quality/wiki/Examples#validity-indicator-example)
+  * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness)
+  * [Freshness](https://github.com/alexisrolland/data-quality/wiki/Examples#freshness)
+  * [Latency](https://github.com/alexisrolland/data-quality/wiki/Examples#latency)
+  * [Validity](https://github.com/alexisrolland/data-quality/wiki/Examples#validity)
 
 # Introduction
 The objective of this framework is to provide a solution for data engineering teams to automate data quality checks on their data pipeline, capture data quality issues and trigger alerts in case of anomaly, regardless of the data sources they use.
