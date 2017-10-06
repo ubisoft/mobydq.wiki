@@ -15,7 +15,7 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
   * [Data source types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source-type)
   * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator-type)
   * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event-type)
-* Create or update data quality indicators
+* Create, read, update or delete any record in the database
 
 ## Create database
 To create the database **data_quality.db** and populate it with the list of values, execute the following command in your terminal window:
