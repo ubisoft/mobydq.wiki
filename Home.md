@@ -10,7 +10,7 @@
     * [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event--event-type)
     * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 * [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
-  * [Architecture](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture)
+  * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture-diagram)
   * [Python Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#python-modules)
     * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
     * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
@@ -58,7 +58,7 @@ This translates into the following types of indicators:
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 
 # Components & Architecture
-## Architecture
+## Architecture Diagram
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
 ## Python Modules
