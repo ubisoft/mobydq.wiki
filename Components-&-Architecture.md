@@ -8,13 +8,13 @@
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
 # Database Module
-The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data, data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database of the framework, such as:
+The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data, data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database, such as:
 * Create database and tables as described in the [data model](https://github.com/alexisrolland/data-quality/wiki#data-model)
 * Populates tables with the default list of values
-  * [Data source types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source-type)
-  * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event-type)
-  * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator-type)
   * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status-1)
+  * [Data source types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source-type)
+  * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator-type)
+  * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event-type)
 * Create or update data quality indicators
 
 ## Create database
