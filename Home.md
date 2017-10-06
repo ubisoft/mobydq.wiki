@@ -36,9 +36,9 @@ The data quality indicators computed by this framework aim to answer the followi
 * Is the data compliant with expectations?
 * Does the data reflect real world objects?
 
-This translate into the following types of indicators:
+This translates into the following types of indicators:
 <table><tr><th>Indicator Type</th><th>Description</th></tr>
-<tr><td>Accuracy</td><td>Machine learning algorithm to detect outlying values. To be defined.</td></tr>
+<tr><td>Accuracy</td><td>Machine learning algorithms to detect outlying values. To be defined.</td></tr>
 <tr><td>Completeness</td><td>Difference in percentage between a measure computed in the source system and the same measure computed in the target system.</td></tr>
 <tr><td>Freshness</td><td>Difference in minutes between the current time stamp and the last updated time stamp in the target system.</td></tr>
 <tr><td>Latency</td><td>Difference in minutes between the last updated time stamp in the source system and the last updated time stamp in the target system.</td></tr>
