@@ -46,12 +46,15 @@ Each database table has a corresponding class with a similar name but without un
 
 ## Database operation example
 ### Create record
-The example below creates a batch owner in table batch_owner. The name of the 
-    import database
-    with database.DatabaseFunction('BatchOwner') as f:
-        batchownerlist = f.create(name='MyBatchOwnerName')
-    
-    2017-10-07 20:00:58,380 - database - INFO - BatchOwner created with values: {'name': 'MyBatchOwnerName'}
+The example below creates a batch owner in table batch_owner.
+- The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`.
+- The attributes used to create the batch owner are supplied as arguments to the `create()` function. In this case `name='MyBatchOwnerName'`.
+- The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the newly created batch owner.
+
+import database
+with database.DatabaseFunction('BatchOwner') as f:
+batchownerlist = f.create(name='MyBatchOwnerName')
+2017-10-07 20:00:58,380 - database - INFO - BatchOwner created with values: {'name': 'MyBatchOwnerName'}
 
 ### Read record
 
