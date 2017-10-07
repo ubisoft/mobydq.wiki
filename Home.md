@@ -1,4 +1,6 @@
-# Summary
+# Getting Started
+Skip the bla bla and run your data quality indicators immediately here: [Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started). Or for more in-depth explanations on the framework you can refer to the documentation below.
+
 * [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
 * [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
   * [Data Model](https://github.com/alexisrolland/data-quality/wiki#data-model)
