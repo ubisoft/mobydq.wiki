@@ -76,7 +76,7 @@ The example below reads data in table batch_owner. The name of the class `BatchO
 If no argument is supplied to the `read()` function, the function returns the entire list of records from the table.
 
 ### Update Record
-The example below updates a batch owner in table batch_owner. 
+The example below updates a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to update data in the table are supplied as arguments to the `update()` function. In this case `name='MyNewBatchOwnerName'`. The argument `id` is mandatory as it is used to select the record to be updated. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the batch owner updated with name **MyNewBatchOwnerName**.
 
     import database
     
@@ -86,6 +86,7 @@ The example below updates a batch owner in table batch_owner.
     
     2017-10-07 21:06:56,875 - database - INFO - Select BatchOwner returned 1 records
     
+    # Update batch owner
     with database.DatabaseFunction('BatchOwner') as f:
         batchownerlist = f.update(id=batchownerlist[0].id, name='MyNewBatchOwnerName')
     
