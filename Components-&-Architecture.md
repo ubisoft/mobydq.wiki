@@ -56,7 +56,7 @@ The database module contains an additional class named `DatabaseFunction()` whic
 - `update(self, **kwargs)`
 - `delete(self, **kwargs)`
 
-## Database Operation Example
+## Database Operations (CRUD)
 ### Create Record
 The example below inserts a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to create the batch owner are supplied as arguments to the `create()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the newly created batch owner.
 
