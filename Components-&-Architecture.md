@@ -49,7 +49,7 @@ Log a data set for the corresponding indicator for the running batch. Returns ev
 4. `logevent(<indicator_id>, <batch_id>, 'Session stop', <optional_dataset>)`:
 Stop running session for the corresponding indicator for the running batch. Updates session status to succeeded. Returns event object.
 
-5. `[...]`: Repeat 2, 3, 4 for each indicator computed during the batch.
+5. `[...]`: Repeat steps 2, 3, 4 for each indicator computed during the batch.
 
 6. `logbatch(<batch_owner_name>, 'Batch stop')`: Stop running batch for the corresponding batch owner. Updates batch status to succeeded. Returns batch object.
 
