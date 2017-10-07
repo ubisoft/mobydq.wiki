@@ -13,6 +13,7 @@
   * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture-diagram)
   * [Python Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture)
     * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
+    * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
     * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
     * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
 * [Examples](https://github.com/alexisrolland/data-quality/wiki/Examples)
