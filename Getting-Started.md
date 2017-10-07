@@ -6,9 +6,9 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
     
 You will notice the file **data_quality.db** appears in the project folder `/data_quality/data_quality`
 
-# Create Batch Owner
-
 # Create Data Source
+
+# Create Batch Owner
 
 # Create Indicator
 
