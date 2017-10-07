@@ -19,29 +19,30 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
 * Maps database tables to SQLAlchemy class objects
 * Create, read, update or delete any record in the database. See class **DatabaseFunction** and its functions
 
-## Create database
+## Create Database
 To create the database **data_quality.db** and populate it with default list of values, execute the following command in your terminal window:
 
 `python3 database.py`
 
 Script can be re-run at will to repair missing tables or list of values.
 
-## Classes
+## Database Classes
 Each database table has a corresponding class with a similar name but without underscore and in camel case.
 <table>
-<th><td>Table</td><td>Class</td></th>
-<tr><td>batch</td><td>Batch</td><tr>
-<tr><td>batch_owner</td><td>BatchOwner</td><tr>
-<tr><td>data_source</td><td>DataSource</td><tr>
-<tr><td>data_source_type</td><td>DataSourceType</td><tr>
-<tr><td>event</td><td>Event</td><tr>
-<tr><td>event_type</td><td>EventType</td><tr>
-<tr><td>indicator</td><td>Indicator</td><tr>
-<tr><td>indicator_paramater</td><td>IndicatorParameter</td><tr>
-<tr><td>indicator_result</td><td>IndicatorResult</td><tr>
-<tr><td>indicator_type</td><td>IndicatorType</td><tr>
-<tr><td>session</td><td>Session</td><tr>
-<tr><td>status</td><td>Status</td><tr>
+<tr><th>Table</th><th>Class</th></tr>
+<tr><td>batch</td><td>Batch</td></tr>
+<tr><td>batch_owner</td><td>BatchOwner</td></tr>
+<tr><td>data_source</td><td>DataSource</td></tr>
+<tr><td>data_source_type</td><td>DataSourceType</td></tr>
+<tr><td>event</td><td>Event</td></tr>
+<tr><td>event_type</td><td>EventType</td></tr>
+<tr><td>indicator</td><td>Indicator</td></tr>
+<tr><td>indicator_paramater</td><td>IndicatorParameter</td></tr>
+<tr><td>indicator_result</td><td>IndicatorResult</td></tr>
+<tr><td>indicator_type</td><td>IndicatorType</td></tr>
+<tr><td>session</td><td>Session</td></tr>
+<tr><td>status</td><td>Status</td></tr>
+</table>
 
 ## Database operation example
 ### Create record
