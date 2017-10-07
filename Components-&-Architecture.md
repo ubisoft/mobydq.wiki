@@ -52,7 +52,7 @@ The database module contains an additional class named `DatabaseFunction()` whic
 
 ## Database Operation Example
 ### Create Record
-The example below creates a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to create the batch owner are supplied as arguments to the `create()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the newly created batch owner.
+The example below inserts a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to create the batch owner are supplied as arguments to the `create()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the newly created batch owner.
 
     import database
     
@@ -91,6 +91,17 @@ The example below updates a batch owner in table batch_owner. The name of the cl
         batchownerlist = f.update(id=batchownerlist[0].id, name='MyNewBatchOwnerName')
     
     2017-10-07 21:07:06,902 - database - INFO - BatchOwner with Id 1 updated
+
+### Delete Record
+The example below deletes a batch owner from table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to filter data in the table are supplied as arguments to the `delete()` function. In this case `name='MyNewBatchOwnerName'`. The function returns an empty list since the batch owner has been deleted.
+
+    import database
+    
+    # Delete batch owner
+    with database.DatabaseFunction('BatchOwner') as f:
+        batchownerlist = f.delete(name='MyNewBatchOwnerName')
+    
+    2017-10-07 23:32:56,102 - database - INFO - BatchOwner with values {'name': 'MyNewBatchOwnerName'} deleted
 
 # Indicator Module
 
