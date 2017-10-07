@@ -43,9 +43,14 @@ Starts a new running batch for the corresponding batch owner. Returns batch obje
 2. `logevent(<indicator_id>, <batch_id>, 'Session start', <optional_dataset>)`:
 Starts a new running session for the corresponding indicator for the running batch. Returns event object.
 
-* `logevent(<indicator_id>, <batch_id>, 'Data set', <optional_dataset>)`: Log a data set for the corresponding indicator for the running batch. Returns event object.
-* `logevent(<indicator_id>, <batch_id>, 'Session stop', <optional_dataset>)`: Stop running session for the corresponding indicator for the running batch. Updates session status to succeeded. Returns event object.
-* `[Repeat...]`: Repeat session start, data set, session stop for each indicator computed during the batch.
-* `logbatch(<batch_owner_name>, 'Batch stop')`: Stop running batch for the corresponding batch owner. Updates batch status to succeeded. Returns batch object.
+3. `logevent(<indicator_id>, <batch_id>, 'Data set', <optional_dataset>)`:
+Log a data set for the corresponding indicator for the running batch. Returns event object.
+
+4. `logevent(<indicator_id>, <batch_id>, 'Session stop', <optional_dataset>)`:
+Stop running session for the corresponding indicator for the running batch. Updates session status to succeeded. Returns event object.
+
+5. `[...]`: Repeat 2, 3, 4 for each indicator computed during the batch.
+
+6. `logbatch(<batch_owner_name>, 'Batch stop')`: Stop running batch for the corresponding batch owner. Updates batch status to succeeded. Returns batch object.
 
 # Data Quality Module
