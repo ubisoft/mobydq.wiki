@@ -13,7 +13,7 @@
 # Indicator
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
 * Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
-* The result of an indicator is a data set stored in Json format in the event table column `event_content`.
+* The result of an indicator is a data set stored in Json format in the event table column `content`.
 * The event containing the data set is of type `Data set`.
 * Supported types of operators to trigger alerts are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
@@ -179,7 +179,7 @@ Events are records logged into the event table to track what is happening during
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
 <tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
-<tr><td>event_content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
+<tr><td>content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
 <tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
