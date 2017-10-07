@@ -1,6 +1,7 @@
 # Summary
 * [Architecture](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture)
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
+* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
 
@@ -15,11 +16,8 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
   * [Data source types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source-type)
   * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator-type)
   * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event-type)
-* Create, read, update or delete any record in the database. See class **DatabaseFunction** and its functions:
-  * `create(self, **kwargs)`
-  * `read(self, **kwargs)`
-  * `update(self, **kwargs)`
-  * `delete(self, **kwargs)`
+* Maps database tables to SQLAlchemy class objects
+* Create, read, update or delete any record in the database. See class **DatabaseFunction** and its functions
 
 ## Create database
 To create the database **data_quality.db** and populate it with default list of values, execute the following command in your terminal window:
@@ -28,7 +26,43 @@ To create the database **data_quality.db** and populate it with default list of 
 
 Script can be re-run at will to repair missing tables or list of values.
 
-## Create or update indicators
+## Classes
+Each database table has a corresponding class with a similar name but without underscore and in camel case.
+<table>
+<th><td>Table</td><td>Class</td></th>
+<tr><td>batch</td><td>Batch</td><tr>
+<tr><td>batch_owner</td><td>BatchOwner</td><tr>
+<tr><td>data_source</td><td>DataSource</td><tr>
+<tr><td>data_source_type</td><td>DataSourceType</td><tr>
+<tr><td>event</td><td>Event</td><tr>
+<tr><td>event_type</td><td>EventType</td><tr>
+<tr><td>indicator</td><td>Indicator</td><tr>
+<tr><td>indicator_paramater</td><td>IndicatorParameter</td><tr>
+<tr><td>indicator_result</td><td>IndicatorResult</td><tr>
+<tr><td>indicator_type</td><td>IndicatorType</td><tr>
+<tr><td>session</td><td>Session</td><tr>
+<tr><td>status</td><td>Status</td><tr>
+
+## Database operation example
+### Create record
+The example below creates a batch owner in table batch_owner. The name of the 
+    import database
+    with database.DatabaseFunction('BatchOwner') as f:
+        batchownerlist = f.create(name='MyBatchOwnerName')
+    
+    2017-10-07 20:00:58,380 - database - INFO - BatchOwner created with values: {'name': 'MyBatchOwnerName'}
+
+### Read record
+
+    import database
+    with database.DatabaseFunction('BatchOwner') as f:
+        batchownerlist = f.read(name='MyBatchOwnerName')
+    
+    2017-10-07 20:07:11,559 - database - INFO - Select BatchOwner returned 1 records
+
+### Read all records
+
+# Indicator Module
 
 # Event Module
 The module **event.py** logs the events sent by data quality indicators when they are computed. It controls the data integrity between indicators, sessions and batches by making sure the sequence of events it receives is valid. It performs the following tasks:
@@ -37,20 +71,27 @@ The module **event.py** logs the events sent by data quality indicators when the
 - Insert events
 
 A regular batch of indicators triggers the following sequence of functions:
-1. `logbatch(<batch_owner_name>, 'Batch start')`:
-Starts a new running batch for the corresponding batch owner. Returns batch object.
 
-2. `logevent(<indicator_id>, <batch_id>, 'Session start', <optional_dataset>)`:
-Starts a new running session for the corresponding indicator for the running batch. Returns event object.
+1. Start a new running batch for your batch owner.
 
-3. `logevent(<indicator_id>, <batch_id>, 'Data set', <optional_dataset>)`:
-Log a data set for the corresponding indicator for the running batch. Returns event object.
+`logbatch(<batch_owner_name>, 'Batch start')`
 
-4. `logevent(<indicator_id>, <batch_id>, 'Session stop', <optional_dataset>)`:
-Stop running session for the corresponding indicator for the running batch. Updates session status to succeeded. Returns event object.
+2. Start a new running session for your indicator for the corresponding running batch.
 
-5. `[...]`: Repeat steps 2, 3, 4 for each indicator computed during the batch.
+`logevent(<indicator_id>, <batch_id>, 'Session start', <optional_dataset>)`
 
-6. `logbatch(<batch_owner_name>, 'Batch stop')`: Stop running batch for the corresponding batch owner. Updates batch status to succeeded. Returns batch object.
+3. Log a data set for your indicator.
+
+`logevent(<indicator_id>, <batch_id>, 'Data set', <optional_dataset>)`
+
+4. Stop running session for your indicator 
+
+`logevent(<indicator_id>, <batch_id>, 'Session stop', <optional_dataset>)`
+
+5. Repeat steps 2, 3, 4 for each indicator computed during the batch.
+
+6. Stop running batch for your batch owner.
+
+`logbatch(<batch_owner_name>, 'Batch stop')`
 
 # Data Quality Module
