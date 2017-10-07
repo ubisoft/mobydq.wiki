@@ -64,5 +64,6 @@ This translates into the following types of indicators:
 
 ## Python Modules
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
+* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
