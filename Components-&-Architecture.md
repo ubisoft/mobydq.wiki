@@ -37,11 +37,10 @@ The module **event.py** logs the events sent by data quality indicators when the
 - Insert events
 
 A regular batch of indicators triggers the following sequence of functions:
-* `logbatch(<batch_owner_name>, 'Batch start')`
- Opens a new running batch for the corresponding batch owner.
-  * `logevent(<indicator_id>, <batch_id>, 'Session start', <optional_dataset>)`
-  * `logevent(<indicator_id>, <batch_id>, 'Data set', <optional_dataset>)`
-  * `logevent(<indicator_id>, <batch_id>, 'Session stop', <optional_dataset>)`
-* `logbatch(<batch_owner_name>, 'Batch stop')`
+* `logbatch(<batch_owner_name>, 'Batch start')`: Starts a new running batch for the corresponding batch owner. Returns batch object.
+  * `logevent(<indicator_id>, <batch_id>, 'Session start', <optional_dataset>)`: Starts a new running session for the corresponding indicator for the running batch. Returns event object.
+  * `logevent(<indicator_id>, <batch_id>, 'Data set', <optional_dataset>)`: Log a data set for the corresponding indicator for the running batch. Returns event object.
+  * `logevent(<indicator_id>, <batch_id>, 'Session stop', <optional_dataset>)`: Stop running session for the corresponding indicator for the running batch. Updates session status to succeeded. Returns event object.
+* `logbatch(<batch_owner_name>, 'Batch stop')`: Stop running batch for the corresponding batch owner. Updates batch status to succeeded. Returns batch object.
 
 # Data Quality Module
