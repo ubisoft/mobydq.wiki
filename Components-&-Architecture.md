@@ -1,6 +1,13 @@
 # Summary
 * [Architecture](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture)
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
+  * [Create Database](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#create-database)
+  * [Database Classes](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-classes)
+  * [Database Operations (CRUD)](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-operations-crud)
+    * [Create Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#create-record)
+    * [Read Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#read-record)
+    * [Update Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#update-record)
+    * [Delete Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#delete-record)
 * [Data Source Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-source-module)
 * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
 * [Batch Owner Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#batch-owner-module)
