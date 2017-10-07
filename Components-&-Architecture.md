@@ -44,27 +44,52 @@ Each database table has a corresponding class with a similar name but without un
 <tr><td>status</td><td>Status</td></tr>
 </table>
 
-## Database operation example
-### Create record
-The example below creates a batch owner in table batch_owner.
-- The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`.
-- The attributes used to create the batch owner are supplied as arguments to the `create()` function. In this case `name='MyBatchOwnerName'`.
-- The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the newly created batch owner.
+The database module contains an additional class named `DatabaseFunction()` which contains the functions used to perform database operations:
+- `create(self, **kwargs)`
+- `read(self, **kwargs)`
+- `update(self, **kwargs)`
+- `delete(self, **kwargs)`
 
-import database
-with database.DatabaseFunction('BatchOwner') as f:
-batchownerlist = f.create(name='MyBatchOwnerName')
-2017-10-07 20:00:58,380 - database - INFO - BatchOwner created with values: {'name': 'MyBatchOwnerName'}
-
-### Read record
+## Database Operation Example
+### Create Record
+The example below creates a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to create the batch owner are supplied as arguments to the `create()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the newly created batch owner.
 
     import database
+    
+    # Create batch owner
+    with database.DatabaseFunction('BatchOwner') as f:
+        batchownerlist = f.create(name='MyBatchOwnerName')
+    
+    2017-10-07 20:00:58,380 - database - INFO - BatchOwner created with values: {'name': 'MyBatchOwnerName'}
+
+### Read Record
+The example below reads data in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to filter data in the table are supplied as arguments to the `read()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the batch owner with name **MyBatchOwnerName**.
+
+    import database
+    
+    # Get batch owner
     with database.DatabaseFunction('BatchOwner') as f:
         batchownerlist = f.read(name='MyBatchOwnerName')
     
     2017-10-07 20:07:11,559 - database - INFO - Select BatchOwner returned 1 records
 
-### Read all records
+If no argument is supplied to the `read()` function, the function returns the entire list of records from the table.
+
+### Update Record
+The example below updates a batch owner in table batch_owner. 
+
+    import database
+    
+    # Get batch owner Id
+    with database.DatabaseFunction('BatchOwner') as f:
+        batchownerlist = f.read(name='MyBatchOwnerName')
+    
+    2017-10-07 21:06:56,875 - database - INFO - Select BatchOwner returned 1 records
+    
+    with database.DatabaseFunction('BatchOwner') as f:
+        batchownerlist = f.update(id=batchownerlist[0].id, name='MyNewBatchOwnerName')
+    
+    2017-10-07 21:07:06,902 - database - INFO - BatchOwner with Id 1 updated
 
 # Indicator Module
 
