@@ -1,9 +1,14 @@
 # Summary
 * [Architecture](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture)
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
+* [Data Source Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-source-module)
 * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
+* [Batch Owner Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#batch-owner-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
-* [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
+* [Data Quality Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
+  * Completeness
+  * Timeliness
+  * Validity
 
 # Architecture Diagram
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
@@ -103,7 +108,11 @@ The example below deletes a batch owner from table batch_owner. The name of the 
     
     2017-10-07 23:32:56,102 - database - INFO - BatchOwner with values {'name': 'MyNewBatchOwnerName'} deleted
 
+# Data Source Module
+
 # Indicator Module
+
+# Batch Owner Module
 
 # Event Module
 The module **event.py** logs the events sent by data quality indicators when they are computed. It controls the data integrity between indicators, sessions and batches by making sure the sequence of events it receives is valid. It performs the following tasks:
