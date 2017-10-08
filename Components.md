@@ -97,11 +97,7 @@ with database.DatabaseFunction('BatchOwner') as f:
     batchownerlist = f.delete(name='MyNewBatchOwnerName')
 ```
 
-# Data Source Module
-
 # Indicator Module
-
-# Batch Owner Module
 
 # Event Module
 The module **event.py** logs the events sent by data quality indicators when they are computed. It controls the data integrity between indicators, sessions and batches by making sure the sequence of events it receives is valid. It performs the following tasks:
@@ -132,5 +128,3 @@ event.logevent(1, batch.id, 'Session stop')
 #5. Stop running batch for your batch owner.
 event.logbatch('MyBatchOwnerName', 'Batch stop')
 ```
-
-# Data Quality Module
