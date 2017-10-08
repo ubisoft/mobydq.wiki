@@ -8,7 +8,7 @@ A data quality indicator computes a data set on one or several data sources in o
 * The event containing the data set is of type `Data set`.
 * Supported types of operators to trigger alerts are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
 <tr><td>indicator</td><td>Text</td><td>Name of the indicator.</td></tr>
@@ -24,32 +24,32 @@ A data quality indicator computes a data set on one or several data sources in o
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-## Indicator Type
+# Indicator Type
 The type of indicator is used to determine which function of the framework should be used to evaluate the quality level of the data.
 * The indicator's `alert_threshold `has a different definition depending on the indicator type.
 * The list of indicator parameters is different depending on the indicator type.
 * See specificity of each indicator type below.
 
-### Completeness
+## Completeness
 A completeness indicators connects to two different data sources, one **source** and a **target**. It computes a data set with potentially several dimensions and measures on each of the data source and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow: `(Measure from target request - Measure from source request) / Measure from source request`. It triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for completeness indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
 * The percentage of difference is compared to the alert threshold in **absolute value**.
 
-### Freshness
+## Freshness
 A freshness indicator typically connects to one data source called **target**. It computes the last updated timestamp on it and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow: `Current Timestamp - Last updated timestamp from target request`. It triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for freshness indicators are: `Target`, `Target request`, `Dimensions`, `Measures`.
 * The `Measures` parameter must be set to `last_update`.
 
-### Latency
+## Latency
 A latency indicator typically connects to two different data sources, one called **source** and the other one called **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow: `Last updated timestamp from source request - Last updated timestamp from target request`. It triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for latency indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
 * The `Measures` parameter should be set to `last_update`.
 
-### Validity
+## Validity
 A validity indicator typically connects to one data source called **target**. It computes a data set on it with potentially several dimensions and measures. For each measure of each record, the framework compares the result to the alert threshold based on the operator defined for the indicator and triggers an alert if the condition is met.
 * Indicator parameters used for validity indicators are: `Target`, `Target request`, `Dimensions`, `Measures`
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_type_id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
 <tr><td>indicator_type</td><td>Text</td><td>Type of indicator.</td></tr>
@@ -59,7 +59,7 @@ A validity indicator typically connects to one data source called **target**. It
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-### List of values
+## List of values
 <table><tr><th>indicator_type_id</th><th>indicator_type</th><th>module</th><th>function</th></tr>
 <tr><td>1</td><td>Completeness</td><td>completeness</td><td>evaluatecompleteness</td></tr>
 <tr><td>2</td><td>Freshness</td><td>timeliness</td><td>evaluatefreshness</td></tr>
@@ -67,7 +67,7 @@ A validity indicator typically connects to one data source called **target**. It
 <tr><td>4</td><td>Validity</td><td>validity</td><td>evaluatevalidity</td></tr>
 </table>
 
-## Indicator Parameter
+# Indicator Parameter
 Parameters used to compute an indicator. Possible parameters are:
 
 - `Source`: Name of the data source which serves as a reference to evaluate the quality level of the data.
@@ -77,7 +77,7 @@ Parameters used to compute an indicator. Possible parameters are:
 - `Dimensions`: Comma separated list of values to indicate dimensions names in source request and target request. Both source and target requests must have the same list and order of dimensions.
 - `Measures`: Comma separated list of values to indicate measures names in source request and target request. Both source and target requests must have the same list and order of measures.
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_parameter_id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
 <tr><td>indicator_parameter</td><td>Text</td><td>Indicator parameter name.</td></tr>
@@ -87,10 +87,10 @@ Parameters used to compute an indicator. Possible parameters are:
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-## Indicator Result
+# Indicator Result
 Aggregate table used to store generic indicator results to facilitate reporting.
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_result_id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the result.</td></tr>
@@ -111,7 +111,7 @@ A data source is a system containing or exposing data and on which you wish to c
 * Supported types of data sources are: `Database`, `Api`, `File`
 * Passwords are stored encrypted
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
 <tr><td>data_source</td><td>Text</td><td>Name of the data source.</td></tr>
@@ -123,11 +123,11 @@ A data source is a system containing or exposing data and on which you wish to c
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-## Data Source Type
+# Data Source Type
 List of values to define the type of a data source.
 * For each type of data source `Source request` and `Target request` use different query languages
 
-### Database
+## Database
 For database data sources. Source and target requests use the SQL language corresponding to the database engine of the data source (Transact-SQL for Microsoft SQL Server, PL/SQL for Oracle databases, etc...).
 
 Example of Source or Target Request:
@@ -139,10 +139,10 @@ and day < current_date
 group by date, country
 ```
 
-### Api
-This is yet to be implemented.
+## Api
+**This is yet to be implemented.**
 
-For RESTful API data sources. Source and target requests use a custom JSON object providing the parameters used to call the API endpoint and manipulates its response.
+For RESTful API data sources. Source and target requests use a custom JSON object which provides the parameters used to call the API endpoint and manipulate the response object.
 
 Example of Source or Target Request:
 ```
@@ -154,8 +154,19 @@ Example of Source or Target Request:
 }
 ```
 
-### File
-This is yet to be implemented.
+## File
+**This is yet to be implemented.**
+
+For file data sources. Source and target requests use a custom JSON object which provides the parameters used to read the file and manipulate its content. Supported file types are the ones supported by `pandas` python library (csv, excel, json...).
+
+Example of Source or Target Request:
+```
+{
+    "path": "/home/folder/sales.csv",
+    "dimensions": ["day", "country"],
+    "measures": ["quantity", "amount"]
+}
+```
 
 ### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
