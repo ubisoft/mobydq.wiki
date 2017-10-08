@@ -168,7 +168,7 @@ Example of Source or Target Request:
 }
 ```
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
 <tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
@@ -176,7 +176,7 @@ Example of Source or Target Request:
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-### List of values
+## List of values
 <table><tr><th>data_source_type_id</th><th>data_source_type</th></tr>
 <tr><td>1</td><td>Database</td></tr>
 <tr><td>2</td><td>Api</td></tr>
@@ -192,7 +192,7 @@ A batch is used to group indicators which are executed on the same schedule.
 * Within a batch, indicators are executed sequentially.
 * If you need to run several indicators in parallel they should be configured with different batch owners.
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
@@ -201,10 +201,10 @@ A batch is used to group indicators which are executed on the same schedule.
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-## Batch Owner
+# Batch Owner
 A batch owner is used to group collections of indicators to be executed during the same batch.
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
 <tr><td>batch_owner</td><td>Text</td><td>Name of the batch owner.</td></tr>
@@ -218,7 +218,7 @@ A session is an instance of an indicator which is generated when it is executed.
 * The natural key of a session is the combination of an `indicator_id` and a `batch_id`.
 * **An indicator can have only one running session at a time.**
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>session_id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
@@ -232,7 +232,7 @@ A session is an instance of an indicator which is generated when it is executed.
 Events are records logged into the event table to track what is happening during the execution of an indicator.
 * Supported types of events are: `Session start`, `Session stop`, `Error`, `Data set`
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
 <tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
@@ -242,8 +242,8 @@ Events are records logged into the event table to track what is happening during
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-## Event Type
-### Table
+# Event Type
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
 <tr><td>event_type</td><td>Text</td><td>Type of event.</td></tr>
@@ -251,7 +251,7 @@ Events are records logged into the event table to track what is happening during
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-### List of values
+## List of values
 <table><tr><th>event_type_id</th><th>event_type</th></tr>
 <tr><td>1</td><td>Session start</td></tr>
 <tr><td>2</td><td>Session stop</td></tr>
@@ -262,7 +262,7 @@ Events are records logged into the event table to track what is happening during
 # Status
 List of values used for both batch and session to indicate their current status.
 
-### Table
+## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>status_id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
 <tr><td>status</td><td>Text</td><td>Status.</td></tr>
@@ -270,7 +270,7 @@ List of values used for both batch and session to indicate their current status.
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-### List of values
+## List of values
 <table><tr><th>status_id</th><th>status</th></tr>
 <tr><td>1</td><td>Running</td></tr>
 <tr><td>2</td><td>Succeeded</td></tr>
