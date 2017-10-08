@@ -34,8 +34,10 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
 ## Create Database
 To create the database **data_quality.db** and populate it with default list of values, execute the following command in your terminal window:
 
-    cd data_quality/data_quality
-    python3 database.py
+```
+cd data_quality/data_quality
+python3 database.py
+```
 
 Script can be re-run at will to repair missing tables or list of values.
 
@@ -67,54 +69,52 @@ The database module contains an additional class named `DatabaseFunction()` whic
 ### Create Record
 The example below inserts a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to create the batch owner are supplied as arguments to the `create()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the newly created batch owner.
 
-    import database
+```python
+import database
     
-    # Create batch owner
-    with database.DatabaseFunction('BatchOwner') as f:
-        batchownerlist = f.create(name='MyBatchOwnerName')
-    
-    2017-10-07 20:00:58,380 - database - INFO - BatchOwner created with values: {'name': 'MyBatchOwnerName'}
+# Create batch owner
+with database.DatabaseFunction('BatchOwner') as f:
+    batchownerlist = f.create(name='MyBatchOwnerName')
+```
 
 ### Read Record
 The example below reads data in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to filter data in the table are supplied as arguments to the `read()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the batch owner with name **MyBatchOwnerName**.
 
-    import database
-    
-    # Get batch owner
-    with database.DatabaseFunction('BatchOwner') as f:
-        batchownerlist = f.read(name='MyBatchOwnerName')
-    
-    2017-10-07 20:07:11,559 - database - INFO - Select BatchOwner returned 1 records
+```python
+import database
+
+# Get batch owner
+with database.DatabaseFunction('BatchOwner') as f:
+    batchownerlist = f.read(name='MyBatchOwnerName')
+```
 
 If no argument is supplied to the `read()` function, the function returns the entire list of records from the table.
 
 ### Update Record
 The example below updates a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to update data in the table are supplied as arguments to the `update()` function. In this case `name='MyNewBatchOwnerName'`. The argument `id` is mandatory as it is used to select the record to be updated. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the batch owner updated with name **MyNewBatchOwnerName**.
 
-    import database
+```python
+import database
     
-    # Get batch owner Id
-    with database.DatabaseFunction('BatchOwner') as f:
-        batchownerlist = f.read(name='MyBatchOwnerName')
+# Get batch owner Id
+with database.DatabaseFunction('BatchOwner') as f:
+    batchownerlist = f.read(name='MyBatchOwnerName')
     
-    2017-10-07 21:06:56,875 - database - INFO - Select BatchOwner returned 1 records
-    
-    # Update batch owner
-    with database.DatabaseFunction('BatchOwner') as f:
-        batchownerlist = f.update(id=batchownerlist[0].id, name='MyNewBatchOwnerName')
-    
-    2017-10-07 21:07:06,902 - database - INFO - BatchOwner with Id 1 updated
+# Update batch owner
+with database.DatabaseFunction('BatchOwner') as f:
+    batchownerlist = f.update(id=batchownerlist[0].id, name='MyNewBatchOwnerName')
+```
 
 ### Delete Record
 The example below deletes a batch owner from table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `DatabaseFunction()`. The attributes used to filter data in the table are supplied as arguments to the `delete()` function. In this case `name='MyNewBatchOwnerName'`. The function returns an empty list since the batch owner has been deleted.
 
-    import database
-    
-    # Delete batch owner
-    with database.DatabaseFunction('BatchOwner') as f:
-        batchownerlist = f.delete(name='MyNewBatchOwnerName')
-    
-    2017-10-07 23:32:56,102 - database - INFO - BatchOwner with values {'name': 'MyNewBatchOwnerName'} deleted
+```python
+import database
+
+# Delete batch owner
+with database.DatabaseFunction('BatchOwner') as f:
+    batchownerlist = f.delete(name='MyNewBatchOwnerName')
+```
 
 # Data Source Module
 
