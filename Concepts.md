@@ -1,12 +1,3 @@
-# Summary
-* [Data Model](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-model)
-* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
-* [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source)
-* [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch)
-* [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
-* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event)
-* [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
-
 # Data Model
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
