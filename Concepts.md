@@ -8,7 +8,6 @@ A data quality indicator computes a data set on one or several data sources in o
 * The event containing the data set is of type `Data set`.
 * Supported types of operators to trigger alerts are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
-## Indicator
 ### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
@@ -112,7 +111,6 @@ A data source is a system containing or exposing data and on which you wish to c
 * Supported types of data sources are: `Database`, `Api`, `File`
 * Passwords are stored encrypted
 
-## Data Source
 ### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
@@ -183,7 +181,6 @@ A batch is used to group indicators which are executed on the same schedule.
 * Within a batch, indicators are executed sequentially.
 * If you need to run several indicators in parallel they should be configured with different batch owners.
 
-## Batch
 ### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
@@ -210,7 +207,6 @@ A session is an instance of an indicator which is generated when it is executed.
 * The natural key of a session is the combination of an `indicator_id` and a `batch_id`.
 * **An indicator can have only one running session at a time.**
 
-## Session
 ### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>session_id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
@@ -225,7 +221,6 @@ A session is an instance of an indicator which is generated when it is executed.
 Events are records logged into the event table to track what is happening during the execution of an indicator.
 * Supported types of events are: `Session start`, `Session stop`, `Error`, `Data set`
 
-## Event
 ### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
@@ -256,7 +251,6 @@ Events are records logged into the event table to track what is happening during
 # Status
 List of values used for both batch and session to indicate their current status.
 
-## Status
 ### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>status_id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
