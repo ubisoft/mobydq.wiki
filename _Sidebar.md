@@ -13,12 +13,12 @@
 
 [**Components**](https://github.com/alexisrolland/data-quality/wiki/Components)
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
-* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
+* [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-quality-module)
+* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
 * [Data Source Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-source-module)
 * [Batch Owner Module](https://github.com/alexisrolland/data-quality/wiki/Components#batch-owner-module)
-* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components#event-module)
-* [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-quality-module)
+* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
 
 [**Examples**](https://github.com/alexisrolland/data-quality/wiki/Examples)
 * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness)
