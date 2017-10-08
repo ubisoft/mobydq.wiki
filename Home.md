@@ -1,29 +1,3 @@
-# Getting Started
-Skip the bla bla and run your data quality indicators immediately by following the [Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started) tutorial. Or for a better understanding of the framework concepts and how it works you can refer to the documentation below.
-
-* [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
-* [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
-  * [Data Model](https://github.com/alexisrolland/data-quality/wiki#data-model)
-  * [Definitions](https://github.com/alexisrolland/data-quality/wiki#definitions)
-    * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
-    * [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source)
-    * [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch)
-    * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
-    * [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event)
-    * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
-* [Components & Architecture](https://github.com/alexisrolland/data-quality/wiki#components--architecture)
-  * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture-diagram)
-  * [Python Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture)
-    * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
-    * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
-    * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
-    * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
-* [Examples](https://github.com/alexisrolland/data-quality/wiki/Examples)
-  * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness)
-  * [Freshness](https://github.com/alexisrolland/data-quality/wiki/Examples#freshness)
-  * [Latency](https://github.com/alexisrolland/data-quality/wiki/Examples#latency)
-  * [Validity](https://github.com/alexisrolland/data-quality/wiki/Examples#validity)
-
 # Introduction
 The objective of this framework is to provide a solution for data engineering teams to automate data quality checks on their data pipeline, capture data quality issues and trigger alerts in case of anomaly, regardless of the data sources they use.
 
@@ -48,7 +22,10 @@ This translates into the following types of indicators:
 <tr><td>Validity</td><td>Number of records which are not compliant with business rules.</td></tr>
 </table>
 
-# Concepts & Definitions
+# Getting Started
+Skip the bla bla and run your data quality indicators immediately by following the [Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started) tutorial. Or for a better understanding of the framework concepts and how it works you can refer to the documentation below.
+
+# Concepts
 ## Data Model
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
@@ -60,7 +37,7 @@ This translates into the following types of indicators:
 * [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event)
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
 
-# Components & Architecture
+# Components
 ## Architecture Diagram
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
