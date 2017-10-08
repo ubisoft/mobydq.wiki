@@ -15,8 +15,8 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
 ## Create Database
 To create the database **data_quality.db** and populate it with default list of values, execute the following command in your terminal window:
 
-```
-cd data_quality/data_quality
+```shellsession
+cd data_quality/
 python3 database.py
 ```
 
