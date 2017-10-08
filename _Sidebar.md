@@ -1,8 +1,8 @@
-[Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
+[**Introduction**](https://github.com/alexisrolland/data-quality/wiki#introduction)
 
-[Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started)
+[**Getting Started**](https://github.com/alexisrolland/data-quality/wiki/Getting-Started)
 
-[Concepts](https://github.com/alexisrolland/data-quality/wiki/Concepts)
+[**Concepts**](https://github.com/alexisrolland/data-quality/wiki/Concepts)
 * [Data Model](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-model)
 * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
 * [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source)
@@ -11,14 +11,14 @@
 * [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts#status)
 
-[Components](https://github.com/alexisrolland/data-quality/wiki/Components)
+[**Components**](https://github.com/alexisrolland/data-quality/wiki/Components)
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
 * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components#event-module)
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-quality-module)
 
-[Examples](https://github.com/alexisrolland/data-quality/wiki/Examples)
+[**Examples**](https://github.com/alexisrolland/data-quality/wiki/Examples)
 * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness)
 * [Freshness](https://github.com/alexisrolland/data-quality/wiki/Examples#freshness)
 * [Latency](https://github.com/alexisrolland/data-quality/wiki/Examples#latency)
