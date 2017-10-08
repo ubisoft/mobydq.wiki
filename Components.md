@@ -1,5 +1,5 @@
 # Architecture Diagram
-![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
+![Architecture](https://github.com/alexisrolland/data-quality/blob/master/doc/architecture.png)
 
 # Database Module
 The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database, such as:
