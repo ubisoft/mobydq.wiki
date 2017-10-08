@@ -9,6 +9,7 @@ A data quality indicator computes a data set on one or several data sources in o
 * Supported types of operators to trigger alerts are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
 ## Indicator
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
 <tr><td>indicator</td><td>Text</td><td>Name of the indicator.</td></tr>
@@ -49,6 +50,7 @@ A latency indicator typically connects to two different data sources, one called
 A validity indicator typically connects to one data source called **target**. It computes a data set on it with potentially several dimensions and measures. For each measure of each record, the framework compares the result to the alert threshold based on the operator defined for the indicator and triggers an alert if the condition is met.
 * Indicator parameters used for validity indicators are: `Target`, `Target request`, `Dimensions`, `Measures`
 
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_type_id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
 <tr><td>indicator_type</td><td>Text</td><td>Type of indicator.</td></tr>
@@ -76,6 +78,7 @@ Parameters used to compute an indicator. Possible parameters are:
 - `Dimensions`: Comma separated list of values to indicate dimensions names in source request and target request. Both source and target requests must have the same list and order of dimensions.
 - `Measures`: Comma separated list of values to indicate measures names in source request and target request. Both source and target requests must have the same list and order of measures.
 
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_parameter_id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
 <tr><td>indicator_parameter</td><td>Text</td><td>Indicator parameter name.</td></tr>
@@ -88,6 +91,7 @@ Parameters used to compute an indicator. Possible parameters are:
 ## Indicator Result
 Aggregate table used to store generic indicator results to facilitate reporting.
 
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_result_id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the result.</td></tr>
@@ -109,6 +113,7 @@ A data source is a system containing or exposing data and on which you wish to c
 * Passwords are stored encrypted
 
 ## Data Source
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
 <tr><td>data_source</td><td>Text</td><td>Name of the data source.</td></tr>
@@ -154,6 +159,7 @@ Example of Source or Target Request:
 ### File
 This is yet to be implemented.
 
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
 <tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
@@ -178,6 +184,7 @@ A batch is used to group indicators which are executed on the same schedule.
 * If you need to run several indicators in parallel they should be configured with different batch owners.
 
 ## Batch
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
@@ -189,6 +196,7 @@ A batch is used to group indicators which are executed on the same schedule.
 ## Batch Owner
 A batch owner is used to group collections of indicators to be executed during the same batch.
 
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
 <tr><td>batch_owner</td><td>Text</td><td>Name of the batch owner.</td></tr>
@@ -203,6 +211,7 @@ A session is an instance of an indicator which is generated when it is executed.
 * **An indicator can have only one running session at a time.**
 
 ## Session
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>session_id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
@@ -217,6 +226,7 @@ Events are records logged into the event table to track what is happening during
 * Supported types of events are: `Session start`, `Session stop`, `Error`, `Data set`
 
 ## Event
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
 <tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
@@ -227,6 +237,7 @@ Events are records logged into the event table to track what is happening during
 </table>
 
 ## Event Type
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
 <tr><td>event_type</td><td>Text</td><td>Type of event.</td></tr>
@@ -246,6 +257,7 @@ Events are records logged into the event table to track what is happening during
 List of values used for both batch and session to indicate their current status.
 
 ## Status
+### Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>status_id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
 <tr><td>status</td><td>Text</td><td>Status.</td></tr>
