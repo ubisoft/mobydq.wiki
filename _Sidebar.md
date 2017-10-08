@@ -1,5 +1,6 @@
-* [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
-* [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
+# [Introduction](https://github.com/alexisrolland/data-quality/wiki#introduction)
+# [Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started)
+# [Concepts & Definitions](https://github.com/alexisrolland/data-quality/wiki#concepts--definitions)
   * [Data Model](https://github.com/alexisrolland/data-quality/wiki#data-model)
   * [Definitions](https://github.com/alexisrolland/data-quality/wiki#definitions)
     * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
