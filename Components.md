@@ -111,24 +111,26 @@ The module **event.py** logs the events sent by data quality indicators when the
 
 A regular batch of indicators triggers the following sequence of functions. The example below assumes we have a batch owner with `name=MyBatchOwnerName` and an indicator with `Id=1`:
 
-    import event
+```python
+import event
 
-    #1. Start a new running batch for your batch owner
-    batch = event.logbatch('MyBatchOwnerName', 'Batch start')
+#1. Start a new running batch for your batch owner
+batch = event.logbatch('MyBatchOwnerName', 'Batch start')
 
-    #2. Start a new running session for your indicator for the corresponding running batch.
-    event.logevent(1, batch.id, 'Session start')
+#2. Start a new running session for your indicator for the corresponding running batch.
+event.logevent(1, batch.id, 'Session start')
 
-    #3. Log a data set for your indicator.
-    dataset = {'key':'value'}
-    event.logevent(1, batch.id, 'Data set', dataset)
+#3. Log a data set for your indicator.
+dataset = {'key':'value'}
+event.logevent(1, batch.id, 'Data set', dataset)
 
-    #4. Stop running session for your indicator 
-    event.logevent(1, batch.id, 'Session stop')
+#4. Stop running session for your indicator 
+event.logevent(1, batch.id, 'Session stop')
 
-    # [...] Repeat steps 2, 3, 4 for each indicator computed during the batch.
+# [...] Repeat steps 2, 3, 4 for each indicator computed during the batch.
 
-    #5. Stop running batch for your batch owner.
-    event.logbatch('MyBatchOwnerName', 'Batch stop')
+#5. Stop running batch for your batch owner.
+event.logbatch('MyBatchOwnerName', 'Batch stop')
+```
 
 # Data Quality Module
