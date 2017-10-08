@@ -69,14 +69,12 @@ A validity indicator typically connects to one data source called **target**. It
 ## Indicator Parameter
 A set of keys and values defined to compute an indicator. Possible parameters are:
 
-| Parameter name | Description |
-| -------------- | ----------- |
-| `Source` | Name of the data source which serves as a reference to evaluate the quality level of the data. |
-| `Source request` | SQL query used to compute data set on the `source`. |
-| `Target` | Name of the data source on which to evaluate the quality level of the data. |
-| `Target request` | SQL query used to compute data set on the `target`. |
-| `Dimensions` | Comma separated list of values to indicate dimensions names in `Source request` and `Target request`. |
-| `Measures` | Comma separated list of values to indicate measures names in `Source request` and `Target request`. |
+- `Source`: Name of the data source which serves as a reference to evaluate the quality level of the data.
+- `Source request`: SQL query used to compute data set on the source.
+- `Target`: Name of the data source on which to evaluate the quality level of the data.
+- `Target request`: SQL query used to compute data set on the target.
+- `Dimensions`: Comma separated list of values to indicate dimensions names in source request and target request. Both source and target requests must have the same list and order of dimensions.
+- `Measures`: Comma separated list of values to indicate measures names in source request and target request. Both source and target requests must have the same list and order of measures.
 
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_parameter_id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
