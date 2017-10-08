@@ -2,13 +2,13 @@
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
 # Indicator
+## Indicator
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
 * Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
 * The result of an indicator is a data set stored in Json format in the event table column `content`.
 * The event containing the data set is of type `Data set`.
 * Supported types of operators to trigger alerts are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
-## Indicator
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
 <tr><td>indicator</td><td>Text</td><td>Name of the indicator.</td></tr>
@@ -31,7 +31,7 @@ The type of indicator is used to determine which function of the framework shoul
 * See specificity of each indicator type below.
 
 ### Completeness
-A completeness indicators connects to two different data sources, one **source** and a **target**. It computes a data set with potentially several dimensions and measures on each of the data source and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** and triggers an alert based on the operator and threshold value defined for the indicator.
+A completeness indicators connects to two different data sources, one **source** and a **target**. It computes a data set with potentially several dimensions and measures on each of the data source and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow: `(Measure from target request - Measure from source request) / Measure from source request`. It triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for completeness indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
 * The percentage of difference is compared to the alert threshold in **absolute value**.
 
