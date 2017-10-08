@@ -8,7 +8,7 @@
 * [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
 * [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
 * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts#status)
-### [Components](https://github.com/alexisrolland/data-quality/wiki#Components)
+### [Components](https://github.com/alexisrolland/data-quality/wiki/Components)
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
 * [Python Modules](https://github.com/alexisrolland/data-quality/wiki/Components)
   * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
