@@ -1,5 +1,5 @@
 # Data Model
-![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
+![Data model](https://github.com/alexisrolland/data-quality/blob/master/doc/data_model.png)
 
 # Indicator
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
