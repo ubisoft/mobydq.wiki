@@ -12,7 +12,7 @@ You will notice the file **data_quality.db** appears in the project folder `data
 # Create Data Source
 Data sources are systems to which the data quality framework connects to compute data quality indicators. To create a data source you can call the module **database.py** with two arguments, the `create` function and the `DataSource` class. You will be prompted to enter the data source attributes in JSON format on one line:
 
-```
+```shell
 $ python3 database.py create DataSource
 Enter attributes of the DataSource to be created in JSON format.
 Example {"attribute1": "Value 1", "attribute2": "Value 2"}:
