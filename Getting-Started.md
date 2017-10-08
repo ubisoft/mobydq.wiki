@@ -16,6 +16,16 @@ Data sources are systems to which the data quality framework connects to compute
 $ python3 database.py create DataSource
 Enter attributes of the DataSource to be created in JSON format.
 Example {"attribute1": "Value 1", "attribute2": "Value 2"}:
+```
+
+An object from the class `DataSource` has the following attributes:
+- `name`
+- `dataSourceTypeId`
+- `connectionString`
+- `login`
+- `password`
+
+```
 {"name": "Data Source 1", "dataSourceTypeId": "1", "connectionString": "Some string", "login": "User", "password": "Password"}
 ```
 
