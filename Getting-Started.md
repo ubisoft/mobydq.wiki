@@ -10,7 +10,7 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
 You will notice the file **data_quality.db** appears in the project folder `data_quality/`
 
 # Create Data Source
-Data sources are systems to which the data quality framework connects to compute data quality indicators. To create a data source you can call the module **database.py** with two arguments, the `create` function name and the `DataSource` class name:
+Data sources are systems to which the data quality framework connects to compute data quality indicators. To create a data source you can call the module **database.py** with two arguments, the `create` function and the `DataSource` class:
 
 `python3 database.py create DataSource`
 
