@@ -1,7 +1,7 @@
 # Introduction
 The objective of this framework is to provide a solution for data engineering teams to automate data quality checks on their data pipeline, capture data quality issues and trigger alerts in case of anomaly, regardless of the data sources they use.
 
-![Data pipeline](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_pipeline.png)
+![Data pipeline](https://github.com/alexisrolland/data-quality/blob/master/doc/data_pipeline.png)
 
 This framework has been developed as an internal project at [Ubisoft Entertainment](https://www.ubisoft.com) in order to measure and improve the data quality level of its Enterprise Data Platform. Its open source version has been reworked to remove technical dependencies with commercial softwares.
 
@@ -27,7 +27,7 @@ Skip the bla bla and run your data quality indicators immediately by following t
 
 # Concepts
 ## Data Model
-![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
+![Data model](https://github.com/alexisrolland/data-quality/blob/master/doc/data_model.png)
 
 ## Definitions
 * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
@@ -39,7 +39,7 @@ Skip the bla bla and run your data quality indicators immediately by following t
 
 # Components
 ## Architecture Diagram
-![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
+![Architecture](https://github.com/alexisrolland/data-quality/blob/master/doc/architecture.png)
 
 ## Python Modules
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-quality-module)
