@@ -37,3 +37,4 @@ An object from the class `DataSource` has the following attributes:
 
 # Create Indicator
 
+# Execute Indicator
