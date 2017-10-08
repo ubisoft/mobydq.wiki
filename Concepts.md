@@ -2,13 +2,13 @@
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
 # Indicator
-## Indicator
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
 * Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
 * The result of an indicator is a data set stored in Json format in the event table column `content`.
 * The event containing the data set is of type `Data set`.
 * Supported types of operators to trigger alerts are: `=`, `>`, `>=`, `<`, `<=`, `<>`
 
+## Indicator
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
 <tr><td>indicator</td><td>Text</td><td>Name of the indicator.</td></tr>
@@ -36,12 +36,12 @@ A completeness indicators connects to two different data sources, one **source**
 * The percentage of difference is compared to the alert threshold in **absolute value**.
 
 ### Freshness
-A freshness indicator typically connects to one data source called **target**. It computes the last updated time stamp on it and compares it to the current time stamp. For each record in the data set, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
+A freshness indicator typically connects to one data source called **target**. It computes the last updated timestamp on it and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow: `Current Timestamp - Last updated timestamp from target request`. It triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for freshness indicators are: `Target`, `Target request`, `Dimensions`, `Measures`.
 * The `Measures` parameter must be set to `last_update`.
 
 ### Latency
-A latency indicator typically connects to two different data sources, one called **source** and the other one called **target**. It computes the last updated time stamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
+A latency indicator typically connects to two different data sources, one called **source** and the other one called **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow: `Last updated timestamp from source request - Last updated timestamp from target request`. It triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for latency indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
 * The `Measures` parameter should be set to `last_update`.
 
@@ -60,14 +60,14 @@ A validity indicator typically connects to one data source called **target**. It
 
 ### List of values
 <table><tr><th>indicator_type_id</th><th>indicator_type</th><th>module</th><th>function</th></tr>
-<tr><td>1</td><td>Completeness</td><td>completeness.py</td><td>evaluateCompleteness</td></tr>
-<tr><td>2</td><td>Freshness</td><td>timeliness.py</td><td>evaluateFreshness</td></tr>
-<tr><td>3</td><td>Latency</td><td>timeliness.py</td><td>evaluateLatency</td></tr>
-<tr><td>4</td><td>Validity</td><td>validity.py</td><td>evaluateValidity</td></tr>
+<tr><td>1</td><td>Completeness</td><td>completeness</td><td>evaluatecompleteness</td></tr>
+<tr><td>2</td><td>Freshness</td><td>timeliness</td><td>evaluatefreshness</td></tr>
+<tr><td>3</td><td>Latency</td><td>timeliness</td><td>evaluatelatency</td></tr>
+<tr><td>4</td><td>Validity</td><td>validity</td><td>evaluatevalidity</td></tr>
 </table>
 
 ## Indicator Parameter
-A set of keys and values defined to compute an indicator. Possible parameters are:
+Parameters used to compute an indicator. Possible parameters are:
 
 - `Source`: Name of the data source which serves as a reference to evaluate the quality level of the data.
 - `Source request`: SQL query used to compute data set on the source.
@@ -88,6 +88,21 @@ A set of keys and values defined to compute an indicator. Possible parameters ar
 ## Indicator Result
 Aggregate table used to store generic indicator results to facilitate reporting.
 
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>indicator_result_id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
+<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the result.</td></tr>
+<tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate in which session the result was computed.</td></tr>
+<tr><td>alert_operator</td><td>Text</td><td>Operator used to compare the result of the indicator with the alert threshold in at the time when the indicator was computed.</td></tr>
+<tr><td>alert_threshold</td><td>Real</td><td>Numeric value used to evaluate the result of the indicator at the time when the indicator was computed.</td></tr>
+<tr><td>nb_records</td><td>Integer</td><td>Number of records in the result data set of the indicator.</td></tr>
+<tr><td>nb_records_alert</td><td>Integer</td><td>Number of records which triggered an alert in the result data set of the indicator.</td></tr>
+<tr><td>nb_records_no_alert</td><td>Integer</td><td>Number of records which did not trigger an alert in the result data set of the indicator.</td></tr>
+<tr><td>avg_result</td><td>Real</td><td>Average result for all records in the data set of the indicator.</td></tr>
+<tr><td>avg_result_alert</td><td>Real</td><td>Average result for all records which triggered an alert in the data set of the indicator.</td></tr>
+<tr><td>avg_result_no_alert</td><td>Real</td><td>Average result for all records which did not trigger an alert in the data set of the indicator.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+</table>
+
 # Data Source
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
 * Supported types of data sources are: `Database`, `Api`, `File`
@@ -106,6 +121,39 @@ A data source is a system containing or exposing data and on which you wish to c
 </table>
 
 ## Data Source Type
+List of values to define the type of a data source.
+* For each type of data source `Source request` and `Target request` use different query languages
+
+### Database
+For database data sources. Source and target requests use the SQL language corresponding to the database engine of the data source (Transact-SQL for Microsoft SQL Server, PL/SQL for Oracle databases, etc...).
+
+Example of Source or Target Request:
+```sql
+select day, country, sum(quantity), sum(amount)
+from sales
+where day >= current_date-15
+and day < current_date
+group by date, country
+```
+
+### Api
+This is yet to be implemented.
+
+For RESTful API data sources. Source and target requests use a custom JSON object providing the parameters used to call the API endpoint and manipulates its response.
+
+Example of Source or Target Request:
+```
+{
+    "host": "some-server.org",
+    "path": "/api/endpoints/sales?day=2017-01-01",
+    "dimensions": ["day", "country"],
+    "measures": ["quantity", "amount"]
+}
+```
+
+### File
+This is yet to be implemented.
+
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
 <tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
@@ -139,6 +187,8 @@ A batch is used to group indicators which are executed on the same schedule.
 </table>
 
 ## Batch Owner
+A batch owner is used to group collections of indicators to be executed during the same batch.
+
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
 <tr><td>batch_owner</td><td>Text</td><td>Name of the batch owner.</td></tr>
