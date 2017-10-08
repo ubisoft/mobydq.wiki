@@ -145,7 +145,7 @@ group by date, country
 For RESTful API data sources. Source and target requests use a custom JSON object which provides the parameters used to call the API endpoint and manipulate the response object.
 
 Example of Source or Target Request:
-```
+```json
 {
     "host": "some-server.org",
     "path": "/api/endpoints/sales?day=2017-01-01",
@@ -160,7 +160,7 @@ Example of Source or Target Request:
 For file data sources. Source and target requests use a custom JSON object which provides the parameters used to read the file and manipulate its content. Supported file types are the ones supported by `pandas` python library (csv, excel, json...).
 
 Example of Source or Target Request:
-```
+```json
 {
     "path": "/home/folder/sales.csv",
     "dimensions": ["day", "country"],
