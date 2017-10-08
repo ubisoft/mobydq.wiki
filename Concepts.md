@@ -34,7 +34,6 @@ The type of indicator is used to determine which function of the framework shoul
 A completeness indicators connects to two different data sources, one **source** and a **target**. It computes a data set with potentially several dimensions and measures on each of the data source and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** and triggers an alert based on the operator and threshold value defined for the indicator.
 * Indicator parameters used for completeness indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
 * The percentage of difference is compared to the alert threshold in **absolute value**.
-* [See completeness indicator example](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness-indicator-example).
 
 ### Freshness
 A freshness indicator typically connects to one data source called **target**. It computes the last updated time stamp on it and compares it to the current time stamp. For each record in the data set, the framework computes the **difference in minutes** and triggers an alert based on the operator and threshold value defined for the indicator.
@@ -69,12 +68,15 @@ A validity indicator typically connects to one data source called **target**. It
 
 ## Indicator Parameter
 A set of keys and values defined to compute an indicator. Possible parameters are:
-* `Source`: name of the data source which serves as a reference to evaluate the quality level of the data.
-* `Source request`: SQL query used to computed data set on the `source`.
-* `Target`: name of the data source on which to evaluate the quality level of the data.
-* `Target request`: SQL query used to computed data set on the `target`.
-* `Dimensions`: comma separated list of values to indicate dimension column names in `Source request` and `Target request`. Both source and target requests must have the same list and order of dimensions.
-* `Measures`: comma separated list of values to indicate measure column names in `Source request` and `Target request`. Both source and target requests must have the same list and order of measures.
+
+| Parameter name | Description |
+| -------------- | ----------- |
+| `Source` | Name of the data source which serves as a reference to evaluate the quality level of the data. |
+| `Source request` | SQL query used to compute data set on the `source`. |
+| `Target` | Name of the data source on which to evaluate the quality level of the data. |
+| `Target request` | SQL query used to compute data set on the `target`. |
+| `Dimensions` | Comma separated list of values to indicate dimensions names in `Source request` and `Target request`. |
+| `Measures` | Comma separated list of values to indicate measures names in `Source request` and `Target request`. |
 
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_parameter_id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
