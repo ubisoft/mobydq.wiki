@@ -1,22 +1,3 @@
-# Summary
-* [Architecture](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#architecture)
-* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
-  * [Create Database](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#create-database)
-  * [Database Classes](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-classes)
-  * [Database Operations (CRUD)](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-operations-crud)
-    * [Create Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#create-record)
-    * [Read Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#read-record)
-    * [Update Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#update-record)
-    * [Delete Record](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#delete-record)
-* [Data Source Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-source-module)
-* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
-* [Batch Owner Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#batch-owner-module)
-* [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
-* [Data Quality Modules](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
-  * Completeness
-  * Timeliness
-  * Validity
-
 # Architecture Diagram
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
@@ -24,10 +5,10 @@
 The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database, such as:
 * Create database and tables as described in the [data model](https://github.com/alexisrolland/data-quality/wiki#data-model)
 * Populate tables with the default list of values
-  * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status-1)
-  * [Data source types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source-type)
-  * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator-type)
-  * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event-type)
+  * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts#status-1)
+  * [Data source types](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source-type)
+  * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-type)
+  * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts#event-type)
 * Maps database tables to SQLAlchemy class objects
 * Create, read, update or delete any record in the database. See class **DatabaseFunction** and its functions
 
