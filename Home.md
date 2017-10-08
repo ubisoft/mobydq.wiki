@@ -43,6 +43,8 @@ Skip the bla bla and run your data quality indicators immediately by following t
 
 ## Python Modules
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
+* [Data Source Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-source-module)
+* [Batch Owner Module](https://github.com/alexisrolland/data-quality/wiki/Components#batch-owner-module)
 * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components#event-module)
 * [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-quality-module)
