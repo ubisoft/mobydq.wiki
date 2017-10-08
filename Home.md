@@ -23,26 +23,28 @@ This translates into the following types of indicators:
 </table>
 
 # Getting Started
-Skip the bla bla and run your data quality indicators immediately by following the [Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started) tutorial. Or for a better understanding of the framework concepts and how it works you can refer to the documentation below.
+Skip the bla bla and run your data quality indicators immediately by following the [getting started tutorial](https://github.com/alexisrolland/data-quality/wiki/Getting-Started). However, for a better understanding of the framework, its concepts and how it works, we recommend you refer to the documentation below.
 
 # Concepts
 ## Data Model
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/documentation/data_model.png)
 
 ## Definitions
-* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#indicator)
-* [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#data-source)
-* [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#batch)
-* [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#session)
-* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#event)
-* [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts-&-Definitions#status)
+* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
+* [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source)
+* [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts#batch)
+* [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
+* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
+* [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts#status)
 
 # Components
 ## Architecture Diagram
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/documentation/architecture.png)
 
 ## Python Modules
-* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#database-module)
-* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#indicator-module)
-* [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#event-module)
-* [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components-&-Architecture#data-quality-module)
+* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
+* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
+* [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components#event-module)
+* [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-quality-module)
+
+# Examples
