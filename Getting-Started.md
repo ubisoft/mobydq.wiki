@@ -1,9 +1,3 @@
-Download repository, open a terminal window and change directory to project folder:
-
-```shellsession
-$ cd data_quality/
-```
-
 # Install Dependencies
 The data quality framework has been developed on **Python 3.5** and is powered by the following awesome packages
 * [argparse](https://docs.python.org/3/library/argparse.html)
@@ -21,6 +15,12 @@ $ pip3 install pyodbc
 $ pip3 install sqlalchemy
 ```
 # Create Database
+Download repository, open a terminal window and change directory to project folder:
+
+```shellsession
+$ cd data_quality/
+```
+
 The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. To create the database and populate it with default list of values, open a terminal window and type the following:
 
 ```shellsession
