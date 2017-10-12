@@ -1,5 +1,5 @@
 # Install Dependencies
-The data quality framework has been developed on **Python 3.5** and is powered by the following awesome packages
+The data quality framework has been developed on **Python 3.5** and is powered by the following awesome packages:
 * [argparse](https://docs.python.org/3/library/argparse.html)
 * [configparser](https://docs.python.org/3/library/configparser.html)
 * [pandas](http://pandas.pydata.org/)
