@@ -38,13 +38,14 @@ Enter attributes of the DataSource to be created in JSON format.
 Example {"attribute1": "Value 1", "attribute2": "Value 2"}:
 ```
 
-An object from the class `DataSource` has the following attributes:
+Objects from the class `DataSource` have the following attributes:
 - `name`
 - `dataSourceTypeId`
 - `connectionString`
 - `login`
 - `password`
 
+Here is an example of JSON you can update and reuse to create your data source:
 ```json
 {"name": "Data Source 1", "dataSourceTypeId": "1", "connectionString": "Some string", "login": "User", "password": "Password"}
 ```
