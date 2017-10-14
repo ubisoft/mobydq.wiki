@@ -7,6 +7,7 @@ The data quality framework has been developed on **Python 3.5** and is powered b
 * [flask_restplus](http://flask-restplus.readthedocs.io)
 * [pandas](http://pandas.pydata.org/)
 * [pyodbc](https://github.com/mkleehammer/pyodbc)
+* [requests](http://docs.python-requests.org)
 * [sqlalchemy](https://www.sqlalchemy.org/)
 
 Install them using pip:
@@ -18,6 +19,7 @@ $ sudo pip3 install flask_cors
 $ sudo pip3 install flask_restplus
 $ sudo pip3 install pandas
 $ sudo pip3 install pyodbc
+$ sudo pip3 install requests
 $ sudo pip3 install sqlalchemy
 ```
 # Create the Database
