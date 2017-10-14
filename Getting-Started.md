@@ -43,7 +43,7 @@ $ python3 api.py &
 ```
 You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the Swagger UI at the following URL: [http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
 
-# Create Data Source
+# Create a Data Source
 Data sources are systems to which the data quality framework connects to compute data quality indicators. To create a data source go to the URL: [http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source](http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source)
 
 Provide a payload based on the example and click on **Try it out!**. Note the possible values for `dataSourceTypeId` are:
@@ -61,8 +61,8 @@ Provide a payload based on the example and click on **Try it out!**. Note the po
 }
 ```
 
-# Create Batch Owner
+# Create a Batch Owner
 
-# Create Indicator
+# Create an Indicator
 
-# Execute Indicator
+# Execute an Indicator
