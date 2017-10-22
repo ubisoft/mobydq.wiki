@@ -23,29 +23,12 @@ This translates into the following types of indicators:
 </table>
 
 # Getting Started
-Skip the bla bla and run your data quality indicators immediately by following the [getting started tutorial](https://github.com/alexisrolland/data-quality/wiki/Getting-Started). However, for a better understanding of the framework, its concepts and how it works, we recommend you refer to the documentation below.
+Skip the bla bla and run your data quality indicators immediately by following the [getting started tutorial](https://github.com/alexisrolland/data-quality/wiki/Getting-Started) guide. However, for a better understanding of the framework, its concepts and how it works, we recommend you refer to the documentation below.
 
-# Concepts
-## Data Model
+# Data Model
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/doc/data_model.png)
 
-## Definitions
-* [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
-* [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source)
-* [Batch](https://github.com/alexisrolland/data-quality/wiki/Concepts#batch)
-* [Session](https://github.com/alexisrolland/data-quality/wiki/Concepts#session)
-* [Event](https://github.com/alexisrolland/data-quality/wiki/Concepts#event)
-* [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts#status)
-
-# Components
-## Architecture Diagram
+# Architecture Diagram
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/doc/architecture.png)
 
-## Python Modules
-* [Data Quality Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-quality-module)
-* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
-* [Data Source Module](https://github.com/alexisrolland/data-quality/wiki/Components#data-source-module)
-* [Batch Owner Module](https://github.com/alexisrolland/data-quality/wiki/Components#batch-owner-module)
-* [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components#event-module)
-* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
 # Examples
