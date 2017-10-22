@@ -49,7 +49,7 @@ You will notice the `&` at the end of the command. It is there to make sure the 
 # Create a Data Source
 Data sources are systems to which the data quality framework connects to compute data quality indicators. To create a data source go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source](http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source).
 
-Provide a payload based on the example and click on **Try it out!**. Note the possible values for `dataSourceTypeId` are:
+Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your data source. Note the possible values for `dataSourceTypeId` are:
 * `1` for Database
 * `2` for Api
 * `3` for File
@@ -65,7 +65,9 @@ Provide a payload based on the example and click on **Try it out!**. Note the po
 ```
 
 # Create a Batch Owner
-Batch owners are used to group collections of indicators to be executed during the same batch. To create a batch owner go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/post_batch_owner](http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/post_batch_owner) and repeat the same operation as for your data source.
+Batch owners are used to group collections of indicators to be executed during the same batch. To create a batch owner go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/post_batch_owner](http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/post_batch_owner).
+
+Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your batch owner.
 
 ```json
 {
@@ -74,7 +76,13 @@ Batch owners are used to group collections of indicators to be executed during t
 ```
 
 # Create an Indicator
-Indicators are the processes executed to measure the quality of the data.
+Indicators are the processes executed to measure the quality of the data. To create an indicator go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/post_indicator](http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/post_indicator).
+
+Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your indicator. Note the possible values for `indicatorTypeId` are:
+* `1` for Completeness
+* `2` for Freshness
+* `3` for Latency
+* `4` for Validity
 
 ```json
 {
@@ -90,4 +98,15 @@ Indicators are the processes executed to measure the quality of the data.
 }
 ```
 
-# Execute an Indicator
+# Execute Indicators
+The command below allows you to execute all the indicators of a given batch owner. To get the Id of your batch owner go to the following URL and click on **Try it out** [http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/get_batch_owner](http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/get_batch_owner).
+
+```shellsession
+$ python3 batch.py <batch_owner_id>
+```
+
+The command below allows you to execute a single indicator. To get the Id of your indicator go to the following URL and click on **Try it out** [http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/get_indicator](http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/get_indicator).
+
+```shellsession
+$ python3 indicator.py <indicator_id>
+```
