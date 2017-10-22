@@ -96,6 +96,9 @@ import database
 with database.Function('BatchOwner') as f:
     f.delete(name='MyNewBatchOwnerName')
 ```
+
+# Api Module
+
 # Batch Module
 
 # Indicator Module
