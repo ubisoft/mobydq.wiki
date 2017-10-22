@@ -20,6 +20,7 @@
 [**Components**](https://github.com/alexisrolland/data-quality/wiki/Components)
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
 * [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
+* [Batch Module](https://github.com/alexisrolland/data-quality/wiki/Components#batch-module)
 * [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
 * [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components#event-module)
 
