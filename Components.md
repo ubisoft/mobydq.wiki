@@ -10,7 +10,7 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
   * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-type)
   * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts#event-type)
 * Maps database tables to SQLAlchemy class objects
-* Create, read, update or delete any record in the database. See class **DatabaseFunction** and its functions
+* Create, read, update or delete any record in the database. See class **Function** and its methods.
 
 ## Create Database
 To create the database **data_quality.db** and populate it with default list of values, execute the following command in your terminal window:
@@ -40,7 +40,7 @@ Each database table has a corresponding class with a similar name but without un
 <tr><td>status</td><td>Status</td></tr>
 </table>
 
-The database module contains an additional class named `Function()` which contains the functions used to perform database operations:
+The database module contains an additional class named `Function()` which contains the methods used to perform database operations:
 - `create(self, **kwargs)`
 - `read(self, **kwargs)`
 - `update(self, **kwargs)`
@@ -48,7 +48,7 @@ The database module contains an additional class named `Function()` which contai
 
 ## Database Operations (CRUD)
 ### Create Record
-The example below inserts a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to create the batch owner are supplied as key word arguments to the `create()` function. In this case `name='MyBatchOwnerName'`. The function returns an instance of the class `BatchOwner`.
+The example below inserts a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to create the batch owner are supplied as key word arguments to the `create()` method. In this case `name='MyBatchOwnerName'`. The method returns an instance of the class `BatchOwner`.
 
 ```python
 import database
@@ -59,7 +59,7 @@ with database.Function('BatchOwner') as f:
 ```
 
 ### Read Record
-The example below reads data in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to filter data in the table are supplied as key word arguments to the `read()` function. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the batch owner with name **MyBatchOwnerName**.
+The example below reads data in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to filter data in the table are supplied as key word arguments to the `read()` method. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the batch owner with name **MyBatchOwnerName**.
 
 ```python
 import database
@@ -69,10 +69,10 @@ with database.Function('BatchOwner') as f:
     batchownerlist = f.read(name='MyBatchOwnerName')
 ```
 
-If no argument is supplied to the `read()` function, the function returns the entire list of records from the table.
+If no argument is supplied to the `read()` method, the method returns the entire list of records from the table.
 
 ### Update Record
-The example below updates a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to update data in the table are supplied as key word arguments to the `update()` function. In this case `name='MyNewBatchOwnerName'`. The argument `id` is mandatory as it is used to select the record to be updated. The function returns an instance of the class `BatchOwner`.
+The example below updates a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to update data in the table are supplied as key word arguments to the `update()` method. In this case `name='MyNewBatchOwnerName'`. The argument `id` is mandatory as it is used to select the record to be updated. The method returns an instance of the class `BatchOwner`.
 
 ```python
 import database
@@ -87,7 +87,7 @@ with database.Function('BatchOwner') as f:
 ```
 
 ### Delete Record
-The example below deletes a batch owner from table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to filter data in the table are supplied as key word arguments to the `delete()` function. In this case `name='MyNewBatchOwnerName'`.
+The example below deletes a batch owner from table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to filter data in the table are supplied as key word arguments to the `delete()` method. In this case `name='MyNewBatchOwnerName'`.
 
 ```python
 import database
@@ -100,36 +100,15 @@ with database.Function('BatchOwner') as f:
 # Api Module
 
 # Batch Module
+The module **batch.py** performs the following tasks:
+- Insert new batches in `batch` table for a batch owner and returns the corresponding batch id.
+- Call the module **indicator.py** to execute indicators for the corresponding batch id.
+- Update an existing `batch` status in batch table.
 
 # Indicator Module
 
 # Event Module
-The module **event.py** logs the events sent by data quality indicators when they are computed. It controls the data integrity between indicators, sessions and batches by making sure the sequence of events it receives is valid. It performs the following tasks:
-- Insert or update batch information
-- Insert or update session information
-- Insert events
-
-A regular batch of indicators triggers the following sequence of events. The example below assumes we have a batch owner with `Id=1` and an indicator with `Id=2`:
-
-```python
-import batch
-import event
-
-#1. Start a new running batch for your batch owner
-batchrecord = batch.logbatch(1, 'Batch start')
-
-#2. Start a new running session for your indicator for the corresponding running batch.
-event.logevent(2, batchrecord.id, 'Session start')
-
-#3. Log a data set for your indicator.
-dataset = {'key':'value'}
-event.logevent(2, batchrecord.id, 'Data set', dataset)
-
-#4. Stop running session for your indicator 
-event.logevent(2, batchrecord.id, 'Session stop')
-
-# [...] Repeat steps 2, 3, 4 for each indicator computed during the batch.
-
-#5. Stop running batch for your batch owner.
-batch.logbatch(1, 'Batch stop')
-```
+The module **event.py** logs the events sent by data quality indicators when they are computed. It controls the data integrity between indicators and sessions by making sure the sequence of events it receives is valid. It performs the following tasks:
+- Insert new sessions in `session` table for an indicator
+- Insert any event in `event` table for the corresponding session.
+- Update an existing session status in `session` table.
