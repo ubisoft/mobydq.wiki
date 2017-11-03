@@ -61,10 +61,10 @@ A validity indicator typically connects to one data source called **target**. It
 
 ## List of values
 <table><tr><th>indicator_type_id</th><th>indicator_type</th><th>module</th><th>function</th></tr>
-<tr><td>1</td><td>Completeness</td><td>completeness</td><td>evaluatecompleteness</td></tr>
-<tr><td>2</td><td>Freshness</td><td>timeliness</td><td>evaluatefreshness</td></tr>
-<tr><td>3</td><td>Latency</td><td>timeliness</td><td>evaluatelatency</td></tr>
-<tr><td>4</td><td>Validity</td><td>validity</td><td>evaluatevalidity</td></tr>
+<tr><td>1</td><td>Completeness</td><td>completeness</td><td>evaluate_completeness</td></tr>
+<tr><td>2</td><td>Freshness</td><td>timeliness</td><td>evaluate_freshness</td></tr>
+<tr><td>3</td><td>Latency</td><td>timeliness</td><td>evaluate_latency</td></tr>
+<tr><td>4</td><td>Validity</td><td>validity</td><td>evaluate_validity</td></tr>
 </table>
 
 # Indicator Parameter
