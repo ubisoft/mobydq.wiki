@@ -5,7 +5,7 @@ The objective of this framework is to provide a solution for data engineering te
 
 This framework has been developed as an internal project at [Ubisoft Entertainment](https://www.ubisoft.com) in order to measure and improve the data quality level of its Enterprise Data Platform. Its open source version has been reworked to remove technical dependencies with commercial softwares.
 
-# How To Measure Data Quality?
+# Measuring Data Quality
 > A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature [...] source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
 
 The data quality indicators computed by this framework aim to answer the following questions:
@@ -16,7 +16,7 @@ The data quality indicators computed by this framework aim to answer the followi
 
 This translates into the following types of indicators:
 <table><tr><th>Indicator Type</th><th>Description</th></tr>
-<tr><td>Accuracy</td><td>Machine learning algorithms to detect outlying values. To be defined.</td></tr>
+<tr><td>Accuracy</td><td>Machine learning algorithms to detect outlying values. **Work in progress**.</td></tr>
 <tr><td>Completeness</td><td>Difference in percentage between a measure computed in the source system and the same measure computed in the target system.</td></tr>
 <tr><td>Freshness</td><td>Difference in minutes between the current time stamp and the last updated time stamp in the target system.</td></tr>
 <tr><td>Latency</td><td>Difference in minutes between the last updated time stamp in the source system and the last updated time stamp in the target system.</td></tr>
@@ -31,5 +31,3 @@ Skip the bla bla and run your data quality indicators immediately by following t
 
 # Architecture Diagram
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/doc/architecture.png)
-
-# Examples
