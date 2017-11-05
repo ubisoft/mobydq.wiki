@@ -22,21 +22,27 @@ The type of indicator is used to determine which function of the framework shoul
 
 ## Completeness
 A completeness indicator connects to two different data sources, one **source** and a **target**. It computes a data set on each of the data sources and compares their results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow:
+
 `(Measure from target request - Measure from source request) / Measure from source request`.
+
 It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
 * Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Source`, `Source request`, `Target`, `Target request`.
 * The percentage of difference is compared to the alert threshold in **absolute value**.
 
 ## Freshness
 A freshness indicator connects to one single **target** data source. It computes its last updated timestamp and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow:
+
 `Current Timestamp - Last updated timestamp from target request`. 
+
 It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
 * Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Target`, `Target request`.
 * The `Measures` parameter must be set to `last_update`.
 
 ## Latency
 A latency indicator connects to two different data sources, one **source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
+
 `Last updated timestamp from source request - Last updated timestamp from target request`.
+
 It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
 * Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Source`, `Source request`, `Target`, `Target request`.
 * The `Measures` parameter should be set to `last_update`.
