@@ -16,9 +16,6 @@ A data quality indicator computes a data set on one or several data sources in o
 <tr><td>indicator_type_id</td><td>Integer</td><td>Foreign key of the indicator_type table, to indicate which type is the indicator.</td></tr>
 <tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the indicator.</td></tr>
 <tr><td>execution_order</td><td>Integer</td><td>Numeric value to indicate in which order the indicator should be executed within a batch.</td></tr>
-<tr><td>alert_operator</td><td>Text</td><td>Operator used to compare the result of the indicator with the alert threshold in order to trigger an alert.</td></tr>
-<tr><td>alert_threshold</td><td>Real</td><td>Numeric value used to evaluate the result of the indicator in order to determine if an alert must be sent.</td></tr>
-<tr><td>distribution_list</td><td>Text</td><td>Comma separated list of e-mail addresses to which alerts must be sent.</td></tr>
 <tr><td>flag_active</td><td>Boolean</td><td>Boolean value to indicate if the indicator is active (1) or inactive (0). Inactive indicators are not computed when a batch is executed.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
@@ -70,12 +67,15 @@ A validity indicator typically connects to one data source called **target**. It
 # Indicator Parameter
 Parameters used to compute an indicator. Possible parameters are:
 
+- `Alert operator`: Operator used to compare the result of the indicator with the alert threshold.
+- `Alert threshold`: Numeric value used to evaluate the result of the indicator and determine if an alert must be sent.
+- `Distribution list`: List of e-mail addresses to which alerts must be sent.
+- `Dimensions`: List of values to indicate dimensions names in source request and target request. Both source and target requests must have the same list and order of dimensions.
+- `Measures`: List of values to indicate measures names in source request and target request. Both source and target requests must have the same list and order of measures.
 - `Source`: Name of the data source which serves as a reference to evaluate the quality level of the data.
 - `Source request`: SQL query used to compute data set on the source.
 - `Target`: Name of the data source on which to evaluate the quality level of the data.
 - `Target request`: SQL query used to compute data set on the target.
-- `Dimensions`: Comma separated list of values to indicate dimensions names in source request and target request. Both source and target requests must have the same list and order of dimensions.
-- `Measures`: Comma separated list of values to indicate measures names in source request and target request. Both source and target requests must have the same list and order of measures.
 
 ## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
