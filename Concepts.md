@@ -2,11 +2,7 @@
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/doc/data_model.png)
 
 # Indicator
-A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data.
-* Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
-* The result of an indicator is a data set stored in Json format in the event table column `content`.
-* The event containing the data set is of type `Data set`.
-* Supported types of operators to trigger alerts are: `==`, `>`, `>=`, `<`, `<=`, `!=`
+A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data. Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
 
 ## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
@@ -23,28 +19,31 @@ A data quality indicator computes a data set on one or several data sources in o
 
 # Indicator Type
 The type of indicator is used to determine which function of the framework should be used to evaluate the quality level of the data.
-* The indicator's `alert_threshold `has a different definition depending on the indicator type.
-* The list of indicator parameters is different depending on the indicator type.
-* See specificity of each indicator type below.
 
 ## Completeness
-A completeness indicators connects to two different data sources, one **source** and a **target**. It computes a data set with potentially several dimensions and measures on each of the data source and compares the results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow: `(Measure from target request - Measure from source request) / Measure from source request`. It triggers an alert based on the operator and threshold value defined for the indicator.
-* Indicator parameters used for completeness indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
+A completeness indicator connects to two different data sources, one **source** and a **target**. It computes a data set on each of the data sources and compares their results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow:
+`(Measure from target request - Measure from source request) / Measure from source request`.
+It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
+* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Source`, `Source request`, `Target`, `Target request`.
 * The percentage of difference is compared to the alert threshold in **absolute value**.
 
 ## Freshness
-A freshness indicator typically connects to one data source called **target**. It computes the last updated timestamp on it and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow: `Current Timestamp - Last updated timestamp from target request`. It triggers an alert based on the operator and threshold value defined for the indicator.
-* Indicator parameters used for freshness indicators are: `Target`, `Target request`, `Dimensions`, `Measures`.
+A freshness indicator connects to one single **target** data source. It computes its last updated timestamp and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow:
+`Current Timestamp - Last updated timestamp from target request`. 
+It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
+* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Target`, `Target request`.
 * The `Measures` parameter must be set to `last_update`.
 
 ## Latency
-A latency indicator typically connects to two different data sources, one called **source** and the other one called **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow: `Last updated timestamp from source request - Last updated timestamp from target request`. It triggers an alert based on the operator and threshold value defined for the indicator.
-* Indicator parameters used for latency indicators are: `Source`, `Source request`, `Target`, `Target request`, `Dimensions`, `Measures`.
+A latency indicator connects to two different data sources, one **source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
+`Last updated timestamp from source request - Last updated timestamp from target request`.
+It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
+* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Source`, `Source request`, `Target`, `Target request`.
 * The `Measures` parameter should be set to `last_update`.
 
 ## Validity
-A validity indicator typically connects to one data source called **target**. It computes a data set on it with potentially several dimensions and measures. For each measure of each record, the framework compares the result to the alert threshold based on the operator defined for the indicator and triggers an alert if the condition is met.
-* Indicator parameters used for validity indicators are: `Target`, `Target request`, `Dimensions`, `Measures`
+A validity indicator connects to one single **target** data source and computes a data set on it. For each measure of each record, it compares the result with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
+* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Target`, `Target request`.
 
 ## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
