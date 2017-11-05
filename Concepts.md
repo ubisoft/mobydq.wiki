@@ -182,7 +182,7 @@ Example of Source or Target Request:
 ## List of values
 <table><tr><th>data_source_type_id</th><th>data_source_type</th><th>data_source_parent_type</th></tr>
 <tr><td>1</td><td>Teradata</td><td>Database</td></tr>
-<tr><td>2</td><td>"Microsoft SQL Server</td><td>Database</td></tr>
+<tr><td>2</td><td>Microsoft SQL Server</td><td>Database</td></tr>
 <tr><td>3</td><td>MySQL</td><td>Database</td></tr>
 <tr><td>4</td><td>RESTful API</td><td>API</td></tr>
 <tr><td>5</td><td>Excel File</td><td>File</td></tr>
