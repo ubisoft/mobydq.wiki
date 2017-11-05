@@ -105,16 +105,12 @@ Aggregate table used to store generic indicator results to facilitate reporting.
 <tr><td>nb_records</td><td>Integer</td><td>Number of records in the result data set of the indicator.</td></tr>
 <tr><td>nb_records_alert</td><td>Integer</td><td>Number of records which triggered an alert in the result data set of the indicator.</td></tr>
 <tr><td>nb_records_no_alert</td><td>Integer</td><td>Number of records which did not trigger an alert in the result data set of the indicator.</td></tr>
-<tr><td>avg_result</td><td>Real</td><td>Average result for all records in the data set of the indicator.</td></tr>
-<tr><td>avg_result_alert</td><td>Real</td><td>Average result for all records which triggered an alert in the data set of the indicator.</td></tr>
-<tr><td>avg_result_no_alert</td><td>Real</td><td>Average result for all records which did not trigger an alert in the data set of the indicator.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 </table>
 
 # Data Source
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
-* Supported types of data sources are: `Database`, `Api`, `File`
-* Passwords are stored encrypted
+* Supported types of data sources are: `Database`, `API`, `File`
 
 ## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
@@ -130,10 +126,11 @@ A data source is a system containing or exposing data and on which you wish to c
 
 # Data Source Type
 List of values to define the type of a data source.
-* For each type of data source `Source request` and `Target request` use different query languages
+* Supported types of data sources are: `Teradata`, **other database engines are yet to be implemented.**
+* For each type of data source the indicator parameters `Source request` and `Target request` use different query languages
 
 ## Database
-For database data sources. Source and target requests use the SQL language corresponding to the database engine of the data source (Transact-SQL for Microsoft SQL Server, PL/SQL for Oracle databases, etc...).
+Data sources of type database include traditional database engines such as Microsoft SQL Server, MySQL, Oracle, Teradata, etc... Source and target requests use the SQL language corresponding to the database engine of the data source (Transact-SQL for Microsoft SQL Server, PL/SQL for Oracle databases, etc...).
 
 Example of Source or Target Request:
 ```sql
@@ -144,7 +141,7 @@ and day < current_date
 group by date, country
 ```
 
-## Api
+## API
 **This is yet to be implemented.**
 
 For RESTful API data sources. Source and target requests use a custom JSON object which provides the parameters used to call the API endpoint and manipulate the response object.
@@ -177,15 +174,19 @@ Example of Source or Target Request:
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
 <tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
+<tr><td>data_source_parent_type</td><td>Text</td><td>Parent type of data source.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## List of values
-<table><tr><th>data_source_type_id</th><th>data_source_type</th></tr>
-<tr><td>1</td><td>Database</td></tr>
-<tr><td>2</td><td>Api</td></tr>
-<tr><td>3</td><td>File</td></tr>
+<table><tr><th>data_source_type_id</th><th>data_source_type</th><th>data_source_parent_type</th></tr>
+<tr><td>1</td><td>Teradata</td><td>Database</td></tr>
+<tr><td>2</td><td>"Microsoft SQL Server</td><td>Database</td></tr>
+<tr><td>3</td><td>MySQL</td><td>Database</td></tr>
+<tr><td>4</td><td>RESTful API</td><td>API</td></tr>
+<tr><td>5</td><td>Excel File</td><td>File</td></tr>
+<tr><td>6</td><td>CSV File</td><td>File</td></tr>
 </table>
 
 # Batch
