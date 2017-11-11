@@ -1,3 +1,12 @@
+# Create a New Virtual Environment
+A virtual environment is an isolated working copy of Python which allows you to work on a specific project without affecting other projects. You can install **virtualenv** and activate it by typing the following commands in a terminal window:
+
+```shellsession
+$ sudo apt-get install python3-venv
+$ python3 -m venv /path/to/your/data-quality-venv
+$ source /path/to/your/data-quality-venv/bin/activate
+```
+
 # Install Dependencies
 The data quality framework has been developed on **Python 3.5** and is powered by the following awesome packages:
 * [argparse](https://docs.python.org/3/library/argparse.html)
@@ -10,25 +19,13 @@ The data quality framework has been developed on **Python 3.5** and is powered b
 * [requests](http://docs.python-requests.org)
 * [sqlalchemy](https://www.sqlalchemy.org/)
 
-Install them using pip:
-```shellsession
-$ sudo pip3 install argparse
-$ sudo pip3 install configparser
-$ sudo pip3 install flask
-$ sudo pip3 install flask_cors
-$ sudo pip3 install flask_restplus
-$ sudo pip3 install pandas
-$ sudo pip3 install pyodbc
-$ sudo pip3 install requests
-$ sudo pip3 install sqlalchemy
-```
-# Create the Database
-Download the repository, open a terminal window and change your directory to the project folder:
+Change your directory to the data quality framework folder and install requirements with pip:
 
 ```shellsession
-$ cd data_quality/
+$ cd data-quality/
+$ sudo pip3 install -r requirements.txt
 ```
-
+# Setup Your Instance
 The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. To create the database and populate it with default list of values, type the following command in your terminal window:
 
 ```shellsession
@@ -41,9 +38,9 @@ You will notice the file **data_quality.db** appears in the project folder `data
 The source code of the data quality framework includes a RESTful API built with the Python packages `flask` and `flask_restplus`. You can start the API with the following command:
 
 ```shellsession
-$ cd api/
-$ python3 api.py &
+$ python3 ./api/api.py &
 ```
+
 You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the Swagger UI at the following URL: [http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
 
 # Create a Data Source
