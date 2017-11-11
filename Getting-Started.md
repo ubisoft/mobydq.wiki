@@ -23,7 +23,7 @@ Change your directory to the data quality framework folder and install requireme
 
 ```shellsession
 $ cd data-quality/
-$ sudo pip3 install -r requirements.txt
+$ pip3 install -r requirements.txt
 ```
 # Setup Your Instance
 The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. To create the database and populate it with default list of values, type the following command in your terminal window:
