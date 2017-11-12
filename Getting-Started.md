@@ -21,7 +21,7 @@ The data quality framework has been developed on **Python 3.5** and is powered b
 Change your directory to the data quality framework folder and install requirements with pip:
 
 ```shellsession
-$ cd data-quality/
+$ cd data-quality
 $ pip3 install -r requirements.txt
 ```
 # Setup Your Instance
@@ -31,7 +31,7 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
 $ python3 database.py
 ```
     
-You will notice the file **data_quality.db** appears in the project folder `data_quality/`
+You will notice the file **data_quality.db** appears in the project folder `data_quality`
 
 # Start the RESTful API
 The source code of the data quality framework includes a RESTful API built with the Python packages `flask` and `flask_restplus`. You can start the API with the following command:
