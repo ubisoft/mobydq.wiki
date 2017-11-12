@@ -10,7 +10,7 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
   * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-type)
   * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts#event-type)
 * Maps database tables to SQLAlchemy class objects
-* Create, read, update or delete any record in the database. See class **Function** and its methods.
+* Create, read, update or delete any record in the database. See class **DbOperation** and its methods.
 
 ## Create Database
 To create the database **data_quality.db** and populate it with default list of values, execute the following command in your terminal window:
