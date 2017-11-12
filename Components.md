@@ -10,7 +10,6 @@ The data quality framework relies on a SQLite3 database called **data_quality.db
 
 # Api Module
 The module **api.py** creates a RESTful API to facilitate the configuration of the framework. It provides a standard interface to perform create (POST), read (GET), update (PUT) and delete (DELETE) operations in the database. When the API is running, it's documentation is accessible at the following URL:
-
 [http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
 
 # Batch Module
@@ -22,9 +21,9 @@ The module **batch.py** executes batches of indicators. It performs the followin
 # Indicator Module
 The module **indicator.py** executes indicators. It performs the following tasks:
 - Get indicator parameters
-- Connect to data sources and compute data sets.
-- Evaluate quality level of the data sets dependending on the type of indicator.
-- Store aggregated results of the indicator.
+- Connect to indicator data sources and compute data sets.
+- Evaluate quality level of the data dependending on the type of indicator.
+- Store aggregated results in the table `indicator_result`.
 - Send e-mail alerts in case of anomaly.
 
 # Event Module
