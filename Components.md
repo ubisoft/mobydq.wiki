@@ -2,113 +2,33 @@
 ![Architecture](https://github.com/alexisrolland/data-quality/blob/master/doc/architecture.png)
 
 # Database Module
-The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. The python module **database.py** is used to perform any operation related to the database, such as:
+The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters. The python module **database.py** is used to perform any operation related to the database, such as:
 * Create database and tables as described in the [data model](https://github.com/alexisrolland/data-quality/wiki#data-model)
 * Populate tables with the default list of values
-  * [Status](https://github.com/alexisrolland/data-quality/wiki/Concepts#status-1)
-  * [Data source types](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source-type)
-  * [Indicator types](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-type)
-  * [Event types](https://github.com/alexisrolland/data-quality/wiki/Concepts#event-type)
-* Maps database tables to SQLAlchemy class objects
+* Map database tables to SQLAlchemy class objects
 * Create, read, update or delete any record in the database. See class **DbOperation** and its methods.
 
-## Create Database
-To create the database **data_quality.db** and populate it with default list of values, execute the following command in your terminal window:
-
-```shellsession
-$ cd data_quality/
-$ python3 database.py
-```
-
-Script can be re-run at will to repair missing tables or list of values.
-
-## Database Classes
-Each database table has a corresponding class with a similar name but without underscore and in camel case.
-<table>
-<tr><th>Table</th><th>Class</th></tr>
-<tr><td>batch</td><td>Batch</td></tr>
-<tr><td>batch_owner</td><td>BatchOwner</td></tr>
-<tr><td>data_source</td><td>DataSource</td></tr>
-<tr><td>data_source_type</td><td>DataSourceType</td></tr>
-<tr><td>event</td><td>Event</td></tr>
-<tr><td>event_type</td><td>EventType</td></tr>
-<tr><td>indicator</td><td>Indicator</td></tr>
-<tr><td>indicator_paramater</td><td>IndicatorParameter</td></tr>
-<tr><td>indicator_result</td><td>IndicatorResult</td></tr>
-<tr><td>indicator_type</td><td>IndicatorType</td></tr>
-<tr><td>session</td><td>Session</td></tr>
-<tr><td>status</td><td>Status</td></tr>
-</table>
-
-The database module contains an additional class named `Function()` which contains the methods used to perform database operations:
-- `create(self, **kwargs)`
-- `read(self, **kwargs)`
-- `update(self, **kwargs)`
-- `delete(self, **kwargs)`
-
-## Database Operations (CRUD)
-### Create Record
-The example below inserts a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to create the batch owner are supplied as key word arguments to the `create()` method. In this case `name='MyBatchOwnerName'`. The method returns an instance of the class `BatchOwner`.
-
-```python
-import database
-    
-# Create batch owner
-with database.Function('BatchOwner') as f:
-    batchowner = f.create(name='MyBatchOwnerName')
-```
-
-### Read Record
-The example below reads data in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to filter data in the table are supplied as key word arguments to the `read()` method. In this case `name='MyBatchOwnerName'`. The function returns a list of instances of the class `BatchOwner`. In this case the list contains only one instance which corresponds to the batch owner with name **MyBatchOwnerName**.
-
-```python
-import database
-
-# Get batch owner
-with database.Function('BatchOwner') as f:
-    batchownerlist = f.read(name='MyBatchOwnerName')
-```
-
-If no argument is supplied to the `read()` method, the method returns the entire list of records from the table.
-
-### Update Record
-The example below updates a batch owner in table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to update data in the table are supplied as key word arguments to the `update()` method. In this case `name='MyNewBatchOwnerName'`. The argument `id` is mandatory as it is used to select the record to be updated. The method returns an instance of the class `BatchOwner`.
-
-```python
-import database
-    
-# Get batch owner Id
-with database.Function('BatchOwner') as f:
-    batchownerlist = f.read(name='MyBatchOwnerName')
-    
-# Update batch owner
-with database.Function('BatchOwner') as f:
-    batchowner = f.update(id=batchownerlist[0].id, name='MyNewBatchOwnerName')
-```
-
-### Delete Record
-The example below deletes a batch owner from table batch_owner. The name of the class `BatchOwner` is supplied as an argument to the class `Function()`. The attributes used to filter data in the table are supplied as key word arguments to the `delete()` method. In this case `name='MyNewBatchOwnerName'`.
-
-```python
-import database
-
-# Delete batch owner
-with database.Function('BatchOwner') as f:
-    f.delete(name='MyNewBatchOwnerName')
-```
-
 # Api Module
+The module **api.py** creates a RESTful API to facilitate the configuration of the framework. It provides a standard interface to perform create (POST), read (GET), update (PUT) and delete (DELETE) operations in the database. When the API is running, it's documentation is accessible at the following URL:
+
+[http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
 
 # Batch Module
-The module **batch.py** performs the following tasks:
-- Insert new batches in `batch` table for a batch owner and returns the corresponding batch id.
-- Call the module **indicator.py** to execute indicators for the corresponding batch id.
-- Update an existing `batch` status in batch table.
+The module **batch.py** executes batches of indicators. It performs the following tasks:
+- Insert new batches in `batch` table for a batch owner, return the corresponding batch id.
+- Call the module **indicator.py** to execute indicators.
+- Update `batch` status in batch table.
 
 # Indicator Module
+The module **indicator.py** executes indicators. It performs the following tasks:
+- Get indicator parameters
+- Connect to data sources and compute data sets.
+- Evaluate quality level of the data sets dependending on the type of indicator.
+- Store aggregated results of the indicator.
+- Send e-mail alerts in case of anomaly.
 
 # Event Module
-The module **event.py** logs the events sent by data quality indicators when they are computed. It controls the data integrity between indicators and sessions by making sure the sequence of events it receives is valid. It performs the following tasks:
-- Insert new sessions in `session` table for an indicator
+The module **event.py** logs the events sent by data quality indicators during their execution. It controls data integrity between indicators and sessions by making sure the sequence of events it receives is valid. It performs the following tasks:
+- Insert new sessions in `session` when indicators are executed.
 - Insert any event in `event` table for the corresponding session.
-- Update an existing session status in `session` table.
+- Update sessions status in `session` table.
