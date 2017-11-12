@@ -110,7 +110,6 @@ Aggregate table used to store generic indicator results to facilitate reporting.
 
 # Data Source
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
-* Supported types of data sources are: `Database`, `API`, `File`
 
 ## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
@@ -125,9 +124,7 @@ A data source is a system containing or exposing data and on which you wish to c
 </table>
 
 # Data Source Type
-List of values to define the type of a data source.
-* Supported types of data sources are: `Teradata`, **other database engines are yet to be implemented.**
-* For each type of data source the indicator parameters `Source request` and `Target request` use different query languages
+List of values to define the type of a data source. For each type of data source the indicator parameters `Source request` and `Target request` use different query languages
 
 ## Database
 Data sources of type database include traditional database engines such as Microsoft SQL Server, MySQL, Oracle, Teradata, etc... Source and target requests use the SQL language corresponding to the database engine of the data source (Transact-SQL for Microsoft SQL Server, PL/SQL for Oracle databases, etc...).
