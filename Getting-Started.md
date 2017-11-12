@@ -71,11 +71,7 @@ Provide a payload based on the example below and click on **Try it out**. It wil
 # Create an Indicator
 Indicators are the processes executed to measure the quality of the data. To create an indicator go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/post_indicator](http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/post_indicator).
 
-Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your indicator. Note the possible values for `indicatorTypeId` are:
-* `1` for Completeness
-* `2` for Freshness
-* `3` for Latency
-* `4` for Validity
+Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your indicator. Note the possible values for `indicatorTypeId` are [listed here](https://github.com/alexisrolland/data-quality/wiki/Concepts#list-of-values).
 
 ```json
 {
