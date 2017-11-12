@@ -25,13 +25,13 @@ $ cd data-quality
 $ pip3 install -r requirements.txt
 ```
 # Setup Your Instance
-The data quality framework relies on a SQLite3 database called **data_quality.db**. It contains configuration data such as data quality indicators parameters as well as their results. To create the database and populate it with default list of values, type the following command in your terminal window:
+To generate the configuration file, create the database and populate it with default list of values, type the following command in your terminal window:
 
 ```shellsession
 $ python3 setup.py
 ```
     
-You will notice the file **data_quality.db** appears in the project folder `data_quality`
+You will notice the file **data_quality.cfg** and **data_quality.db** appear in the project folder `data_quality`
 
 # Start the RESTful API
 The source code of the data quality framework includes a RESTful API built with the Python packages `flask` and `flask_restplus`. You can start the API with the following command:
