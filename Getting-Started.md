@@ -45,10 +45,7 @@ You will notice the `&` at the end of the command. It is there to make sure the 
 # Create a Data Source
 Data sources are systems to which the data quality framework connects to compute data quality indicators. To create a data source go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source](http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source).
 
-Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your data source. Note the possible values for `dataSourceTypeId` are:
-* `1` for Database
-* `2` for Api
-* `3` for File
+Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your data source. Note the possible values for `dataSourceTypeId` are [listed here](https://github.com/alexisrolland/data-quality/wiki/Concepts#list-of-values-1).
 
 ```json
 {
