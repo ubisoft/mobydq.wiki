@@ -236,7 +236,7 @@ A session is an instance of an indicator which is generated when it is executed.
 
 # Event
 Events are records logged into the event table to track what is happening during the execution of an indicator.
-* Supported types of events are: `Session start`, `Session stop`, `Error`, `Data set`
+* Supported types of events are: `Start`, `Stop`, `Error`, `Data set`
 
 ## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
@@ -259,8 +259,8 @@ Events are records logged into the event table to track what is happening during
 
 ## List of values
 <table><tr><th>event_type_id</th><th>event_type</th></tr>
-<tr><td>1</td><td>Session start</td></tr>
-<tr><td>2</td><td>Session stop</td></tr>
+<tr><td>1</td><td>Start</td></tr>
+<tr><td>2</td><td>Stop</td></tr>
 <tr><td>3</td><td>Error</td></tr>
 <tr><td>4</td><td>Data set</td></tr>
 </table>
