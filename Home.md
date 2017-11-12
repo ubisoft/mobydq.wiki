@@ -21,8 +21,8 @@ This translates into the following types of indicators:
 <table><tr><th>Indicator Type</th><th>Description</th></tr>
 <tr><td>Accuracy</td><td>Machine learning algorithms to detect outlying values. **Work in progress**.</td></tr>
 <tr><td>Completeness</td><td>Difference in percentage between a measure computed in the source system and the same measure computed in the target system.</td></tr>
-<tr><td>Freshness</td><td>Difference in minutes between the current time stamp and the last updated time stamp in the target system.</td></tr>
-<tr><td>Latency</td><td>Difference in minutes between the last updated time stamp in the source system and the last updated time stamp in the target system.</td></tr>
+<tr><td>Freshness</td><td>Difference in minutes between the current timestamp and the last updated timestamp in the target system.</td></tr>
+<tr><td>Latency</td><td>Difference in minutes between the last updated timestamp in the source system and the last updated timestamp in the target system.</td></tr>
 <tr><td>Validity</td><td>Number of records which are not compliant with business rules.</td></tr>
 </table>
 
