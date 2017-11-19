@@ -37,7 +37,7 @@ You will notice the file **data_quality.cfg** and **data_quality.db** appear in 
 The source code of the data quality framework includes a RESTful API built with the Python packages `flask` and `flask_restplus`. You can start the API with the following command:
 
 ```shellsession
-$ python3 ./api/api.py &
+$ python3 run_api.py &
 ```
 
 You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the Swagger UI at the following URL: [http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
