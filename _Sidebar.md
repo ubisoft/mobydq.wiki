@@ -19,11 +19,9 @@
 
 [**Components**](https://github.com/alexisrolland/data-quality/wiki/Components)
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
-* [Database Module](https://github.com/alexisrolland/data-quality/wiki/Components#database-module)
-* [Api Module](https://github.com/alexisrolland/data-quality/wiki/Components#api-module)
-* [Batch Module](https://github.com/alexisrolland/data-quality/wiki/Components#batch-module)
-* [Indicator Module](https://github.com/alexisrolland/data-quality/wiki/Components#indicator-module)
-* [Event Module](https://github.com/alexisrolland/data-quality/wiki/Components#event-module)
+* [Database](https://github.com/alexisrolland/data-quality/wiki/Components#database)
+* [RESTful API](https://github.com/alexisrolland/data-quality/wiki/Components#restful-api)
+* [Web Applciation](https://github.com/alexisrolland/data-quality/wiki/Components#web-application)
 
 [**Examples**](https://github.com/alexisrolland/data-quality/wiki/Examples)
 * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness)
