@@ -42,60 +42,18 @@ $ python3 run_api.py &
 
 You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the Swagger UI at the following URL: [http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
 
-# Create a Data Source
-Data sources are systems to which the data quality framework connects to compute data quality indicators. To create a data source go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source](http://<your_machine_name>:5000/dataquality/api/doc#!/DataSource/post_data_source).
+# Start the Web Application
+The source code of the data quality framework includes a web application built with the Python packages `flask` and `AngularJS`. You can start the app with the following command:
 
-Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your data source. Note the possible values for `dataSourceTypeId` are [listed here](https://github.com/alexisrolland/data-quality/wiki/Concepts#list-of-values-1).
-
-```json
-{
-  "name": "string",
-  "dataSourceTypeId": 0,
-  "connectionString": "string",
-  "login": "string",
-  "password": "string"
-}
+```shellsession
+$ python3 run_app.py &
 ```
+You will notice the `&` at the end of the command. It is there to make sure the app continues to run once you close your terminal window. You can access the web interface at the following URL: [http://<your_machine_name>:5001/dataquality/index.html](http://<your_machine_name>:5001/dataquality/index.html)
+
+# Create a Data Source
 
 # Create a Batch Owner
-Batch owners are used to group collections of indicators to be executed during the same batch. To create a batch owner go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/post_batch_owner](http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/post_batch_owner).
-
-Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your batch owner.
-
-```json
-{
-  "name": "string"
-}
-```
 
 # Create an Indicator
-Indicators are the processes executed to measure the quality of the data. To create an indicator go to the URL [http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/post_indicator](http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/post_indicator).
 
-Provide a payload based on the example below and click on **Try it out**. It will send a `POST` request to the API to create your indicator. Note the possible values for `indicatorTypeId` are [listed here](https://github.com/alexisrolland/data-quality/wiki/Concepts#list-of-values).
-
-```json
-{
-  "name": "string",
-  "description": "string",
-  "indicatorTypeId": 0,
-  "batchOwnerId": 0,
-  "executionOrder": 0,
-  "alertOperator": "string",
-  "alertThreshold": "string",
-  "distributionList": "string",
-  "active": 1
-}
-```
-
-# Execute Indicators
-The command below allows you to execute all the indicators of a given batch owner. To get the Id of your batch owner go to the following URL and click on **Try it out** [http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/get_batch_owner](http://<your_machine_name>:5000/dataquality/api/doc#!/BatchOwner/get_batch_owner).
-
-```shellsession
-$ python3 batch.py <batch_owner_id>
-```
-
-The command below allows you to execute a single indicator. To get the Id of your indicator go to the following URL and click on **Try it out** [http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/get_indicator](http://<your_machine_name>:5000/dataquality/api/doc#!/Indicator/get_indicator).
-
-```shellsession
-$ python3 indicator.py <indicator_id>
-```
+# Execute Indicator
