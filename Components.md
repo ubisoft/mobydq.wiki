@@ -9,4 +9,4 @@ The module **run_api.py** starts the RESTful API. It provides a standard interfa
 [http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
 
 # Web Application
-The module **run_app.py** starts the web application. The application is build with AngularJS in order to provide an accessible user interface to perform database operations and execute data quality indicators. It relies on the RESTful API mentioned above.
+The module **run_app.py** starts the web application. The application is built with AngularJS in order to provide an accessible user interface to perform database operations and execute data quality indicators. It relies on the RESTful API mentioned above.
