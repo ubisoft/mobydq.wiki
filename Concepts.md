@@ -135,7 +135,7 @@ select day, country, sum(quantity), sum(amount)
 from sales
 where day >= current_date-15
 and day < current_date
-group by date, country
+group by day, country
 ```
 
 ## API
