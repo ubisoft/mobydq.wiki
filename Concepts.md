@@ -185,7 +185,6 @@ Example of Source or Target Request:
 <tr><td>5</td><td>PostgreSQL</td><td>Database</td></tr>
 <tr><td>6</td><td>SQLite</td><td>Database</td></tr>
 <tr><td>7</td><td>Teradata</td><td>Database</td></tr>
-<tr><td>7</td><td>Teradata</td><td>Database</td></tr>
 <tr><td>8</td><td>CSV File</td><td>File</td></tr>
 <tr><td>9</td><td>Excel File</td><td>File</td></tr>
 <tr><td>10</td><td>RESTful API</td><td>API</td></tr>
