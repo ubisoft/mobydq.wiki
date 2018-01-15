@@ -194,7 +194,6 @@ Example of Source or Target Request:
 A batch is used to group indicators which are executed on the same schedule.
 * A batch is materialised by a unique identifier called `batch_id`.
 * The ownership of a batch is indicated by its batch owner.
-* **A batch owner can have only one running batch at a time.**
 * Several batch owners can run batches in parallel.
 * Within a batch, indicators are executed sequentially.
 * If you need to run several indicators in parallel they should be configured with different batch owners.
@@ -223,7 +222,6 @@ A batch owner is used to group collections of indicators to be executed during t
 A session is an instance of an indicator which is generated when it is executed.
 * A session is materialised by a unique identifier called `session_id`.
 * The natural key of a session is the combination of an `indicator_id` and a `batch_id`.
-* **An indicator can have only one running session at a time.**
 
 ## Table
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
