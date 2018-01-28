@@ -21,7 +21,7 @@
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
 * [Database](https://github.com/alexisrolland/data-quality/wiki/Components#database)
 * [RESTful API](https://github.com/alexisrolland/data-quality/wiki/Components#restful-api)
-* [Web Applciation](https://github.com/alexisrolland/data-quality/wiki/Components#web-application)
+* [Web Application](https://github.com/alexisrolland/data-quality/wiki/Components#web-application)
 
 [**Examples**](https://github.com/alexisrolland/data-quality/wiki/Examples)
 * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Examples#completeness)
