@@ -1,10 +1,17 @@
-# Create a New Virtual Environment
+# Install UnixODBC
+This framework has been developed on **Linux Ubuntu**. It opens ODBC connections to query data on the different databases on which you want to perform data quality checks. For this reason it requires to install [UnixODBC](http://www.unixodbc.org/) on your machine. Open a terminal window and execute the following command:
+
+`$ sudo apt-get install unixodbc-dev`
+
+Note that for each type of database engine you wish to connect, it requires to install the corresponding ODBC drivers on your machine.
+
+# Create a New Python Virtual Environment
 A virtual environment is an isolated working copy of Python which allows you to work on a specific project without affecting other projects. You can install **virtualenv** and activate it by typing the following commands in a terminal window:
 
 ```shellsession
 $ sudo apt-get install python3-venv
-$ python3 -m venv /path/to/your/data-quality-venv
-$ source /path/to/your/data-quality-venv/bin/activate
+$ python3 -m venv /path/to/your/dq-venv
+$ source /path/to/your/dq-venv/bin/activate
 ```
 
 # Install Dependencies
@@ -32,7 +39,7 @@ To generate the configuration file, create the database and populate it with def
 $ python3 setup.py
 ```
     
-You will notice the file **data_quality.cfg** and **data_quality.db** appear in the folder `data_base`
+You will notice the file **data_quality.cfg** and **data_quality.db** appear in the folder `database`
 
 # Start the RESTful API
 The source code of the data quality framework includes a RESTful API built with the Python packages `flask` and `flask_restplus`. You can start the API with the following command:
