@@ -14,7 +14,7 @@ $ python3 -m venv /path/to/your/dq-venv
 $ source /path/to/your/dq-venv/bin/activate
 ```
 
-# Install Dependencies
+# Install Python Packages
 The data quality framework has been developed on **Python 3.5** and is powered by the following third party packages:
 * [flask](http://flask.pocoo.org/) (0.12.2)
 * [flask_cors](http://flask-cors.readthedocs.io) (3.0.3)
