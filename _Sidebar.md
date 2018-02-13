@@ -7,6 +7,7 @@
 * [Indicator](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator)
 * [Indicator Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-type)
 * [Indicator Parameter](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-parameter)
+* [Indicator Parameter Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-parameter-type)
 * [Indicator Result](https://github.com/alexisrolland/data-quality/wiki/Concepts#indicator-result)
 * [Data Source](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source)
 * [Data Source Type](https://github.com/alexisrolland/data-quality/wiki/Concepts#data-source-type)
