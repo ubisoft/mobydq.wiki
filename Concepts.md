@@ -106,22 +106,21 @@ Possible types of parameters used to compute an indicator.
 <tr><td>indicator_parameter_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator parameter type, used as a primary key.</td></tr>
 <tr><td>indicator_parameter_type</td><td>name</td><td>Text</td><td>Type of indicator parameter.</td></tr>
 <tr><td>indicator_parameter_type_description</td><td>description</td><td>Text</td><td>Description of the parameter type.</td></tr>
-<tr><td>flag_mandatory</td><td>mandatory</td><td>Boolean</td><td>Boolean value to indicate if the parameter type is mandatory (1) or optional (0). See [matrix below](https://github.com/alexisrolland/data-quality/wiki/Concepts#matrix-of-indicator-types-and-parameter-types) for each type of indicator.</td></tr>
 <tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## List of Values
-<table><tr><th>id</th><th>name</th><th>description</th><th>mandatory</th></tr>
-<tr><td>1</td><td>Alert operator</td><td>Operator used to compare the result of the indicator with the alert threshold.</td><td>True</td></tr>
-<tr><td>2</td><td>Alert threshold</td><td>Numeric value used to evaluate the records in the result set of the indicator and determine if an alert must be sent.</td><td>True</td></tr>
-<tr><td>3</td><td>Measure</td><td>Python list of values to indicate measures names in the result set of the indicator.</td><td>True</td></tr>
-<tr><td>4</td><td>Dimension</td><td>Python list of values to indicate dimensions names in the result set of the indicator.</td><td>False</td></tr>
-<tr><td>5</td><td>Target</td><td>Name of the data source on which to evaluate the quality level of the data.</td><td>True</td></tr>
-<tr><td>6</td><td>Target request</td><td>SQL query used to compute the result set of the indicator on the target data source.</td><td>True</td></tr>
-<tr><td>7</td><td>Source</td><td>Name of the data source which serves as a reference to evaluate the quality level of the data.</td><td>False</td></tr>
-<tr><td>8</td><td>Source request</td><td>SQL query used to compute the result set of the indicator on the source data source.</td><td>False</td></tr>
-<tr><td>9</td><td>Distribution list</td><td>Python list of e-mail addresses to which alerts must be sent.</td><td>False</td></tr>
+<table><tr><th>id</th><th>name</th><th>description</th></tr>
+<tr><td>1</td><td>Alert operator</td><td>Operator used to compare the result of the indicator with the alert threshold.</td></tr>
+<tr><td>2</td><td>Alert threshold</td><td>Numeric value used to evaluate the records in the result set of the indicator and determine if an alert must be sent.</td></tr>
+<tr><td>3</td><td>Measure</td><td>Python list of values to indicate measures names in the result set of the indicator.</td></tr>
+<tr><td>4</td><td>Dimension</td><td>Python list of values to indicate dimensions names in the result set of the indicator.</td></tr>
+<tr><td>5</td><td>Target</td><td>Name of the data source on which to evaluate the quality level of the data.</td></tr>
+<tr><td>6</td><td>Target request</td><td>SQL query used to compute the result set of the indicator on the target data source.</td></tr>
+<tr><td>7</td><td>Source</td><td>Name of the data source which serves as a reference to evaluate the quality level of the data.</td></tr>
+<tr><td>8</td><td>Source request</td><td>SQL query used to compute the result set of the indicator on the source data source.</td></tr>
+<tr><td>9</td><td>Distribution list</td><td>Python list of e-mail addresses to which alerts must be sent.</td></tr>
 </table>
 
 ## Matrix of Indicator Types and Parameter Types
