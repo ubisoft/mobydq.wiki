@@ -137,19 +137,20 @@ Possible types of parameters used to compute an indicator.
 </table>
 
 # Indicator Result
-Aggregate table used to the summary of an indicator results. This can be used in particular to facilitate high level reporting on quality level objectives.
+Aggregate table used to store the summary of an indicator results. This can be used in particular to facilitate high level reporting on quality level objectives.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>indicator_result_id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
-<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the result.</td></tr>
-<tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate in which session the result was computed.</td></tr>
-<tr><td>alert_operator</td><td>Text</td><td>Operator used to compare the result of the indicator with the alert threshold in at the time when the indicator was computed.</td></tr>
-<tr><td>alert_threshold</td><td>Real</td><td>Numeric value used to evaluate the result of the indicator at the time when the indicator was computed.</td></tr>
-<tr><td>nb_records</td><td>Integer</td><td>Number of records in the result data set of the indicator.</td></tr>
-<tr><td>nb_records_alert</td><td>Integer</td><td>Number of records which triggered an alert in the result data set of the indicator.</td></tr>
-<tr><td>nb_records_no_alert</td><td>Integer</td><td>Number of records which did not trigger an alert in the result data set of the indicator.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+**Table:** `indicator_result`<br/>
+**SQLAlchemy Class:** `ModelIndicatorResult`
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>indicator_result_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
+<tr><td>indicator_id</td><td>indicatorId</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the result.</td></tr>
+<tr><td>session_id</td><td>sessionId</td><td>Integer</td><td>Foreign key of the session table, to indicate in which session the result was computed.</td></tr>
+<tr><td>alert_operator</td><td>alertOperator</td><td>Text</td><td>Operator used to compare the result of the indicator with the alert threshold in at the time when the indicator was computed.</td></tr>
+<tr><td>alert_threshold</td><td>alertThreshold</td><td>Real</td><td>Numeric value used to evaluate the result of the indicator at the time when the indicator was computed.</td></tr>
+<tr><td>nb_records</td><td>nbRecords</td><td>Integer</td><td>Number of records in the result data set of the indicator.</td></tr>
+<tr><td>nb_records_alert</td><td>nbRecordsAlert</td><td>Integer</td><td>Number of records which triggered an alert in the result data set of the indicator.</td></tr>
+<tr><td>nb_records_no_alert</td><td>nbRecordsNoAlert</td><td>Integer</td><td>Number of records which did not trigger an alert in the result data set of the indicator.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 </table>
 
 # Data Source
