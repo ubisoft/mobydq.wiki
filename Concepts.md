@@ -2,10 +2,9 @@
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/doc/data_model.png)
 
 # Indicator
-A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data. Supported types of indicators are: `Completeness`, `Freshness`, `Latency`, `Validity`.
+A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data. 
 
-**Table:** `indicator`
-
+**Table:** `indicator` <br/>
 **SQLAlchemy Class:** `ModelIndicator`
 
 <table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
@@ -21,16 +20,18 @@ A data quality indicator computes a data set on one or several data sources in o
 </table>
 
 # Indicator Type
-The type of indicator is used to determine which function of the framework should be used to evaluate the quality level of the data.
+The type of indicator is used to determine which function of the framework should be used to evaluate the quality level of the data. Supported types of indicators are:
+* [Completeness](https://github.com/alexisrolland/data-quality/wiki/Concepts#completeness)
+* [Freshness](https://github.com/alexisrolland/data-quality/wiki/Concepts#freshness)
+* [Latency](https://github.com/alexisrolland/data-quality/wiki/Concepts#latency)
+* [Validity](https://github.com/alexisrolland/data-quality/wiki/Concepts#validity)
 
 ## Completeness
-A completeness indicator connects to two different data sources, one **source** and a **target**. It computes a data set on each of the data sources and compares their results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow:
+A completeness indicator connects to two different data sources, a **source** and a **target**. It computes a data set on each of the data sources and compares their results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow:
 
 `(Measure from target request - Measure from source request) / Measure from source request`.
 
-It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
-* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Source`, `Source request`, `Target`, `Target request`.
-* The percentage of difference is compared to the alert threshold in **absolute value**.
+It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met. The percentage of difference is compared to the alert threshold in **absolute value**.
 
 ## Freshness
 A freshness indicator connects to one single **target** data source. It computes its last updated timestamp and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow:
