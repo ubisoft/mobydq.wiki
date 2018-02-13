@@ -4,7 +4,7 @@
 # Indicator
 A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data. 
 
-**Table:** `indicator` <br/>
+**Table:** `indicator`<br/>
 **SQLAlchemy Class:** `ModelIndicator`
 
 <table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
@@ -31,42 +31,41 @@ A completeness indicator connects to two different data sources, a **source** an
 
 `(Measure from target request - Measure from source request) / Measure from source request`.
 
-It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met. The percentage of difference is compared to the alert threshold in **absolute value**.
+It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The comparison is done in **absolute value**.
+
+**Example:**
+To be documented
 
 ## Freshness
 A freshness indicator connects to one single **target** data source. It computes its last updated timestamp and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow:
 
 `Current Timestamp - Last updated timestamp from target request`. 
 
-It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
-* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Target`, `Target request`.
-* The `Measures` parameter must be set to `last_update`.
+It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The measure parameter must be set to `last_update`.
 
 ## Latency
-A latency indicator connects to two different data sources, one **source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
+A latency indicator connects to two different data sources, a**source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
 
 `Last updated timestamp from source request - Last updated timestamp from target request`.
 
-It compares the difference with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
-* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Source`, `Source request`, `Target`, `Target request`.
-* The `Measures` parameter should be set to `last_update`.
+It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The measure parameter should be set to `last_update`.
 
 ## Validity
-A validity indicator connects to one single **target** data source and computes a data set on it. For each measure of each record, it compares the result with the `Alert operator` and `Alert threshold` parameters defined for the indicator, and triggers an alert if the condition is met.
-* Indicator parameters used for completeness indicators are: `Alert operator`, `Alert threshold`, `Distribution list`, `Dimensions`, `Measures`, `Target`, `Target request`.
+A validity indicator connects to one single **target** data source and computes a data set on it. For each measure of each record, it compares the result with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>indicator_type_id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
-<tr><td>indicator_type</td><td>Text</td><td>Type of indicator.</td></tr>
-<tr><td>module</td><td>Text</td><td>Module of the framework to be used to compute this indicator type.</td></tr>
-<tr><td>function</td><td>Text</td><td>Function of the module to be used to compute this indicator type.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+**Table:** `indicator_type`<br/>
+**SQLAlchemy Class:** `ModelIndicatorType`
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>indicator_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
+<tr><td>indicator_type</td><td>name</td><td>Text</td><td>Type of indicator.</td></tr>
+<tr><td>module</td><td>module</td><td>Text</td><td>Module of the framework to be used to compute this indicator type.</td></tr>
+<tr><td>function</td><td>function</td><td>Text</td><td>Function of the module to be used to compute this indicator type.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## List of values
-<table><tr><th>indicator_type_id</th><th>indicator_type</th><th>module</th><th>function</th></tr>
+<table><tr><th>id</th><th>name</th><th>module</th><th>function</th></tr>
 <tr><td>1</td><td>Completeness</td><td>completeness</td><td>evaluate_completeness</td></tr>
 <tr><td>2</td><td>Freshness</td><td>timeliness</td><td>evaluate_freshness</td></tr>
 <tr><td>3</td><td>Latency</td><td>timeliness</td><td>evaluate_latency</td></tr>
