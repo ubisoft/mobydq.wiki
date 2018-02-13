@@ -3,18 +3,18 @@ The objective of this framework is to provide a solution for data engineering te
 
 ![Data pipeline](https://github.com/alexisrolland/data-quality/blob/master/doc/data_pipeline.png)
 
-This framework has been developed as an internal project at [Ubisoft Entertainment](https://www.ubisoft.com) in order to measure and improve the data quality level of its Enterprise Data Platform. Its open source version has been reworked to remove technical dependencies with commercial softwares.
+This framework has been influenced by an internal project developed at [Ubisoft Entertainment](https://www.ubisoft.com) in order to measure and improve the data quality of its Enterprise Data Platform. However, this open source version has been completely reworked from scratch to improve its design, simplify it and remove technical dependencies with commercial softwares.
 
 # Getting Started
-Skip the bla bla and run your data quality indicators by following the [Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started) guide. Refer to the documentation below for a better understanding of the framework, its concepts and how it works.
+Skip the bla bla and run your data quality indicators by following the [Getting Started Guide](https://github.com/alexisrolland/data-quality/wiki/Getting-Started). Refer to the documentation below for a better understanding of the framework, its concepts and how it works.
 
 # Measuring Data Quality
 > A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature [...] source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
 
-The data quality indicators computed by this framework aim to answer the following questions:
+Taking this lack of consensus into account, this framework provides a toolbox to data engineering teams to freely design data quality indicators with the ambition to answer the following questions:
 * Is all the necessary data present in the system?
 * Is the data available at the time needed for its usage?
-* Is the data compliant with expectations?
+* Is the data compliant with validation or business rules?
 * Does the data reflect real world objects?
 
 This translates into the following types of indicators:
