@@ -26,33 +26,6 @@ The type of indicator is used to determine which function of the framework shoul
 * [Latency](https://github.com/alexisrolland/data-quality/wiki/Concepts#latency)
 * [Validity](https://github.com/alexisrolland/data-quality/wiki/Concepts#validity)
 
-## Completeness
-A completeness indicator connects to two different data sources, a **source** and a **target**. It computes a data set on each of the data sources and compares their results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow:
-
-`(Measure from target request - Measure from source request) / Measure from source request`.
-
-It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The comparison is done in **absolute value**.
-
-**Example:**
-To be documented
-
-## Freshness
-A freshness indicator connects to one single **target** data source. It computes its last updated timestamp and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow:
-
-`Current Timestamp - Last updated timestamp from target request`. 
-
-It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The measure parameter must be set to `last_update`.
-
-## Latency
-A latency indicator connects to two different data sources, a**source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
-
-`Last updated timestamp from source request - Last updated timestamp from target request`.
-
-It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The measure parameter should be set to `last_update`.
-
-## Validity
-A validity indicator connects to one single **target** data source and computes a data set on it. For each measure of each record, it compares the result with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met.
-
 **Table:** `indicator_type`<br/>
 **SQLAlchemy Class:** `ModelIndicatorType`
 <table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
@@ -71,6 +44,39 @@ A validity indicator connects to one single **target** data source and computes 
 <tr><td>3</td><td>Latency</td><td>timeliness</td><td>evaluate_latency</td></tr>
 <tr><td>4</td><td>Validity</td><td>validity</td><td>evaluate_validity</td></tr>
 </table>
+
+## Completeness
+A completeness indicator connects to two different data sources, a **source** and a **target**. It computes a data set on each of the data sources and compares their results. For each measure of each record in both data sets, the framework computes the **difference in percentage** as follow:
+
+`(Measure from target request - Measure from source request) / Measure from source request`.
+
+It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The comparison is done in **absolute value**.
+
+**Example:**
+To be documented
+
+## Freshness
+A freshness indicator connects to one single **target** data source. It computes its last updated timestamp and compares it to the current timestamp. For each record in the data set, the framework computes the **difference in minutes** as follow:
+
+`Current Timestamp - Last updated timestamp from target request`. 
+
+It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The measure parameter must be set to `last_update`.
+
+**Example:**
+To be documented
+
+## Latency
+A latency indicator connects to two different data sources, a**source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
+
+`Last updated timestamp from source request - Last updated timestamp from target request`.
+
+It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The measure parameter should be set to `last_update`.
+
+**Example:**
+To be documented
+
+## Validity
+A validity indicator connects to one single **target** data source and computes a data set on it. For each measure of each record, it compares the result with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met.
 
 # Indicator Parameter
 Parameters used to compute an indicator. Possible parameters are:
