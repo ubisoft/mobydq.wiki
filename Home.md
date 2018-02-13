@@ -11,7 +11,7 @@ Skip the bla bla and run your data quality indicators by following the [Getting 
 # Measuring Data Quality
 > A considerable amount of data quality research involves investigating and describing various categories of desirable attributes of data. These dimensions commonly include accuracy, correctness, currency, completeness and relevance. Nearly 200 such terms have been identified and there is little agreement in their nature [...] source: [Wikipedia](https://en.wikipedia.org/wiki/data_quality)
 
-Taking this lack of consensus into account, this framework provides a toolbox to data engineering teams to freely design data quality indicators with the ambition to answer the following questions:
+Taking this lack of consensus into account, this framework provides a toolbox for data engineering teams to freely design data quality indicators with the ambition to answer the following questions:
 * Is all the necessary data present in the system?
 * Is the data available at the time needed for its usage?
 * Is the data compliant with validation or business rules?
