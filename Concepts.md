@@ -82,7 +82,7 @@ A validity indicator connects to one single **target** data source and computes 
 To be documented
 
 # Indicator Parameter
-Parameters used to compute an indicator. See the list of possible parameter types for each type of indicator in the matrix below.
+Parameters used to compute an indicator.
 
 **Table:** `indicator_parameter` <br/>
 **SQLAlchemy Class:** `ModelIndicatorParameter`
@@ -96,8 +96,34 @@ Parameters used to compute an indicator. See the list of possible parameter type
 <tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-## Indicator Type and Parameter Type Matrix
-<table><tr><th>Parameter Type Id</th><th>Parameter Type</th><th>Completeness</th><th>Freshness</th><th>Latency</th><th>Validity</th></tr>
+# Indicator Parameter Type
+Possible types of parameters which can be used to compute an indicator.
+
+**Table:** `indicator_parameter` <br/>
+**SQLAlchemy Class:** `ModelIndicatorParameter`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>indicator_parameter_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator parameter type, used as a primary key.</td></tr>
+<tr><td>indicator_parameter_type</td><td>name</td><td>Text</td><td>Type of indicator parameter.</td></tr>
+<tr><td>indicator_parameter_type_description</td><td>description</td><td>Text</td><td>Description of the parameter type.</td></tr>
+<tr><td>flag_mandatory</td><td>mandatory</td><td>Boolean</td><td>Boolean value to indicate if the parameter type is mandatory (1) or optional (0). See matrix below for each type of indicator.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+## List of Values
+- `Alert operator`: Operator used to compare the result of the indicator with the alert threshold.
+- `Alert threshold`: Numeric value used to evaluate the result of the indicator and determine if an alert must be sent.
+- `Distribution list`: List of e-mail addresses to which alerts must be sent.
+- `Dimensions`: List of values to indicate dimensions names in source request and target request. Both source and target requests must have the same list and order of dimensions.
+- `Measures`: List of values to indicate measures names in source request and target request. Both source and target requests must have the same list and order of measures.
+- `Source`: Name of the data source which serves as a reference to evaluate the quality level of the data.
+- `Source request`: SQL query used to compute data set on the source.
+- `Target`: Name of the data source on which to evaluate the quality level of the data.
+- `Target request`: SQL query used to compute data set on the target.
+
+## Matrix of Indicator Types and Parameter Types
+<table><tr><th>Id</th><th>Parameter Type</th><th>Completeness</th><th>Freshness</th><th>Latency</th><th>Validity</th></tr>
 <tr><td>1</td><td>Alert operator</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
 <tr><td>2</td><td>Alert threshold</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
 <tr><td>3</td><td>Measure</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
@@ -108,20 +134,6 @@ Parameters used to compute an indicator. See the list of possible parameter type
 <tr><td>8</td><td>Source request</td><td>Mandatory</td><td>N/A</td><td>Mandatory</td><td>N/A</td></tr>
 <tr><td>9</td><td>Dimension</td><td>Optional</td><td>Optional</td><td>Optional</td><td>Optional</td></tr>
 </table>
-
-
-# Indicator Parameter Type
-Possible parameters are:
-
-- `Alert operator`: Operator used to compare the result of the indicator with the alert threshold.
-- `Alert threshold`: Numeric value used to evaluate the result of the indicator and determine if an alert must be sent.
-- `Distribution list`: List of e-mail addresses to which alerts must be sent.
-- `Dimensions`: List of values to indicate dimensions names in source request and target request. Both source and target requests must have the same list and order of dimensions.
-- `Measures`: List of values to indicate measures names in source request and target request. Both source and target requests must have the same list and order of measures.
-- `Source`: Name of the data source which serves as a reference to evaluate the quality level of the data.
-- `Source request`: SQL query used to compute data set on the source.
-- `Target`: Name of the data source on which to evaluate the quality level of the data.
-- `Target request`: SQL query used to compute data set on the target.
 
 # Indicator Result
 Aggregate table used to store generic indicator results to facilitate reporting.
