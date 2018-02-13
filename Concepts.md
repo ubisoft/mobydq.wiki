@@ -82,19 +82,33 @@ A validity indicator connects to one single **target** data source and computes 
 To be documented
 
 # Indicator Parameter
-Parameters used to compute an indicator.
+Parameters used to compute an indicator. See the list of possible parameter types for each type of indicator in the matrix below.
 
 **Table:** `indicator_parameter` <br/>
 **SQLAlchemy Class:** `ModelIndicatorParameter`
 
 <table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_parameter_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
-<tr><td>indicator_parameter_type_id</td><td>parameterTypeId</td><td>Text</td><td>Type of indicator parameter.</td></tr>
+<tr><td>indicator_parameter_type_id</td><td>parameterTypeId</td><td>Integer</td><td>Type of indicator parameter.</td></tr>
 <tr><td>indicator_parameter_value</td><td>value</td><td>Text</td><td>Indicator parameter value.</td></tr>
 <tr><td>indicator_id</td><td>indicatorId</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the parameter.</td></tr>
 <tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
+
+## Indicator Type and Parameter Type Matrix
+<table><tr><th>Parameter Type Id</th><th>Parameter Type</th><th>Completeness</th><th>Freshness</th><th>Latency</th><th>Validity</th></tr>
+<tr><td>1</td><td>Alert operator</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>2</td><td>Alert threshold</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>3</td><td>Measure</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>4</td><td>Dimension</td><td>Optional</td><td>Optional</td><td>Optional</td><td>Optional</td></tr>
+<tr><td>5</td><td>Target</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>6</td><td>Target request</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>7</td><td>Source</td><td>Mandatory</td><td>N/A</td><td>Mandatory</td><td>N/A</td></tr>
+<tr><td>8</td><td>Source request</td><td>Mandatory</td><td>N/A</td><td>Mandatory</td><td>N/A</td></tr>
+<tr><td>9</td><td>Dimension</td><td>Optional</td><td>Optional</td><td>Optional</td><td>Optional</td></tr>
+</table>
+
 
 # Indicator Parameter Type
 Possible parameters are:
