@@ -240,7 +240,7 @@ Example of Source or Target Request:
 ```
 
 # Batch
-A batch is used to group indicators to be executed on the same schedule.
+A batch is a record of the execution of group of indicators.
 
 **Table:** `batch`<br/>
 **SQLAlchemy Class:** `ModelBatch`
@@ -254,7 +254,7 @@ A batch is used to group indicators to be executed on the same schedule.
 </table>
 
 # Batch Owner
-Provides a label to indicate who is the owner of a batch.
+A batch owner is used to group indicators to be executed in the same batch.
 
 **Table:** `batch_owner` <br/>
 **SQLAlchemy Class:** `ModelBatchOwner`
