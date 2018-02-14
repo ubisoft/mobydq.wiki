@@ -315,7 +315,7 @@ Possible types of events which can be logged during the execution of an indicato
 </table>
 
 # Status
-List of values used for both batch and session to indicate their current status.
+List of values used for both batches and sessions to indicate their current status.
 
 **Table:** `status`<br/>
 **SQLAlchemy Class:** `ModelStatus`
