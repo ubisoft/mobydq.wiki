@@ -36,25 +36,30 @@ $ cd data-quality
 $ pip3 install -r requirements.txt
 ```
 # Setup Your Instance
-To generate the configuration file, create the database and populate it with default list of values, type the following command in your terminal window:
+To setup your instance of the data quality framework, type the following command in your terminal window. It will generate the configuration files, create the database and populate it with default list of values.
 
 ```shellsession
 $ python3 setup.py
 ```
     
-You will notice the files **data_quality.cfg** and **data_quality.db** appear in the folder `database`
+You will notice the following files are created:
+* api/api.cfg
+* api/database/database.cfg
+* api/database/database.db
+* app/app.cfg
 
-# Start the RESTful API
-The source code of the data quality framework includes a RESTful API built with the Python packages `flask` and `flask_restplus`. You can start the API with the following command:
+# Start the GraphQL API
+The source code of the data quality framework includes a GraphQL API to perform CRUD operations on its database. You can start the API with the following command:
 
 ```shellsession
 $ python3 api/run.py &
 ```
 
-You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the Swagger UI at the following URL: [http://<your_machine_name>:5000/dataquality/api/doc](http://<your_machine_name>:5000/dataquality/api/doc)
+You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the GraphiQL documentation at the following URL: [http://<your_machine_name>:5000/dataquality/api/graphql](http://<your_machine_name>:5000/dataquality/api/graphql)
 
 # Start the Web Application
-The source code of the data quality framework includes a web application built with the Python packages `flask` and `AngularJS`. You can start the app with the following command:
+** Work in progress**
+The source code of the data quality framework includes a web application to provide a user-friendly interface to configure and execute indicators. You can start the app with the following command:
 
 ```shellsession
 $ python3 app/run.py &
