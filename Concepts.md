@@ -281,7 +281,7 @@ A session is a record of the execution of an indicators.
 </table>
 
 # Event
-Records logged about events which happened during the execution of an indicator.
+Events are records logged about events occurring during the execution of an indicator.
 
 **Table:** `event`<br/>
 **SQLAlchemy Class:** `ModelEvent`
