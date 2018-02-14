@@ -267,32 +267,32 @@ A batch owner is used to group indicators to be executed in the same batch.
 </table>
 
 # Session
-A session is an instance of an indicator which is generated when it is executed.
-* A session is materialised by a unique identifier called `session_id`.
-* The natural key of a session is the combination of an `indicator_id` and a `batch_id`.
+A session is a record of the execution of an indicators.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>session_id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
-<tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
-<tr><td>batch_id</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was generated.</td></tr>
-<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+**Table:** `session`<br/>
+**SQLAlchemy Class:** `ModelSession`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>session_id</td><td>id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
+<tr><td>status_id</td><td>statusId</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
+<tr><td>batch_id</td><td>batchId</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was generated.</td></tr>
+<tr><td>indicator_id</td><td>indicatorId</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Event
-Events are records logged into the event table to track what is happening during the execution of an indicator.
-* Supported types of events are: `Start`, `Stop`, `Error`, `Data set`
+Events are records logged about what happened during the execution of an indicator.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>event_id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
-<tr><td>event_type_id</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
-<tr><td>content</td><td>Json</td><td>Json object containing details about the event.</td></tr>
-<tr><td>session_id</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+**Table:** `event`<br/>
+**SQLAlchemy Class:** `ModelEvent`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>event_id</td><td>id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
+<tr><td>event_type_id</td><td>eventTypeId</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
+<tr><td>content</td><td>content</td><td>Json</td><td>Json object containing details about the event. **Not used**</td></tr>
+<tr><td>session_id</td><td>sessionId</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 </table>
 
 # Event Type
