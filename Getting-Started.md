@@ -70,6 +70,7 @@ You will notice the `&` at the end of the command. It is there to make sure the 
 
 # Start the Web Application
 ** Work in progress**
+
 The source code of the data quality framework includes a web application to provide a user-friendly interface to configure and execute indicators. You can start the app with the following command:
 
 ```shellsession
@@ -78,9 +79,13 @@ $ python3 app/run.py &
 You will notice the `&` at the end of the command. It is there to make sure the app continues to run once you close your terminal window. You can access the web interface at the following URL: [http://<your_machine_name>:5001/dataquality/index.html](http://<your_machine_name>:5001/dataquality/index.html)
 
 # Create a Data Source
+** Work in progress**
 
 # Create a Batch Owner
+** Work in progress**
 
 # Create an Indicator
+** Work in progress**
 
 # Execute Indicator
+** Work in progress**
