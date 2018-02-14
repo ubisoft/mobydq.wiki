@@ -282,7 +282,7 @@ A session is a record of the execution of an indicators.
 </table>
 
 # Event
-Events are records logged about what happened during the execution of an indicator.
+Records logged about events which happened during the execution of an indicator.
 
 **Table:** `event`<br/>
 **SQLAlchemy Class:** `ModelEvent`
@@ -296,35 +296,40 @@ Events are records logged about what happened during the execution of an indicat
 </table>
 
 # Event Type
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>event_type_id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
-<tr><td>event_type</td><td>Text</td><td>Type of event.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+Possible types of events which can be logged during the execution of an indicator.
+
+**Table:** `event_type`<br/>
+**SQLAlchemy Class:** `ModelEventType`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>event_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
+<tr><td>event_type</td><td>name</td><td>Text</td><td>Type of event.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## List of values
-<table><tr><th>event_type_id</th><th>event_type</th></tr>
+<table><tr><th>id</th><th>name</th></tr>
 <tr><td>1</td><td>Start</td></tr>
 <tr><td>2</td><td>Stop</td></tr>
 <tr><td>3</td><td>Error</td></tr>
-<tr><td>4</td><td>Data set</td></tr>
 </table>
 
 # Status
 List of values used for both batch and session to indicate their current status.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>status_id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
-<tr><td>status</td><td>Text</td><td>Status.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+**Table:** `status`<br/>
+**SQLAlchemy Class:** `ModelStatus`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>status_id</td><td>id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
+<tr><td>status</td><td>name</td><td>Text</td><td>Status.</td></tr>
+<tr><td>created_date</td><td>createDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## List of values
-<table><tr><th>status_id</th><th>status</th></tr>
+<table><tr><th>id</th><th>name</th></tr>
 <tr><td>1</td><td>Running</td></tr>
 <tr><td>2</td><td>Succeeded</td></tr>
 <tr><td>3</td><td>Failed</td></tr>
