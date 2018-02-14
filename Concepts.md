@@ -65,7 +65,7 @@ It compares the difference with the alert operator and alert threshold parameter
 To be documented
 
 ## Latency
-A latency indicator connects to two different data sources, a**source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
+A latency indicator connects to two different data sources, a **source** and a **target**. It computes the last updated timestamp on each of them and compares the results. For each record in both data sets, the framework computes the **difference in minutes** as follow:
 
 `Last updated timestamp from source request - Last updated timestamp from target request`.
 
