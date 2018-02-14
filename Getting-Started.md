@@ -43,10 +43,20 @@ $ python3 setup.py
 ```
     
 You will notice the following files are created:
-* api/api.cfg
-* api/database/database.cfg
-* api/database/database.db
-* app/app.cfg
+
+```
+data-quality/
+├── api/
+│   ├── api.cfg
+│   └── database/
+│   │   ├── database.cfg
+│   │   ├── database.db
+│   │   └── ...
+│   └── ...
+└── app/
+    ├── app.cfg
+    └── ...
+```
 
 # Start the GraphQL API
 The source code of the data quality framework includes a GraphQL API to perform CRUD operations on its database. You can start the API with the following command:
