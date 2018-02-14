@@ -171,7 +171,32 @@ A data source is a system containing or exposing data and on which you wish to c
 </table>
 
 # Data Source Type
-List of values to define the type of a data source. For each type of data source the indicator parameters `Source request` and `Target request` use different query languages
+List of values to define the type of a data source.
+
+**Table:** `data_source_type`<br/>
+**SQLAlchemy Class:** `ModelDataSourceType`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>data_source_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
+<tr><td>data_source_type</td><td>name</td><td>Text</td><td>Type of data source.</td></tr>
+<tr><td>data_source_parent_type</td><td>parentType</td><td>Text</td><td>Parent type of data source.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
+## List of values
+<table><tr><th>id</th><th>name</th><th>parentType</th></tr>
+<tr><td>1</td><td>Hive</td><td>Database</td></tr>
+<tr><td>2</td><td>Impala</td><td>Database</td></tr>
+<tr><td>3</td><td>Microsoft SQL Server</td><td>Database</td></tr>
+<tr><td>4</td><td>MySQL</td><td>Database</td></tr>
+<tr><td>5</td><td>PostgreSQL</td><td>Database</td></tr>
+<tr><td>6</td><td>SQLite</td><td>Database</td></tr>
+<tr><td>7</td><td>Teradata</td><td>Database</td></tr>
+<tr><td>8</td><td>CSV File</td><td>File</td></tr>
+<tr><td>9</td><td>Excel File</td><td>File</td></tr>
+<tr><td>10</td><td>RESTful API</td><td>API</td></tr>
+</table>
 
 ## Database
 Data sources of type database include traditional database engines such as Microsoft SQL Server, MySQL, Oracle, Teradata, etc... Source and target requests use the SQL language corresponding to the database engine of the data source (Transact-SQL for Microsoft SQL Server, PL/SQL for Oracle databases, etc...).
@@ -214,55 +239,31 @@ Example of Source or Target Request:
 }
 ```
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>data_source_type_id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
-<tr><td>data_source_type</td><td>Text</td><td>Type of data source.</td></tr>
-<tr><td>data_source_parent_type</td><td>Text</td><td>Parent type of data source.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-## List of values
-<table><tr><th>data_source_type_id</th><th>data_source_type</th><th>data_source_parent_type</th></tr>
-<tr><td>1</td><td>Hive</td><td>Database</td></tr>
-<tr><td>2</td><td>Impala</td><td>Database</td></tr>
-<tr><td>3</td><td>Microsoft SQL Server</td><td>Database</td></tr>
-<tr><td>4</td><td>MySQL</td><td>Database</td></tr>
-<tr><td>5</td><td>PostgreSQL</td><td>Database</td></tr>
-<tr><td>6</td><td>SQLite</td><td>Database</td></tr>
-<tr><td>7</td><td>Teradata</td><td>Database</td></tr>
-<tr><td>8</td><td>CSV File</td><td>File</td></tr>
-<tr><td>9</td><td>Excel File</td><td>File</td></tr>
-<tr><td>10</td><td>RESTful API</td><td>API</td></tr>
-</table>
-
 # Batch
-A batch is used to group indicators which are executed on the same schedule.
-* A batch is materialised by a unique identifier called `batch_id`.
-* The ownership of a batch is indicated by its batch owner.
-* Several batch owners can run batches in parallel.
-* Within a batch, indicators are executed sequentially.
-* If you need to run several indicators in parallel they should be configured with different batch owners.
+A batch is used to group indicators to be executed on the same schedule.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>batch_id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
-<tr><td>status_id</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
-<tr><td>batch_owner_id</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+**Table:** `batch`<br/>
+**SQLAlchemy Class:** `ModelBatch`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>batch_id</td><td>id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
+<tr><td>status_id</td><td>statusId</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
+<tr><td>batch_owner_id</td><td>batchOwnerId</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Batch Owner
-A batch owner is used to group collections of indicators to be executed during the same batch.
+Provides a label to indicate who is the owner of a batch.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>batch_owner_id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
-<tr><td>batch_owner</td><td>Text</td><td>Name of the batch owner.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+**Table:** `batch_owner` <br/>
+**SQLAlchemy Class:** `ModelBatchOwner`
+
+<table><tr><th>Column Table</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>batch_owner_id</td><td>id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
+<tr><td>batch_owner</td><td>name</td><td>Text</td><td>Name of the batch owner.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Session
