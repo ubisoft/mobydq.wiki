@@ -49,7 +49,7 @@ A completeness indicator connects to two different data sources, a **source** an
 
 `(Measure from target request - Measure from source request) / Measure from source request`.
 
-It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The comparison is done in **absolute value**.
+It compares the difference with the alert operator and alert threshold parameters defined for the indicator and triggers an alert if the condition is met. The comparison with the alert threshold is done in **absolute value**.
 
 **Example:**
 To be documented
