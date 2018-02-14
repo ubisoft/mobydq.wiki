@@ -31,7 +31,7 @@ The type of indicator is used to determine which function of the framework shoul
 <table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>indicator_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
 <tr><td>indicator_type</td><td>name</td><td>Text</td><td>Type of indicator.</td></tr>
-<tr><td>function</td><td>function</td><td>Text</td><td>Function of the module to be used to compute this indicator type.</td></tr>
+<tr><td>function</td><td>function</td><td>Text</td><td>Function of the framework used to compute this indicator type.</td></tr>
 <tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
