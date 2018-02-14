@@ -21,7 +21,7 @@
 [**Components**](https://github.com/alexisrolland/data-quality/wiki/Components)
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
 * [Database](https://github.com/alexisrolland/data-quality/wiki/Components#database)
-* [RESTful API](https://github.com/alexisrolland/data-quality/wiki/Components#restful-api)
+* [GraphQL API](https://github.com/alexisrolland/data-quality/wiki/Components#graphql-api)
 * [Web Application](https://github.com/alexisrolland/data-quality/wiki/Components#web-application)
 
 [**Examples**](https://github.com/alexisrolland/data-quality/wiki/Examples)
