@@ -6,12 +6,12 @@ This framework has been developed on **Linux Ubuntu**. It opens ODBC connections
 Note that for each type of database engine you wish to connect, it requires to install the corresponding ODBC drivers on your machine.
 
 # Create a New Python Virtual Environment
-A virtual environment is an isolated working copy of Python which allows you to work on a specific project without affecting other projects. You can install the **virtualenv** package, create and activate your virtual environment by typing the following commands in a terminal window:
+A virtual environment is an isolated working copy of Python which allows you to work on a specific project without affecting other projects. You can install the **venv** package, create and activate your virtual environment by typing the following commands in a terminal window:
 
 ```shellsession
 $ sudo apt-get install python3-venv
-$ python3 -m venv /path/to/your/dq-venv
-$ source /path/to/your/dq-venv/bin/activate
+$ python3 -m venv /path_to_your/dq-venv
+$ source /path_to_your/dq-venv/bin/activate
 ```
 
 # Install Python Packages
