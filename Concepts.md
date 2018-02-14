@@ -156,16 +156,18 @@ Aggregate table used to store the summary of an indicator results. This can be u
 # Data Source
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
 
-## Table
-<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>data_source_id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
-<tr><td>data_source</td><td>Text</td><td>Name of the data source.</td></tr>
-<tr><td>data_source_type_id</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
-<tr><td>connection_string</td><td>Text</td><td>Connection string used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>login</td><td>Text</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>password</td><td>Text</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+**Table:** `data_source`<br/>
+**SQLAlchemy Class:** `ModelDataSource`
+
+<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>data_source_id</td><td>id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
+<tr><td>data_source</td><td>name</td><td>Text</td><td>Name of the data source.</td></tr>
+<tr><td>data_source_type_id</td><td>dataSourceTypeId</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
+<tr><td>connection_string</td><td>connectionString</td><td>Text</td><td>Connection string used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>login</td><td>login</td><td>Text</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>password</td><td>password</td><td>Text</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Data Source Type
