@@ -91,7 +91,7 @@ You will notice the `&` at the end of the command. It is there to make sure the 
 The web application is not fully functional yet but you can create data directly from the API's GraphiQL interface. To do so, navigate to [http://<your_machine_name>:5000/dataquality/api/graphql](http://<your_machine_name>:5000/dataquality/api/graphql) and execute queries and mutations similar to the examples below.
 
 ## Create a Data Source
-In this example we will create a data source of type *SQLite* which connects to the data quality framework database itself. First we need to retrieve the Id of the SQLite data source type. In the GraphiQL interface, execute the following query:
+In this example we will create a data source of type **SQLite** to connect to the data quality framework database itself. First we need to retrieve the Id of the SQLite data source type. In the GraphiQL interface, execute the following query:
 
 ```
 query {
@@ -105,8 +105,9 @@ query {
   }
 }
 ```
-In the response object, you can see the Id for SQLite data source type is `U2NoZW1hRGF0YVNvdXJjZVR5cGU6Ng==`.
-Next we can create the data source itself reusing the data source type Id above. In the GraphiQL interface, execute the following mutation (note the connection string must be changed to reflect the path of the database on your machine):
+In the response object, we can see the Id for SQLite data source type is `U2NoZW1hRGF0YVNvdXJjZVR5cGU6Ng==`.
+
+Next we create the data source itself reusing the data source type Id above. In the GraphiQL interface, execute the following mutation (note the connection string must be changed to reflect the path of the database on your machine):
 
 ```
 mutation {
@@ -132,11 +133,11 @@ mutation {
 }
 ```
 
-# Create a Batch Owner
+## Create a Batch Owner
 **Work in progress**
 
-# Create an Indicator
+## Create an Indicator
 **Work in progress**
 
-# Execute Indicator
+## Execute Indicator
 **Work in progress**
