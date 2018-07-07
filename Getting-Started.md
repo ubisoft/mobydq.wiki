@@ -78,14 +78,7 @@ $ python3 api/run.py &
 You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the GraphiQL documentation at the following URL: [http://127.0.0.1:5000/dataquality/api/graphql](http://127.0.0.1:5000/dataquality/api/graphql)
 
 # Start the Web Application
-**Work in progress**
-
-The source code of the data quality framework includes a web application to provide a user-friendly interface to configure and execute indicators. You can start the app with the following command:
-
-```shellsession
-$ python3 app/run.py &
-```
-You will notice the `&` at the end of the command. It is there to make sure the app continues to run once you close your terminal window. You can access the web interface at the following URL: [http://<your_machine_name>:5001/dataquality/index.html](http://<your_machine_name>:5001/dataquality/index.html)
+**Work in progress, application is not fully functional yet**
 
 # Examples
 The web application is not fully functional yet but you can create data directly from the API's GraphiQL interface. To do so, navigate to [http://127.0.0.1:5000/dataquality/api/graphql](http://127.0.0.1>:5000/dataquality/api/graphql) and execute queries and mutations similar to the examples below.
@@ -134,7 +127,7 @@ mutation {
 ```
 
 ## Create a Batch Owner
-Next we need to create a new batch owner which will be the owner of the data quality indicators we will create. In the GraphiQL interface, execute the following mutation (note you should keep track of the batch owner Id returned in the response object, we will need it when creating indicators):
+Next we create a new batch owner which will be the owner of the data quality indicator we will create. In the GraphiQL interface, execute the following mutation:
 
 ```
 mutation {
@@ -150,9 +143,57 @@ mutation {
   }
 }
 ```
+Note you should keep track of the batch owner Id returned in the response object. We will need it when creating indicator. If this is your first batch owner, its Id is `U2NoZW1hQmF0Y2hPd25lcjox`.
 
 ## Create an Indicator
-**Work in progress**
+Let's create a completeness indicator. First we need to retrieve the Id of the completeness indicator type. In the GraphiQL interface, execute the following query:
+
+```
+query {
+  indicatorTypes{
+    edges{
+      node {
+        id
+        name
+        function
+      }
+    }
+  }
+}
+```
+In the response object, we can see the Id for completeness indicator type is `U2NoZW1hSW5kaWNhdG9yVHlwZTox`.
+
+Next we create the data quality indicator itself. In the GraphiQL interface, execute the following mutation:
+
+```
+mutation {
+  createIndicator(input: {
+    name: "Test Completeness Indicator"
+    description: "Test indicator created for demo purpose."
+    indicatorTypeId: "U2NoZW1hSW5kaWNhdG9yVHlwZTox"
+    batchOwnerId: "U2NoZW1hQmF0Y2hPd25lcjox"
+    executionOrder: 0
+    active: true
+  }) {
+    indicator {
+      id
+      name
+      description
+      indicatorType {
+        name
+      }
+      batchOwner {
+        name
+      }
+      executionOrder
+      active
+    }
+  }
+}
+```
+Note you should keep track of the indicator Id returned in the response object. We will need it when creating indicator parameters. If this is your first indicator, its Id is `U2NoZW1hSW5kaWNhdG9yOjE=`.
+
+## Create Indicator Parameters
 
 ## Execute Indicator
 **Work in progress**
