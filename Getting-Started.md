@@ -229,7 +229,7 @@ query {
 }
 ```
 Here is a reference table with the Ids of all indicator parameter types:
-<table><tr><th>id</th><th>name</th></tr>
+<table><tr><th>global id</th><th>name</th></tr>
 <tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTox</td><td>Alert operator</td></tr>
 <tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToy</td><td>Alert threshold</td></tr>
 <tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToz</td><td>Measure</td></tr>
@@ -327,6 +327,54 @@ mutation TargetRequest{
     indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
     parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo2"
     value: "select 'status', count(*)-1 from status"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation Source{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo3"
+    value: "Data Quality Framework"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation SourceRequest{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo4"
+    value: "select 'status', count(*) from status"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation DisributionList{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo5"
+    value: "['test@test.com']"
   }) {
     parameter {
       id
