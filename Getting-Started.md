@@ -80,7 +80,7 @@ You will notice the `&` at the end of the command. It is there to make sure the 
 # Start the Web Application
 **Work in progress, application is not fully functional yet**
 
-# Examples
+# Configure your Indicator
 The web application is not fully functional yet but you can create data directly from the API's GraphiQL interface. To do so, navigate to [http://127.0.0.1:5000/dataquality/api/graphql](http://127.0.0.1>:5000/dataquality/api/graphql) and execute queries and mutations similar to the examples below.
 
 ## Create a Data Source
