@@ -75,7 +75,7 @@ The source code of the data quality framework includes a GraphQL API to perform 
 $ python3 api/run.py &
 ```
 
-You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the GraphiQL documentation at the following URL: [http://<your_machine_name>:5000/dataquality/api/graphql](http://<your_machine_name>:5000/dataquality/api/graphql)
+You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the GraphiQL documentation at the following URL: [http://127.0.0.1:5000/dataquality/api/graphql](http://127.0.0.1:5000/dataquality/api/graphql)
 
 # Start the Web Application
 **Work in progress**
