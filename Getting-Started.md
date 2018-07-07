@@ -40,6 +40,7 @@ Change your directory to the data quality framework folder and install requireme
 
 ```shellsession
 $ cd data-quality
+$ pip3 install --upgrade pip
 $ pip3 install -r requirements.txt
 ```
 
@@ -86,8 +87,50 @@ $ python3 app/run.py &
 ```
 You will notice the `&` at the end of the command. It is there to make sure the app continues to run once you close your terminal window. You can access the web interface at the following URL: [http://<your_machine_name>:5001/dataquality/index.html](http://<your_machine_name>:5001/dataquality/index.html)
 
-# Create a Data Source
-**Work in progress**
+# Examples
+The web application is not fully functional yet but you can create data directly from the API's GraphiQL interface. To do so, navigate to [http://<your_machine_name>:5000/dataquality/api/graphql](http://<your_machine_name>:5000/dataquality/api/graphql) and execute queries and mutations similar to the examples below.
+
+## Create a Data Source
+In this example we will create a data source of type *SQLite* which connects to the data quality framework database itself. First we need to retrieve the Id of the SQLite data source type. In the GraphiQL interface, execute the following query:
+
+```
+query {
+  dataSourceTypes {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+  }
+}
+```
+In the response object, you can see the Id for SQLite data source type is `U2NoZW1hRGF0YVNvdXJjZVR5cGU6Ng==`.
+Next we can create the data source itself reusing the data source type Id above. In the GraphiQL interface, execute the following mutation (note the connection string must be changed to reflect the path of the database on your machine):
+
+```
+mutation {
+  createDataSource(input: {
+    name: "Data Quality Framework"
+    dataSourceTypeId: "U2NoZW1hRGF0YVNvdXJjZVR5cGU6Ng=="
+    connectionString: "/home/alexis/data-quality/api/database/data_quality.db"
+    login: ""
+    password: ""
+  }) {
+    dataSource {
+      id
+      name
+      connectionString
+      login
+      password
+      dataSourceType {
+        id
+        name
+      }
+    }
+  }
+}
+```
 
 # Create a Batch Owner
 **Work in progress**
