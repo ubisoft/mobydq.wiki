@@ -241,5 +241,102 @@ Here is a reference table with the Ids of all indicator parameter types:
 <tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo5</td><td>Distribution list</td></tr>
 </table>
 
+```
+mutation AlertOperator{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTox"
+    value: ">"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation AlertThreshold{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToy"
+    value: "0"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation Measure{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToz"
+    value: "['nb_records']"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation Dimension{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo0"
+    value: "['table_name']"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation Target{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo1"
+    value: "Data Quality Framework"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+
+mutation TargetRequest{
+  createIndicatorParameter(input: {
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+    parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo2"
+    value: "select 'status', count(*)-1 from status"
+  }) {
+    parameter {
+      id
+      parameterType {
+        name
+      }
+      value
+    }
+  }
+}
+```
 ## Execute Indicator
 **Work in progress**
