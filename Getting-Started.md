@@ -134,7 +134,22 @@ mutation {
 ```
 
 ## Create a Batch Owner
-**Work in progress**
+Next we need to create a new batch owner which will be the owner of the data quality indicators we will create. In the GraphiQL interface, execute the following mutation (note you should keep track of the batch owner Id returned in the response object, we will need it when creating indicators):
+
+```
+mutation {
+  createBatchOwner(input: {
+    name: "Test Batch Owner"
+  }) {
+    batchOwner {
+      id
+      name
+      createdDate
+      updatedDate
+    }
+  }
+}
+```
 
 ## Create an Indicator
 **Work in progress**
