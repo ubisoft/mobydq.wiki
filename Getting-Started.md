@@ -374,7 +374,7 @@ mutation DisributionList{
   createIndicatorParameter(input: {
     indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
     parameterTypeId: "U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo5"
-    value: "['test@test.com']"
+    value: "['your_email@domain.com']"
   }) {
     parameter {
       id
