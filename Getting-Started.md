@@ -5,13 +5,6 @@ This framework has been developed on **Linux Ubuntu**. It opens ODBC connections
 
 Note that for each type of database engine you wish to connect, it requires to install the corresponding ODBC drivers on your machine.
 
-# Clone Repository
-Clone the data quality framework repository on your local machine and create your personal branch:
-```shellsession
-$ git clone https://github.com/alexisrolland/data-quality.git
-$ git checkout -b your_branch_name
-```
-
 # Create a New Python Virtual Environment
 A virtual environment is an isolated working copy of Python which allows you to work on a specific project without affecting other projects. You can install the **venv** package, create and activate your virtual environment by typing the following commands in a terminal window. In the example below, the virtual environment is name `dq`:
 
@@ -36,12 +29,20 @@ The data quality framework has been developed on **Python 3.5** and is powered b
 * [requests](http://docs.python-requests.org) (2.9.1)
 * [sqlalchemy](https://www.sqlalchemy.org) (1.1.14)
 
+Clone the data quality framework repository on your local machine and create your personal branch:
+
+```shellsession
+$ git clone https://github.com/alexisrolland/data-quality.git
+$ git checkout -b your_branch_name
+```
+
 Change your directory to the data quality framework folder and install requirements with pip:
 
 ```shellsession
 $ cd data-quality
 $ pip3 install -r requirements.txt
 ```
+
 # Setup Your Instance
 To setup your instance of the data quality framework, type the following command in your terminal window. It will generate the configuration files, create the database and populate it with default list of values.
 
