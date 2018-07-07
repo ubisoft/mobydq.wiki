@@ -101,16 +101,16 @@ query {
 In the response object, we can see the Id for SQLite data source type is `U2NoZW1hRGF0YVNvdXJjZVR5cGU6Ng==`. Here is a reference table with the Ids of all data source types:
 
 <table><tr><th>global id</th><th>name</th><th>parentType</th></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6MQ==`</td><td>Hive</td><td>Database</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6Mg==`</td><td>Impala</td><td>Database</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6Mw==`</td><td>Microsoft SQL Server</td><td>Database</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6NA==`</td><td>MySQL</td><td>Database</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6NQ==`</td><td>PostgreSQL</td><td>Database</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6Ng==`</td><td>SQLite</td><td>Database</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6Nw==`</td><td>Teradata</td><td>Database</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6OA==`</td><td>CSV File</td><td>File</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6OQ==`</td><td>Excel File</td><td>File</td></tr>
-<tr><td>`U2NoZW1hRGF0YVNvdXJjZVR5cGU6MTA=`</td><td>RESTful API</td><td>API</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6MQ==</td><td>Hive</td><td>Database</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6Mg==</td><td>Impala</td><td>Database</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6Mw==</td><td>Microsoft SQL Server</td><td>Database</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6NA==</td><td>MySQL</td><td>Database</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6NQ==</td><td>PostgreSQL</td><td>Database</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6Ng==</td><td>SQLite</td><td>Database</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6Nw==</td><td>Teradata</td><td>Database</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6OA==</td><td>CSV File</td><td>File</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6OQ==</td><td>Excel File</td><td>File</td></tr>
+<tr><td>U2NoZW1hRGF0YVNvdXJjZVR5cGU6MTA=</td><td>RESTful API</td><td>API</td></tr>
 </table>
 
 Next we create the data source itself reusing the data source type Id above. In the GraphiQL interface, execute the following mutation (note the connection string must be changed to reflect the path of the database on your machine):
@@ -177,10 +177,10 @@ query {
 In the response object, we can see the Id for completeness indicator type is `U2NoZW1hSW5kaWNhdG9yVHlwZTox`. Here is a reference table with the Ids of all indicator types:
 
 <table><tr><th>global id</th><th>name</th><th>function</th></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yVHlwZTox`</td><td>Completeness</td><td>evaluate_completeness</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yVHlwZToy`</td><td>Freshness</td><td>evaluate_freshness</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yVHlwZToz`</td><td>Latency</td><td>evaluate_latency</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yVHlwZTo0`</td><td>Validity</td><td>evaluate_validity</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yVHlwZTox</td><td>Completeness</td><td>evaluate_completeness</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yVHlwZToy</td><td>Freshness</td><td>evaluate_freshness</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yVHlwZToz</td><td>Latency</td><td>evaluate_latency</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yVHlwZTo0</td><td>Validity</td><td>evaluate_validity</td></tr>
 </table>
 
 Next we create the data quality indicator itself. In the GraphiQL interface, execute the following mutation:
@@ -230,15 +230,15 @@ query {
 ```
 Here is a reference table with the Ids of all indicator parameter types:
 <table><tr><th>id</th><th>name</th></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTox`</td><td>Alert operator</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToy`</td><td>Alert threshold</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToz`</td><td>Measure</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo0`</td><td>Dimension</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo1`</td><td>Target</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo2`</td><td>Target request</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo3`</td><td>Source</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo4`</td><td>Source request</td></tr>
-<tr><td>`U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo5`</td><td>Distribution list</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTox</td><td>Alert operator</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToy</td><td>Alert threshold</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZToz</td><td>Measure</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo0</td><td>Dimension</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo1</td><td>Target</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo2</td><td>Target request</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo3</td><td>Source</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo4</td><td>Source request</td></tr>
+<tr><td>U2NoZW1hSW5kaWNhdG9yUGFyYW1ldGVyVHlwZTo5</td><td>Distribution list</td></tr>
 </table>
 
 ## Execute Indicator
