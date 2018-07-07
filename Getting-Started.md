@@ -388,3 +388,18 @@ mutation DisributionList{
 ```
 ## Execute Indicator
 **Work in progress**
+```
+mutation {
+  executeBatch(input: {batchOwnerId: "U2NoZW1hQmF0Y2hPd25lcjox"}) {
+    batch {
+      id
+      batchOwner {
+        name
+      }
+      status {
+        name
+      }
+    }
+  }
+}
+```
