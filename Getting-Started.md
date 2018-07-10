@@ -29,7 +29,7 @@ The data quality framework has been developed on **Python 3.5** and is powered b
 * [requests](http://docs.python-requests.org) (2.9.1)
 * [sqlalchemy](https://www.sqlalchemy.org) (1.1.14)
 
-Clone the data quality framework repository on your local machine and create your personal branch:
+Clone the data quality framework repository on your local machine. You can create your personal branch if you're planning to contribute to the project:
 
 ```shellsession
 $ git clone https://github.com/alexisrolland/data-quality.git
