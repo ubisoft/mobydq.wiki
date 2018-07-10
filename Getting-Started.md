@@ -391,6 +391,7 @@ mutation DisributionList{
 ```
 mutation {
   executeBatch(input: {batchOwnerId: "U2NoZW1hQmF0Y2hPd25lcjox"}) {
+    message
     batch {
       id
       batchOwner {
