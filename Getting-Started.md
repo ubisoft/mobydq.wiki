@@ -75,13 +75,13 @@ The source code of the data quality framework includes a GraphQL API to perform 
 $ python3 api/run.py &
 ```
 
-You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the GraphiQL documentation at the following URL: [http://127.0.0.1:5000/dataquality/api/graphql](http://127.0.0.1:5000/dataquality/api/graphql)
+You will notice the `&` at the end of the command. It is there to make sure the API continues to run once you close your terminal window. You can access the GraphiQL documentation at the following URL: [http://your_machine_name:5000/dataquality/api/graphql](http://your_machine_name:5000/dataquality/api/graphql)
 
 # Start the Web Application
 **Work in progress, application is not fully functional yet**
 
 # Configure your Indicator
-The web application is not fully functional yet but you can create data directly from the API's GraphiQL interface. To do so, navigate to [http://127.0.0.1:5000/dataquality/api/graphql](http://127.0.0.1>:5000/dataquality/api/graphql) and execute queries and mutations similar to the examples below.
+The web application is not fully functional yet but you can create data directly from the API's GraphiQL interface. To do so, navigate to [http://your_machine_name:5000/dataquality/api/graphql](http://your_machine_name:5000/dataquality/api/graphql) and execute queries and mutations similar to the examples below.
 
 ## Create a Data Source
 In this example we will create a data source of type **SQLite** to connect to the data quality framework database itself. First we need to retrieve the Id of the SQLite data source type. In the GraphiQL interface, execute the following query:
