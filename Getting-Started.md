@@ -390,8 +390,10 @@ mutation DisributionList{
 **Work in progress**
 ```
 mutation {
-  executeBatch(input: {batchOwnerId: "U2NoZW1hQmF0Y2hPd25lcjox"}) {
-    message
+  executeBatch(input: {
+    batchOwnerId: "U2NoZW1hQmF0Y2hPd25lcjox"
+    indicatorId: "U2NoZW1hSW5kaWNhdG9yOjE="
+  }) {
     batch {
       id
       batchOwner {
