@@ -68,6 +68,18 @@ data-quality/
 └── ...
 ```
 
+In order to receive e-mail alerts from the data quality indicators, the file `api/api.cfg` must be updated to provide your **smtp server and port**:
+```
+[api]
+host = your_machine_name  # Automatically set when running setup.py
+port = 5000  # Default port used by Flask for the GraphQL API
+
+[mail]
+host = change_me  # To be replaced by your smtp server name, ex: smtp-server.company.org
+port = change_me  # To be replaced by your smtp server port, ex: 25
+sender = change_me  # Sender of the e-mail notification, ex: Your Name <your.name@company.com>
+```
+
 # Start the GraphQL API
 The source code of the data quality framework includes a GraphQL API to perform CRUD operations on its database. You can start the API with the following command:
 
