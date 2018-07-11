@@ -77,7 +77,7 @@ port = 5000  # Default port used by Flask for the GraphQL API
 [mail]
 host = change_me  # To be replaced by your smtp server name, ex: smtp-server.company.org
 port = change_me  # To be replaced by your smtp server port, ex: 25
-sender = change_me  # Sender of the e-mail notification, ex: Your Name <your.name@company.com>
+sender = change_me  # Sender of the alerts, ex: Your Name <your.name@company.com>
 ```
 
 # Start the GraphQL API
