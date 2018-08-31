@@ -1,8 +1,6 @@
 # Requirements
-This tool has been fully containerized with Docker to ensure easy deployment and portability.
-
 ## Install Docker
-Add the Docker repository to your Linux repository. Execute the following commands in a terminal window.
+This tool has been fully containerized with Docker to ensure easy deployment and portability. Add the Docker repository to your Linux repository. Execute the following commands in a terminal window.
 ```shell
 $ sudo apt-get update
 $ sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
