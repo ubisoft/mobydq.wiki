@@ -22,6 +22,7 @@
 * [Architecture Diagram](https://github.com/alexisrolland/data-quality/wiki/Components#architecture-diagram)
 * [Database](https://github.com/alexisrolland/data-quality/wiki/Components#database)
 * [GraphQL API](https://github.com/alexisrolland/data-quality/wiki/Components#graphql-api)
+* [Flask API](https://github.com/alexisrolland/data-quality/wiki/Components#flask-api)
 * [Web Application](https://github.com/alexisrolland/data-quality/wiki/Components#web-application)
 
 [**Examples**](https://github.com/alexisrolland/data-quality/wiki/Examples)
