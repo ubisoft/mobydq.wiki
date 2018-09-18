@@ -11,27 +11,28 @@ Indicators compute data sets on one or several data sources in order to evaluate
 <tr><td>description</td><td>Text</td><td>Description of the indicator.</td></tr>
 <tr><td>execution_order</td><td>Integer</td><td>Numeric value to indicate in which order the indicator should be executed within a batch.</td></tr>
 <tr><td>flag_active</td><td>Boolean</td><td>Boolean value to indicate if the indicator is active or inactive. Inactive indicators are not computed when a batch is executed. Default value is False.</td></tr>
-<tr><td>indicator_type_id</td><td>Integer</td><td>Foreign key of the indicator_type table, to indicate which type is the indicator.</td></tr>
-<tr><td>indicator_group_id</td><td>Integer</td><td>Foreign key of the indicator_group table, to indicate to which group belongs the indicator.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>indicator_type_id</td><td>Integer</td><td>Foreign key of the indicator_type table, to indicate which type is the indicator.</td></tr>
+<tr><td>indicator_group_id</td><td>Integer</td><td>Foreign key of the indicator_group table, to indicate to which group belongs the indicator.</td></tr>
 </table>
 
 # Indicator Type
-The type of indicator is used to determine which function of the framework should be used to evaluate the quality level of the data. Supported types of indicators are:
+Indicator types determine which class and method of the data quality framework is used to compute indicators. Supported types of indicators are:
 * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Concepts#completeness)
 * [Freshness](https://github.com/alexisrolland/data-quality/wiki/Concepts#freshness)
 * [Latency](https://github.com/alexisrolland/data-quality/wiki/Concepts#latency)
 * [Validity](https://github.com/alexisrolland/data-quality/wiki/Concepts#validity)
 
 **Table:** `indicator_type`<br/>
-**SQLAlchemy Class:** `ModelIndicatorType`
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>indicator_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
-<tr><td>indicator_type</td><td>name</td><td>Text</td><td>Type of indicator.</td></tr>
-<tr><td>function</td><td>function</td><td>Text</td><td>Function of the framework used to compute this indicator type.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<table><tr><th>Table Column</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
+<tr><td>name</td><td>Text</td><td>Type of indicator, must be unique.</td></tr>
+<tr><td>module</td><td>Text</td><td>Python module (file) used to compute this indicator type.</td></tr>
+<tr><td>class</td><td>Text</td><td>Python class used to compute this indicator type.</td></tr>
+<tr><td>method</td><td>Text</td><td>Python method used to compute this indicator type.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## List of values
