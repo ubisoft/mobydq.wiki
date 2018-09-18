@@ -90,7 +90,7 @@ A validity indicator connects to one single **target** data source and computes 
 **Example:**
 To be documented
 
-# Indicator Parameter
+# Parameter
 Parameters used to compute indicators.
 
 **Table:** `parameter` <br/>
@@ -103,7 +103,7 @@ Parameters used to compute indicators.
 <tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the parameter. The combination of parameter_type_id and indicator_id must be unique.</td></tr>
 </table>
 
-# Indicator Parameter Type
+# Parameter Type
 Parameter types determine which types of parameters can be used to compute indicators.
 
 **Table:** `parameter_type` <br/>
@@ -141,30 +141,11 @@ Parameter types determine which types of parameters can be used to compute indic
 <tr><td>Target request</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
 </table>
 
-# Indicator Result
-Aggregate table used to store the summary of an indicator results. This can be used in particular to facilitate high level reporting on quality level objectives.
-
-**Table:** `indicator_result`<br/>
-**SQLAlchemy Class:** `ModelIndicatorResult`
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>indicator_result_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
-<tr><td>indicator_id</td><td>indicatorId</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the result.</td></tr>
-<tr><td>session_id</td><td>sessionId</td><td>Integer</td><td>Foreign key of the session table, to indicate in which session the result was computed.</td></tr>
-<tr><td>alert_operator</td><td>alertOperator</td><td>Text</td><td>Operator used to compare the result of the indicator with the alert threshold in at the time when the indicator was computed.</td></tr>
-<tr><td>alert_threshold</td><td>alertThreshold</td><td>Real</td><td>Numeric value used to evaluate the result of the indicator at the time when the indicator was computed.</td></tr>
-<tr><td>nb_records</td><td>nbRecords</td><td>Integer</td><td>Number of records in the result data set of the indicator.</td></tr>
-<tr><td>nb_records_alert</td><td>nbRecordsAlert</td><td>Integer</td><td>Number of records which triggered an alert in the result data set of the indicator.</td></tr>
-<tr><td>nb_records_no_alert</td><td>nbRecordsNoAlert</td><td>Integer</td><td>Number of records which did not trigger an alert in the result data set of the indicator.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-</table>
-
 # Data Source
 A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
 
 **Table:** `data_source`<br/>
-**SQLAlchemy Class:** `ModelDataSource`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<table><tr><th>Attribute</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>data_source_id</td><td>id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
 <tr><td>data_source</td><td>name</td><td>Text</td><td>Name of the data source.</td></tr>
 <tr><td>data_source_type_id</td><td>dataSourceTypeId</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
@@ -273,56 +254,19 @@ A session is a record of the execution of an indicators.
 <tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
-# Event
-Events are records logged about events occurring during the execution of an indicator.
+# Session Result
+Aggregate table used to store the summary of an indicator results. This can be used in particular to facilitate high level reporting on quality level objectives.
 
-**Table:** `event`<br/>
-**SQLAlchemy Class:** `ModelEvent`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>event_id</td><td>id</td><td>Integer</td><td>Unique identifier of the event, used as a primary key.</td></tr>
-<tr><td>event_type_id</td><td>eventTypeId</td><td>Integer</td><td>Foreign key of the event_type table, to indicate which type is the event.</td></tr>
-<tr><td>content</td><td>content</td><td>Json</td><td>Json object containing details about the event. **Not used**</td></tr>
-<tr><td>session_id</td><td>sessionId</td><td>Integer</td><td>Foreign key of the session table, to indicate during which session the event was generated.</td></tr>
+**Table:** `indicator_result`<br/>
+<table><tr><th>Attribute</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>indicator_result_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
+<tr><td>indicator_id</td><td>indicatorId</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the result.</td></tr>
+<tr><td>session_id</td><td>sessionId</td><td>Integer</td><td>Foreign key of the session table, to indicate in which session the result was computed.</td></tr>
+<tr><td>alert_operator</td><td>alertOperator</td><td>Text</td><td>Operator used to compare the result of the indicator with the alert threshold in at the time when the indicator was computed.</td></tr>
+<tr><td>alert_threshold</td><td>alertThreshold</td><td>Real</td><td>Numeric value used to evaluate the result of the indicator at the time when the indicator was computed.</td></tr>
+<tr><td>nb_records</td><td>nbRecords</td><td>Integer</td><td>Number of records in the result data set of the indicator.</td></tr>
+<tr><td>nb_records_alert</td><td>nbRecordsAlert</td><td>Integer</td><td>Number of records which triggered an alert in the result data set of the indicator.</td></tr>
+<tr><td>nb_records_no_alert</td><td>nbRecordsNoAlert</td><td>Integer</td><td>Number of records which did not trigger an alert in the result data set of the indicator.</td></tr>
 <tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 </table>
 
-# Event Type
-Possible types of events which can be logged during the execution of an indicator.
-
-**Table:** `event_type`<br/>
-**SQLAlchemy Class:** `ModelEventType`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>event_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the type of event, used as a primary key.</td></tr>
-<tr><td>event_type</td><td>name</td><td>Text</td><td>Type of event.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-## List of values
-<table><tr><th>id</th><th>name</th></tr>
-<tr><td>1</td><td>Start</td></tr>
-<tr><td>2</td><td>Stop</td></tr>
-<tr><td>3</td><td>Error</td></tr>
-</table>
-
-# Status
-List of values used for both batches and sessions to indicate their current status.
-
-**Table:** `status`<br/>
-**SQLAlchemy Class:** `ModelStatus`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>status_id</td><td>id</td><td>Integer</td><td>Unique identifier of the status, used as a primary key.</td></tr>
-<tr><td>status</td><td>name</td><td>Text</td><td>Status.</td></tr>
-<tr><td>created_date</td><td>createDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-## List of values
-<table><tr><th>id</th><th>name</th></tr>
-<tr><td>1</td><td>Running</td></tr>
-<tr><td>2</td><td>Succeeded</td></tr>
-<tr><td>3</td><td>Failed</td></tr>
-</table>
