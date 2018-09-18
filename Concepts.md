@@ -142,88 +142,44 @@ Parameter types determine which types of parameters can be used to compute indic
 </table>
 
 # Data Source
-A data source is a system containing or exposing data and on which you wish to compute a data quality indicator.
+Data sources are systems containing or exposing data on which the the tool can compute indicators.
 
 **Table:** `data_source`<br/>
-<table><tr><th>Attribute</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>data_source_id</td><td>id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
-<tr><td>data_source</td><td>name</td><td>Text</td><td>Name of the data source.</td></tr>
-<tr><td>data_source_type_id</td><td>dataSourceTypeId</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
-<tr><td>connection_string</td><td>connectionString</td><td>Text</td><td>Connection string used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>login</td><td>login</td><td>Text</td><td>Login used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>password</td><td>password</td><td>Text</td><td>Password used to connect to the data source when executing an indicator.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td<td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
+<tr><td>name</td><td>Text</td><td>Name of the data source, must be unique.</td></tr>
+<tr><td>connection_string</td><td>Text</td><td>Connection string used to connect to the data source.</td></tr>
+<tr><td>login</td><td>Text</td><td>Login used to connect to the data source.</td></tr>
+<tr><td>password</td><td>Text</td><td>Password used to connect to the data source.</td></tr>
+<tr><td>connectivity_status</td><td>Text</td><td>Status to indicate if the connection to the data source works.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>data_source_type_id</td><td>Integer</td><td>Foreign key of the data_source_type table, to indicate which type is the data source.</td></tr>
 </table>
 
 # Data Source Type
-List of values to define the type of a data source.
+Data source types describe the types of a data sources the tool can connect to.
 
 **Table:** `data_source_type`<br/>
-**SQLAlchemy Class:** `ModelDataSourceType`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>data_source_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
-<tr><td>data_source_type</td><td>name</td><td>Text</td><td>Type of data source.</td></tr>
-<tr><td>data_source_parent_type</td><td>parentType</td><td>Text</td><td>Parent type of data source.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the type of data source, used as a primary key.</td></tr>
+<tr><td>name</td><td>Text</td><td>Type of data source.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 ## List of values
-<table><tr><th>id</th><th>name</th><th>parentType</th></tr>
-<tr><td>1</td><td>Hive</td><td>Database</td></tr>
-<tr><td>2</td><td>Impala</td><td>Database</td></tr>
-<tr><td>3</td><td>Microsoft SQL Server</td><td>Database</td></tr>
-<tr><td>4</td><td>MySQL</td><td>Database</td></tr>
-<tr><td>5</td><td>PostgreSQL</td><td>Database</td></tr>
-<tr><td>6</td><td>SQLite</td><td>Database</td></tr>
-<tr><td>7</td><td>Teradata</td><td>Database</td></tr>
-<tr><td>8</td><td>CSV File</td><td>File</td></tr>
-<tr><td>9</td><td>Excel File</td><td>File</td></tr>
-<tr><td>10</td><td>RESTful API</td><td>API</td></tr>
+<table><tr><th>id</th><th>name</th></tr>
+<tr><td>1</td><td>Hive</td></tr>
+<tr><td>2</td><td>Impala</td></tr>
+<tr><td>3</td><td>MariaDB</td></tr>
+<tr><td>4</td><td>Microsoft SQL Server</td></tr>
+<tr><td>5</td><td>MySQL</td></tr>
+<tr><td>6</td><td>Oracle</td></tr>
+<tr><td>7</td><td>PostgreSQL</td></tr>
+<tr><td>8</td><td>SQLite</td></tr>
+<tr><td>9</td><td>Teradata</td></tr>
 </table>
-
-## Database
-Data sources of type database include traditional database engines such as Microsoft SQL Server, MySQL, Oracle, Teradata, etc... Source and target requests use the SQL language corresponding to the database engine of the data source (Transact-SQL for Microsoft SQL Server, PL/SQL for Oracle databases, etc...).
-
-Example of Source or Target Request:
-```sql
-select day, country, sum(quantity), sum(amount)
-from sales
-where day >= current_date-15
-and day < current_date
-group by day, country
-```
-
-## API
-**This is yet to be implemented.**
-
-For RESTful API data sources. Source and target requests use a custom JSON object which provides the parameters used to call the API endpoint and manipulate the response object.
-
-Example of Source or Target Request:
-```json
-{
-    "host": "some-server.org",
-    "path": "/api/endpoints/sales?day=2017-01-01",
-    "dimensions": ["day", "country"],
-    "measures": ["quantity", "amount"]
-}
-```
-
-## File
-**This is yet to be implemented.**
-
-For file data sources. Source and target requests use a custom JSON object which provides the parameters used to read the file and manipulate its content. Supported file types are the ones supported by `pandas` python library (csv, excel, json...).
-
-Example of Source or Target Request:
-```json
-{
-    "path": "/home/folder/sales.csv",
-    "dimensions": ["day", "country"],
-    "measures": ["quantity", "amount"]
-}
-```
 
 # Batch
 A batch is a record of the execution of group of indicators.
