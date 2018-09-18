@@ -117,7 +117,7 @@ Parameter types determine which types of parameters can be used to compute indic
 
 ## List of Values
 <table><tr><th>id</th><th>name</th><th>description</th></tr>
-<tr><td>1</td><td>Alert operator</td><td>Operator used to compare the results of the indicator with the alert threshold. Example: ==, >, >=, \<, \<=, \<></td></tr>
+<tr><td>1</td><td>Alert operator</td><td>Operator used to compare the results of the indicator with the alert threshold. Example: ==, >, >=, &lt;, &lt;=, &lt;&gt;</td></tr>
 <tr><td>2</td><td>Alert threshold</td><td>Numeric value used to evaluate the results of the indicator and determine if an alert must be sent.</td></tr>
 <tr><td>3</td><td>Distribution list</td><td>List of e-mail addresses to which alerts must be sent. Example: ['email_1', 'email_2', 'email_3']</td></tr>
 <tr><td>4</td><td>Dimension</td><td>List of values to indicate dimensions in the results of the indicator. Example: ['dimension_1', 'dimension_2', 'dimension_3']</td></tr>
