@@ -212,8 +212,8 @@ Session results contain a summary of indicators execution.
 **Table:** `indicator_result`<br/>
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>id</td><td>Integer</td><td>Unique identifier of the indicator result, used as a primary key.</td></tr>
-<tr><td>alert_operator</td><td>Text</td><td>Operator used to compare the result data set of the indicator with the alert threshold when the session was executed.</td></tr>
-<tr><td>alert_threshold</td><td>Float</td><td>Numeric value used to evaluate the result data set of the indicator when the session was executed.</td></tr>
+<tr><td>alert_operator</td><td>Text</td><td>Operator used to compare the result data set of the indicator with the alert threshold.</td></tr>
+<tr><td>alert_threshold</td><td>Float</td><td>Numeric value used to evaluate the result data set of the indicator.</td></tr>
 <tr><td>nb_records</td><td>Integer</td><td>Number of records in the result data set of the indicator.</td></tr>
 <tr><td>nb_records_alert</td><td>Integer</td><td>Number of records which triggered an alert in the result data set of the indicator.</td></tr>
 <tr><td>nb_records_no_alert</td><td>Integer</td><td>Number of records which did not trigger an alert in the result data set of the indicator.</td></tr>
