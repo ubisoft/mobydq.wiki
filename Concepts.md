@@ -106,9 +106,9 @@ Parameters used to compute indicators.
 # Indicator Parameter Type
 Parameter types determine which types of parameters can be used to compute indicators.
 
-**Table:** `indicator_parameter_type` <br/>
+**Table:** `parameter_type` <br/>
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>id</td><td>id</td><td>Integer</td><td>Unique identifier of the parameter type, used as a primary key.</td></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the parameter type, used as a primary key.</td></tr>
 <tr><td>name</td><td>Text</td><td>Type of indicator parameter.</td></tr>
 <tr><td>description</td><td>Text</td><td>Description of the parameter type.</td></tr>
 <tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
@@ -117,7 +117,7 @@ Parameter types determine which types of parameters can be used to compute indic
 
 ## List of Values
 <table><tr><th>id</th><th>name</th><th>description</th></tr>
-<tr><td>1</td><td>Alert operator</td><td>Operator used to compare the results of the indicator with the alert threshold. Example: ==, >, >=, <, <=, <></td></tr>
+<tr><td>1</td><td>Alert operator</td><td>Operator used to compare the results of the indicator with the alert threshold. Example: ==, >, >=, \<, \<=, \<></td></tr>
 <tr><td>2</td><td>Alert threshold</td><td>Numeric value used to evaluate the results of the indicator and determine if an alert must be sent.</td></tr>
 <tr><td>3</td><td>Distribution list</td><td>List of e-mail addresses to which alerts must be sent. Example: ['email_1', 'email_2', 'email_3']</td></tr>
 <tr><td>4</td><td>Dimension</td><td>List of values to indicate dimensions in the results of the indicator. Example: ['dimension_1', 'dimension_2', 'dimension_3']</td></tr>
