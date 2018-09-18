@@ -129,16 +129,16 @@ Parameter types determine which types of parameters can be used to compute indic
 </table>
 
 ## Matrix of Indicator Types and Parameter Types
-<table><tr><th>Id</th><th>Parameter Type</th><th>Completeness</th><th>Freshness</th><th>Latency</th><th>Validity</th></tr>
-<tr><td>1</td><td>Alert operator</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
-<tr><td>2</td><td>Alert threshold</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
-<tr><td>3</td><td>Measure</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
-<tr><td>4</td><td>Dimension</td><td>Optional</td><td>Optional</td><td>Optional</td><td>Optional</td></tr>
-<tr><td>5</td><td>Target</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
-<tr><td>6</td><td>Target request</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
-<tr><td>7</td><td>Source</td><td>Mandatory</td><td>N/A</td><td>Mandatory</td><td>N/A</td></tr>
-<tr><td>8</td><td>Source request</td><td>Mandatory</td><td>N/A</td><td>Mandatory</td><td>N/A</td></tr>
-<tr><td>9</td><td>Dimension</td><td>Optional</td><td>Optional</td><td>Optional</td><td>Optional</td></tr>
+<table><tr><th>Parameter Type</th><th>Completeness</th><th>Freshness</th><th>Latency</th><th>Validity</th></tr>
+<tr><td>Alert operator</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>Alert threshold</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>Distribution list</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>Dimension</td><td>Optional</td><td>Optional</td><td>Optional</td><td>Optional</td></tr>
+<tr><td>Measure</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>Source</td><td>Mandatory</td><td>N/A</td><td>Mandatory</td><td>N/A</td></tr>
+<tr><td>Source request</td><td>Mandatory</td><td>N/A</td><td>Mandatory</td><td>N/A</td></tr>
+<tr><td>Target</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
+<tr><td>Target request</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td><td>Mandatory</td></tr>
 </table>
 
 # Indicator Result
