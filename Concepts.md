@@ -2,21 +2,19 @@
 ![Data model](https://github.com/alexisrolland/data-quality/blob/master/doc/data_model.png)
 
 # Indicator
-A data quality indicator computes a data set on one or several data sources in order to evaluate the quality level of the data. 
+Indicators compute data sets on one or several data sources in order to evaluate the quality of their data. 
 
 **Table:** `indicator`<br/>
-**SQLAlchemy Class:** `ModelIndicator`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>indicator_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
-<tr><td>indicator</td><td>name</td><td>Text</td><td>Name of the indicator.</td></tr>
-<tr><td>indicator_description</td><td>description</td><td>Text</td><td>Description of the indicator.</td></tr>
-<tr><td>indicator_type_id</td><td>indicatorTypeId</td><td>Integer</td><td>Foreign key of the indicator_type table, to indicate which type is the indicator.</td></tr>
-<tr><td>batch_owner_id</td><td>batchOwnerId</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the indicator.</td></tr>
-<tr><td>execution_order</td><td>executionOrder</td><td>Integer</td><td>Numeric value to indicate in which order the indicator should be executed within a batch.</td></tr>
-<tr><td>flag_active</td><td>active</td><td>Boolean</td><td>Boolean value to indicate if the indicator is active (1) or inactive (0). Inactive indicators are not computed when a batch is executed.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the indicator, used as a primary key.</td></tr>
+<tr><td>name</td><td>Text</td><td>Name of the indicator, must be unique.</td></tr>
+<tr><td>description</td><td>Text</td><td>Description of the indicator.</td></tr>
+<tr><td>execution_order</td><td>Integer</td><td>Numeric value to indicate in which order the indicator should be executed within a batch.</td></tr>
+<tr><td>flag_active</td><td>Boolean</td><td>Boolean value to indicate if the indicator is active or inactive. Inactive indicators are not computed when a batch is executed. Default value is False.</td></tr>
+<tr><td>indicator_type_id</td><td>Integer</td><td>Foreign key of the indicator_type table, to indicate which type is the indicator.</td></tr>
+<tr><td>indicator_group_id</td><td>Integer</td><td>Foreign key of the indicator_group table, to indicate to which group belongs the indicator.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
 
 # Indicator Type
