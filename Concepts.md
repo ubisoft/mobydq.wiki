@@ -146,7 +146,7 @@ Data sources are systems containing or exposing data on which the the tool can c
 
 **Table:** `data_source`<br/>
 <table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>id</td<td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the data source, used as a primary key.</td></tr>
 <tr><td>name</td><td>Text</td><td>Name of the data source, must be unique.</td></tr>
 <tr><td>connection_string</td><td>Text</td><td>Connection string used to connect to the data source.</td></tr>
 <tr><td>login</td><td>Text</td><td>Login used to connect to the data source.</td></tr>
@@ -182,32 +182,28 @@ Data source types describe the types of a data sources the tool can connect to.
 </table>
 
 # Batch
-A batch is a record of the execution of group of indicators.
+Batches record the execution of groups of indicators.
 
 **Table:** `batch`<br/>
-**SQLAlchemy Class:** `ModelBatch`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>batch_id</td><td>id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
-<tr><td>status_id</td><td>statusId</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
-<tr><td>batch_owner_id</td><td>batchOwnerId</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
+<tr><td>status</td><td>Text</td><td>Indicate the current state of the batch.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>indicator_group_id</td><td>Integer</td><td>Foreign key of the indicator_group table, to indicate to which group belongs the batch.</td></tr>
 </table>
 
 # Session
-A session is a record of the execution of an indicators.
+Sessions record the execution of indicators within a batch.
 
 **Table:** `session`<br/>
-**SQLAlchemy Class:** `ModelSession`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>session_id</td><td>id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
-<tr><td>status_id</td><td>statusId</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the session.</td></tr>
-<tr><td>batch_id</td><td>batchId</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was generated.</td></tr>
-<tr><td>indicator_id</td><td>indicatorId</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was generated.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<table><tr><th>Attribute</th>><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the session, used as a primary key.</td></tr>
+<tr><td>status</td><td>Text</td><td>Indicate the current state of the session.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>batch_id</td><td>Integer</td><td>Foreign key of the batch table, to indicate during which batch the session was executed.</td></tr>
+<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate for which indicator the session was executed.</td></tr>
 </table>
 
 # Session Result
