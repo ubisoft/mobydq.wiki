@@ -17,15 +17,26 @@ Indicators compute data sets on one or several data sources in order to evaluate
 <tr><td>indicator_group_id</td><td>Integer</td><td>Foreign key of the indicator_group table, to indicate to which group belongs the indicator.</td></tr>
 </table>
 
+# Indicator Group
+Indicator groups define collections of indicators to be computed in the same batch.
+
+**Table:** `indicator_group` <br/>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the group, used as a primary key.</td></tr>
+<tr><td>name</td><td>name</td><td>Text</td><td>Name of the group, must be unique.</td></tr>
+<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+</table>
+
 # Indicator Type
-Indicator types determine which class and method of the data quality framework is used to compute indicators. Supported types of indicators are:
+Indicator types determine which class and method is used to compute indicators. Supported types of indicators are:
 * [Completeness](https://github.com/alexisrolland/data-quality/wiki/Concepts#completeness)
 * [Freshness](https://github.com/alexisrolland/data-quality/wiki/Concepts#freshness)
 * [Latency](https://github.com/alexisrolland/data-quality/wiki/Concepts#latency)
 * [Validity](https://github.com/alexisrolland/data-quality/wiki/Concepts#validity)
 
 **Table:** `indicator_type`<br/>
-<table><tr><th>Table Column</th><th>Type</th><th>Description</th></tr>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
 <tr><td>id</td><td>Integer</td><td>Unique identifier of the type of indicator, used as a primary key.</td></tr>
 <tr><td>name</td><td>Text</td><td>Type of indicator, must be unique.</td></tr>
 <tr><td>module</td><td>Text</td><td>Python module (file) used to compute this indicator type.</td></tr>
@@ -36,11 +47,11 @@ Indicator types determine which class and method of the data quality framework i
 </table>
 
 ## List of values
-<table><tr><th>id</th><th>name</th><th>function</th></tr>
-<tr><td>1</td><td>Completeness</td><td>evaluate_completeness</td></tr>
-<tr><td>2</td><td>Freshness</td><td>evaluate_freshness</td></tr>
-<tr><td>3</td><td>Latency</td><td>evaluate_latency</td></tr>
-<tr><td>4</td><td>Validity</td><td>evaluate_validity</td></tr>
+<table><tr><th>id</th><th>name</th><th>module</th><th>class</th><th>method</th></tr>
+<tr><td>1</td><td>Completeness</td><td>completeness</td><td>Completeness</td><td>execute</td></tr>
+<tr><td>2</td><td>Freshness</td><td>freshness</td><td>Freshness</td><td>execute</td></tr>
+<tr><td>3</td><td>Latency</td><td>latency</td><td>Latency</td><td>execute</td></tr>
+<tr><td>4</td><td>Validity</td><td>validity</td><td>Validity</td><td>execute</td></tr>
 </table>
 
 ## Completeness
@@ -80,30 +91,26 @@ A validity indicator connects to one single **target** data source and computes 
 To be documented
 
 # Indicator Parameter
-Parameters used to compute an indicator.
+Parameters used to compute indicators.
 
 **Table:** `indicator_parameter` <br/>
-**SQLAlchemy Class:** `ModelIndicatorParameter`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>indicator_parameter_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
-<tr><td>indicator_parameter_type_id</td><td>parameterTypeId</td><td>Integer</td><td>Type of indicator parameter.</td></tr>
-<tr><td>indicator_parameter_value</td><td>value</td><td>Text</td><td>Indicator parameter value.</td></tr>
-<tr><td>indicator_id</td><td>indicatorId</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the parameter.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier of the indicator parameter, used as a primary key.</td></tr>
+<tr><td>value</td><td>Text</td><td>Indicator parameter value.</td></tr>
+<tr><td>created_date</td><td>Timestamp</td><td>Record created date.</td></tr>
+<tr><td>updated_date</td><td>Timestamp</td><td>Record last updated date.</td></tr>
+<tr><td>parameter_type_id</td><td>Integer</td><td>Type of parameter, the combination of parameter_type_id and indicator_id must be unique.</td></tr>
+<tr><td>indicator_id</td><td>Integer</td><td>Foreign key of the indicator table, to indicate to which indicator belongs the parameter. The combination of parameter_type_id and indicator_id must be unique.</td></tr>
 </table>
 
 # Indicator Parameter Type
-Possible types of parameters used to compute an indicator.
+Parameter types determine which types of parameters can be used to compute indicators.
 
 **Table:** `indicator_parameter_type` <br/>
-**SQLAlchemy Class:** `ModelIndicatorParameterType`
-
-<table><tr><th>Table Column</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>indicator_parameter_type_id</td><td>id</td><td>Integer</td><td>Unique identifier of the indicator parameter type, used as a primary key.</td></tr>
-<tr><td>indicator_parameter_type</td><td>name</td><td>Text</td><td>Type of indicator parameter.</td></tr>
-<tr><td>indicator_parameter_type_description</td><td>description</td><td>Text</td><td>Description of the parameter type.</td></tr>
+<table><tr><th>Attribute</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>id</td><td>Integer</td><td>Unique identifier of the parameter type, used as a primary key.</td></tr>
+<tr><td>name</td><td>Text</td><td>Type of indicator parameter.</td></tr>
+<tr><td>description</td><td>Text</td><td>Description of the parameter type.</td></tr>
 <tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
@@ -247,19 +254,6 @@ A batch is a record of the execution of group of indicators.
 <tr><td>batch_id</td><td>id</td><td>Integer</td><td>Unique identifier of the batch, used as a primary key.</td></tr>
 <tr><td>status_id</td><td>statusId</td><td>Integer</td><td>Foreign key of the status table, to indicate the current state of the batch.</td></tr>
 <tr><td>batch_owner_id</td><td>batchOwnerId</td><td>Integer</td><td>Foreign key of the batch_owner table, to indicate to which batch owner belongs the batch.</td></tr>
-<tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
-<tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
-</table>
-
-# Batch Owner
-A batch owner is used to group indicators to be executed in the same batch.
-
-**Table:** `batch_owner` <br/>
-**SQLAlchemy Class:** `ModelBatchOwner`
-
-<table><tr><th>Column Table</th><th>Class Attribute</th><th>Type</th><th>Description</th></tr>
-<tr><td>batch_owner_id</td><td>id</td><td>Integer</td><td>Unique identifier of the batch owner, used as a primary key.</td></tr>
-<tr><td>batch_owner</td><td>name</td><td>Text</td><td>Name of the batch owner.</td></tr>
 <tr><td>created_date</td><td>createdDate</td><td>Timestamp</td><td>Record created date.</td></tr>
 <tr><td>updated_date</td><td>updatedDate</td><td>Timestamp</td><td>Record last updated date.</td></tr>
 </table>
