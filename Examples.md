@@ -1,7 +1,0 @@
-# Completeness
-
-# Freshness
-
-# Latency
-
-# Validity
