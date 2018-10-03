@@ -1,1 +1,0 @@
-[Home](https://github.com/alexisrolland/data-quality/wiki) | [Getting Started](https://github.com/alexisrolland/data-quality/wiki/Getting-Started) | [Concepts](https://github.com/alexisrolland/data-quality/wiki/Concepts) | [Components](https://github.com/alexisrolland/data-quality/wiki/Components) | [Examples](https://github.com/alexisrolland/data-quality/wiki/Examples)
