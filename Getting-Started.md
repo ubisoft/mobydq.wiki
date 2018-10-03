@@ -61,11 +61,25 @@ $ docker volume create data-quality-db-volume
 ## Build Docker Images
 Go to the project root and execute the following command in your terminal window.
 ```shell
+$ cd mobydq
 $ docker-compose build --no-cache
 ```
 
 ## Run Docker Containers
 To start all the Docker containers as deamons, go to the project root and execute the following command in your terminal window.
 ```shell
+$ cd mobydq
 $ docker-compose up -d db graphql api app
+```
+
+Individual components can be accessed at the following addresses:
+* Web application: http://localhost
+* Flask API Swagger Documentation: http://0.0.0.0:5434/data-quality/api/doc
+* GraphiQL Documentation: http://localhost:5433/graphiql
+* PostgreSQL database:  0.0.0.0, port: 5432
+
+Note access to GraphiQL and the PostgreSQL database is restricted by default to avoid intrusions. In order to access these containers directly, you must run them with the following command to open their ports:
+```shell
+$ cd mobydq
+$ docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d db graphql
 ```
